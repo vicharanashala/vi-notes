@@ -39,3 +39,14 @@ export interface AuthUser {
   name: string;
   email: string;
 }
+
+export interface SessionSummary {
+  _id: string;
+  text: string;
+  textLength: number;
+  report?: {
+    confidenceScore: number;
+    label: string;
+  };
+  createdAt: string;
+}

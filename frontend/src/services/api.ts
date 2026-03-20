@@ -63,6 +63,9 @@ export const api = {
       { method: 'POST', body: JSON.stringify(payload) }
     ),
 
+  getSessions: () =>
+    request<unknown[]>('/sessions'),
+
   getReport: (sessionId: string) =>
     request<unknown>(`/sessions/${sessionId}/report`),
 };

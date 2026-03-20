@@ -78,9 +78,9 @@ router.get('/:id/report', async (req, res) => {
 router.get('/', async (req, res) => {
   try {
     const sessions = await Session.find({ userId: req.user.id })
-      .select('textLength report.confidenceScore report.isSuspicious createdAt')
+      .select('text textLength report.confidenceScore report.label createdAt')
       .sort({ createdAt: -1 })
-      .limit(20);
+      .limit(50);
 
     return res.json(sessions);
   } catch (err) {

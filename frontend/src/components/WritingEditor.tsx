@@ -4,6 +4,7 @@ import { usePasteDetector } from '../hooks/usePasteDetector';
 import { useAuth } from '../context/AuthContext';
 import { api } from '../services/api';
 import AuthenticityReport from './AuthenticityReport';
+import SessionHistory from './SessionHistory';
 import type { SessionPayload, AuthenticityReport as ReportType } from '../types/session';
 import { 
   Keyboard, 
@@ -208,10 +209,13 @@ export default function WritingEditor() {
 
         {/* Report Section */}
         {report && (
-          <div className="mt-8 pt-8 border-t border-slate-800/60">
+          <div className="mt-8 pt-8 border-t border-slate-800/60 animate-in fade-in slide-in-from-bottom-4 duration-500">
             <AuthenticityReport report={report} />
           </div>
         )}
+
+        {/* History Section */}
+        <SessionHistory />
       </main>
     </div>
   );

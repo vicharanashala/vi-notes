@@ -1,0 +1,77 @@
+.editor-page {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+    background-color: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+    max-width: 800px;
+    margin: auto;
+    animation: fadeIn 0.3s ease-in-out;
+}
+
+.editor-textarea {
+    width: 100%;
+    height: 300px;
+    margin-bottom: 20px;
+    padding: 14px;
+    font-size: 16px;
+    border: 1px solid #cccccc;
+    border-radius: 8px;
+    resize: none;
+    transition: box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.editor-textarea:focus {
+    border-color: #6a11cb;
+    box-shadow: 0 0 8px rgba(106, 17, 203, 0.5);
+    outline: none;
+}
+
+.editor-actions {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.save-button,
+.cancel-button,
+.analyze-button,
+.export-button {
+    padding: 12px 20px;
+    font-size: 16px;
+    color: #ffffff;
+    background: linear-gradient(135deg, #6a11cb, #2575fc);
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.3s ease;
+}
+
+.save-button:hover,
+.cancel-button:hover,
+.analyze-button:hover,
+.export-button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.analysis-results {
+    margin-top: 20px;
+    text-align: center;
+    font-size: 16px;
+    color: #333333;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

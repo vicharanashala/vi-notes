@@ -1,0 +1,125 @@
+/* Session List Styles */
+
+.session-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.session-list.loading,
+.session-list.empty {
+  padding: 2rem;
+  text-align: center;
+  color: var(--gray-600);
+  background-color: white;
+  border-radius: 0.5rem;
+  border: 1px dashed var(--gray-300);
+}
+
+.session-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.5rem;
+  background-color: white;
+  border: 1px solid var(--gray-200);
+  border-radius: 0.5rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.session-item:hover {
+  border-color: var(--primary);
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.1);
+  transform: translateY(-2px);
+}
+
+.session-main {
+  flex: 1;
+}
+
+.session-date {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  margin-bottom: 0.5rem;
+}
+
+.session-date strong {
+  font-size: 1.1rem;
+  color: var(--gray-900);
+}
+
+.session-time {
+  color: var(--gray-500);
+  font-size: 0.9rem;
+}
+
+.session-stats {
+  display: flex;
+  gap: 1.5rem;
+  font-size: 0.9rem;
+  color: var(--gray-600);
+}
+
+.session-stats span {
+  display: flex;
+  align-items: center;
+}
+
+.session-score {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.score-badge {
+  width: 4rem;
+  height: 4rem;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 1.25rem;
+  color: white;
+}
+
+.session-delete-btn {
+  border: 1px solid #ef4444;
+  background: #fff;
+  color: #ef4444;
+  border-radius: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.session-delete-btn:hover:not(:disabled) {
+  background: #ef4444;
+  color: #fff;
+}
+
+.session-delete-btn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+@media (max-width: 768px) {
+  .session-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  .session-score {
+    align-self: flex-end;
+  }
+
+  .session-stats {
+    width: 100%;
+    flex-wrap: wrap;
+  }
+}

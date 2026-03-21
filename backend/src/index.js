@@ -12,16 +12,17 @@ const reportRoutes = require('./routes/reports');
 const analysisRoutes = require('./routes/analysis');
 const educatorRoutes = require('./routes/educator');
 const passwordResetRoutes = require('./routes/passwordReset');
+const openaiRoutes = require('./routes/openai');
+const oauthRoutes = require('./routes/oauth');
 const { initWebSocket } = require('./services/websocketService');
 
 const app = express();
 const server = http.createServer(app);
 
-// Security middleware
 app.use(helmet());
 app.use(cors({
   origin: process.env.NODE_ENV === 'production'
-    ? 'https://your-production-domain.com'
+    ? process.env.FRONTEND_URL
     : ['http://localhost:3000', 'http://localhost:5173'],
   credentials: true
 }));
@@ -29,20 +30,19 @@ app.use(morgan('combined'));
 app.use(express.json({ limit: '10mb' }));
 app.use(express.urlencoded({ extended: true }));
 
-// Routes
 app.use('/api/auth', authRoutes);
 app.use('/api/auth', passwordResetRoutes);
+app.use('/api/auth', oauthRoutes);
 app.use('/api/sessions', sessionRoutes);
 app.use('/api/reports', reportRoutes);
 app.use('/api/analysis', analysisRoutes);
 app.use('/api/educator', educatorRoutes);
+app.use('/api/openai', openaiRoutes);
 
-// Health check
 app.get('/api/health', (req, res) => {
-  res.json({ status: 'ok', timestamp: new Date().toISOString(), version: '1.1.0' });
+  res.json({ status: 'ok', timestamp: new Date().toISOString(), version: '1.2.0' });
 });
 
-// Global error handler
 app.use((err, req, res, next) => {
   console.error(err.stack);
   res.status(err.status || 500).json({
@@ -53,10 +53,7 @@ app.use((err, req, res, next) => {
 
 const connectDB = async () => {
   try {
-    await mongoose.connect(process.env.MONGODB_URI, {
-      useNewUrlParser: true,
-      useUnifiedTopology: true
-    });
+    await mongoose.connect(process.env.MONGODB_URI);
     console.log('✅ MongoDB connected successfully');
   } catch (error) {
     console.error('❌ MongoDB connection error:', error);

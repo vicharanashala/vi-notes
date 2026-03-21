@@ -63,6 +63,8 @@ export const reportApi = {
 
 // ─── Analysis ─────────────────────────────────────────────────────────────────
 export const analysisApi = {
+  analyzeWithGroq: (text: string) =>
+    api.post('/openai/analyze', { text }),
   analyzeText: (text: string) =>
     api.post('/analysis/text', { text }),
   liveFlags: (data: { recentKeystrokes?: number; pastedText?: string; timeSinceLastKey?: number }) =>

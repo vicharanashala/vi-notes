@@ -56,6 +56,11 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     const { token, user } = res.data;
     localStorage.setItem('vi_token', token);
     dispatch({ type: 'SET_USER', payload: { user, token } });
+
+    // Redirect to saved page or dashboard
+    const redirect = sessionStorage.getItem('redirectAfterLogin') || '/dashboard';
+    sessionStorage.removeItem('redirectAfterLogin');
+    window.location.href = redirect;
   };
 
   const register = async (name: string, email: string, password: string, role?: string) => {
@@ -63,11 +68,18 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     const { token, user } = res.data;
     localStorage.setItem('vi_token', token);
     dispatch({ type: 'SET_USER', payload: { user, token } });
+
+    // Redirect to saved page or dashboard
+    const redirect = sessionStorage.getItem('redirectAfterLogin') || '/dashboard';
+    sessionStorage.removeItem('redirectAfterLogin');
+    window.location.href = redirect;
   };
 
   const logout = () => {
     localStorage.removeItem('vi_token');
+    sessionStorage.removeItem('redirectAfterLogin');
     dispatch({ type: 'LOGOUT' });
+    window.location.href = '/';
   };
 
   return (

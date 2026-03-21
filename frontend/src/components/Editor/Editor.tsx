@@ -2,6 +2,7 @@ import React, { useState, useRef, useCallback, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { sessionApi, reportApi } from '../../services/api';
 import { useKeystrokeTracker } from '../../hooks/useKeystrokeTracker';
+import { addNotification } from '../Notifications/NotificationBell';
 import { LiveFlag } from '../../types';
 import styles from './Editor.module.css';
 
@@ -34,12 +35,18 @@ const Editor: React.FC<EditorProps> = ({ initialTitle = '' }) => {
     setLiveFlags(prev => [flag, ...prev.slice(0, 9)]);
     setShowFlagPanel(true);
     setTimeout(() => setShowFlagPanel(false), 5000);
+
+    // Add to notification bell
+    addNotification({
+      type: flag.type === 'paste_warning' ? 'paste_detected' : 'info',
+      title: flag.type === 'paste_warning' ? 'Paste detected' : 'Writing alert',
+      message: flag.message,
+    });
   }, []);
 
   const { startTracking, stopTracking, handleKeyDown, handlePaste, speedSamplesRef } =
     useKeystrokeTracker({ sessionId, onFlag });
 
-  // Start a new session
   const startSession = useCallback(async () => {
     try {
       const res = await sessionApi.create({ title: title || 'Untitled Document' });
@@ -49,12 +56,10 @@ const Editor: React.FC<EditorProps> = ({ initialTitle = '' }) => {
       setSessionStarted(new Date());
       startTracking();
 
-      // Elapsed timer
       elapsedIntervalRef.current = setInterval(() => {
         setElapsed(prev => prev + 1);
       }, 1000);
 
-      // WPM display update
       wpmIntervalRef.current = setInterval(() => {
         const samples = speedSamplesRef.current;
         if (samples.length > 0) {
@@ -62,7 +67,6 @@ const Editor: React.FC<EditorProps> = ({ initialTitle = '' }) => {
         }
       }, 2000);
 
-      // Periodic text snapshots
       snapshotIntervalRef.current = setInterval(async () => {
         if (id && content) {
           await sessionApi.snapshot(id, {
@@ -81,21 +85,17 @@ const Editor: React.FC<EditorProps> = ({ initialTitle = '' }) => {
     }
   }, [title, startTracking, content, speedSamplesRef]);
 
-  // Complete session and generate report
   const completeSession = useCallback(async () => {
     if (!sessionId || !content.trim()) return;
     setIsSubmitting(true);
 
     try {
-      // Stop tracking and flush
       await stopTracking();
 
-      // Clear intervals
       [wpmIntervalRef, elapsedIntervalRef, snapshotIntervalRef].forEach(ref => {
         if (ref.current) clearInterval(ref.current);
       });
 
-      // Complete the session
       await sessionApi.complete(sessionId, {
         content,
         wordCount: countWords(content),
@@ -103,16 +103,31 @@ const Editor: React.FC<EditorProps> = ({ initialTitle = '' }) => {
         paragraphCount: countParagraphs(content),
       });
 
-      // Generate report
+      // Add session complete notification
+      addNotification({
+        type: 'session_complete',
+        title: 'Session complete',
+        message: `Your session "${title || 'Untitled'}" has been analyzed successfully.`,
+        link: '/dashboard',
+      });
+
       const reportRes = await reportApi.generate(sessionId);
       const reportId = reportRes.data.report._id;
+
+      // Add report ready notification
+      addNotification({
+        type: 'report_ready',
+        title: 'Report ready',
+        message: `Authenticity report for "${title || 'Untitled'}" is ready to view.`,
+        link: `/reports/${reportId}`,
+      });
 
       navigate(`/reports/${reportId}`);
     } catch (err) {
       console.error('Failed to complete session', err);
       setIsSubmitting(false);
     }
-  }, [sessionId, content, stopTracking, navigate]);
+  }, [sessionId, content, stopTracking, navigate, title]);
 
   const handleKeyDownWrapper = useCallback((e: React.KeyboardEvent<HTMLTextAreaElement>) => {
     const cursorPos = textareaRef.current?.selectionStart || 0;
@@ -143,7 +158,6 @@ const Editor: React.FC<EditorProps> = ({ initialTitle = '' }) => {
 
   return (
     <div className={styles.editorContainer}>
-      {/* Header bar */}
       <div className={styles.editorHeader}>
         <div className={styles.headerLeft}>
           <button className={styles.backBtn} onClick={() => navigate('/dashboard')}>
@@ -197,7 +211,6 @@ const Editor: React.FC<EditorProps> = ({ initialTitle = '' }) => {
         </div>
       </div>
 
-      {/* Live flags panel */}
       {showFlagPanel && liveFlags.length > 0 && (
         <div className={styles.flagPanel}>
           <div className={styles.flagPanelHeader}>
@@ -213,7 +226,6 @@ const Editor: React.FC<EditorProps> = ({ initialTitle = '' }) => {
         </div>
       )}
 
-      {/* Pre-session prompt */}
       {!isRecording && (
         <div className={styles.preSession}>
           <div className={styles.preSessionCard}>
@@ -239,7 +251,6 @@ const Editor: React.FC<EditorProps> = ({ initialTitle = '' }) => {
         </div>
       )}
 
-      {/* Writing area */}
       {isRecording && (
         <div className={styles.writingArea}>
           <textarea

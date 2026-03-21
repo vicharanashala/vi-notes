@@ -8,8 +8,8 @@ const { protect } = require('../middleware/auth');
 const router = express.Router();
 
 const authLimiter = rateLimit({
-  windowMs: 15 * 60 * 1000, // 15 minutes
-  max: 10,
+  windowMs: 15 * 60 * 1000,
+  max: 1000,
   message: { error: 'Too many attempts. Please try again in 15 minutes.' }
 });
 

@@ -19,11 +19,27 @@ const steps = [
 ];
 
 const navItems = [
-  { label: 'Editor', path: '/editor', desc: 'Start writing' },
-  { label: 'Dashboard', path: '/dashboard', desc: 'My sessions' },
-  { label: 'Reports', path: '/dashboard', desc: 'View reports' },
-  { label: 'Educator', path: '/educator', desc: 'Review students' },
-  { label: 'Forgot password', path: '/forgot-password', desc: 'Reset password' },
+  { label: 'Editor', path: '/editor' },
+  { label: 'Dashboard', path: '/dashboard' },
+  { label: 'Analytics', path: '/analytics' },
+  { label: 'Educator', path: '/educator' },
+  { label: 'Profile', path: '/profile' },
+  { label: 'Forgot password', path: '/forgot-password' },
+];
+
+const exploreCards = [
+  { icon: '✎', label: 'Start writing', desc: 'Open the editor and start a monitored writing session', path: '/editor', color: 'rgba(74,222,128,0.1)', textColor: '#4ade80' },
+  { icon: '⊞', label: 'Dashboard', desc: 'View all your writing sessions and authenticity scores', path: '/dashboard', color: 'rgba(96,165,250,0.1)', textColor: '#60a5fa' },
+  { icon: '📊', label: 'Analytics', desc: 'View score trends, charts and writing statistics', path: '/analytics', color: 'rgba(251,191,36,0.1)', textColor: '#fbbf24' },
+  { icon: '🎓', label: 'Educator dashboard', desc: 'Review all student submissions and flag suspicious writing', path: '/educator', color: 'rgba(167,139,250,0.1)', textColor: '#a78bfa' },
+  { icon: '👤', label: 'Profile', desc: 'Edit your name, change password and manage your account', path: '/profile', color: 'rgba(52,211,153,0.1)', textColor: '#34d399' },
+  { icon: '📄', label: 'Authenticity reports', desc: 'View behavioral, textual scores with PDF export', path: '/dashboard', color: 'rgba(251,113,133,0.1)', textColor: '#fb7185' },
+  { icon: '🔑', label: 'Forgot password', desc: 'Reset your password via email verification link', path: '/forgot-password', color: 'rgba(234,179,8,0.1)', textColor: '#eab308' },
+  { icon: '🌙', label: 'Dark mode', desc: 'Toggle between light and dark theme', path: '/dashboard', color: 'rgba(148,163,184,0.1)', textColor: '#94a3b8' },
+  { icon: '📥', label: 'Export CSV', desc: 'Download all your session data as a spreadsheet', path: '/analytics', color: 'rgba(34,211,238,0.1)', textColor: '#22d3ee' },
+  { icon: '🔔', label: 'Notifications', desc: 'Get alerts for reports, paste detection and session updates', path: '/dashboard', color: 'rgba(74,222,128,0.1)', textColor: '#4ade80' },
+  { icon: '🤖', label: 'AI analysis', desc: 'OpenAI powered text analysis for higher accuracy detection', path: '/dashboard', color: 'rgba(167,139,250,0.1)', textColor: '#a78bfa' },
+  { icon: '👤', label: 'Create account', desc: 'Register as a writer or educator to get started', path: '/login', color: 'rgba(96,165,250,0.1)', textColor: '#60a5fa' },
 ];
 
 const LandingPage: React.FC = () => {
@@ -42,7 +58,6 @@ const LandingPage: React.FC = () => {
     return () => observer.disconnect();
   }, []);
 
-  // Close dropdown on outside click
   useEffect(() => {
     const handler = () => setDropdownOpen(false);
     if (dropdownOpen) document.addEventListener('click', handler);
@@ -51,8 +66,6 @@ const LandingPage: React.FC = () => {
 
   return (
     <div className={styles.page}>
-
-      {/* ── Nav ── */}
       <nav className={styles.nav}>
         <div className={styles.navBrand} onClick={() => navigate('/')}>
           <span className={styles.brandPsi}>Ψ</span>
@@ -64,24 +77,15 @@ const LandingPage: React.FC = () => {
           <a href="#features" className={styles.navLink}>Features</a>
           <a href="#explore" className={styles.navLink}>Explore</a>
 
-          {/* Pages dropdown */}
-          <div
-            className={styles.navDropdown}
-            onClick={e => { e.stopPropagation(); setDropdownOpen(v => !v); }}
-          >
+          <div className={styles.navDropdown} onClick={e => { e.stopPropagation(); setDropdownOpen(v => !v); }}>
             <span className={styles.navLink}>
               Pages <span className={styles.dropArrow}>{dropdownOpen ? '▲' : '▼'}</span>
             </span>
             {dropdownOpen && (
               <div className={styles.dropdownMenu}>
                 {navItems.map((item, i) => (
-                  <div
-                    key={i}
-                    className={styles.dropdownItem}
-                    onClick={() => { setDropdownOpen(false); navigate(item.path); }}
-                  >
+                  <div key={i} className={styles.dropdownItem} onClick={() => { setDropdownOpen(false); navigate(item.path); }}>
                     <span className={styles.dropdownLabel}>{item.label}</span>
-                    <span className={styles.dropdownDesc}>{item.desc}</span>
                   </div>
                 ))}
               </div>
@@ -92,13 +96,11 @@ const LandingPage: React.FC = () => {
           <button className={styles.navCta} onClick={() => navigate('/login')}>Get started</button>
         </div>
 
-        {/* Mobile hamburger */}
         <button className={styles.hamburger} onClick={() => setMenuOpen(v => !v)}>
           {menuOpen ? '✕' : '☰'}
         </button>
       </nav>
 
-      {/* Mobile menu */}
       {menuOpen && (
         <div className={styles.mobileMenu}>
           <a href="#how-it-works" className={styles.mobileLink} onClick={() => setMenuOpen(false)}>How it works</a>
@@ -106,11 +108,7 @@ const LandingPage: React.FC = () => {
           <a href="#explore" className={styles.mobileLink} onClick={() => setMenuOpen(false)}>Explore</a>
           <div className={styles.mobileDivider} />
           {navItems.map((item, i) => (
-            <div
-              key={i}
-              className={styles.mobileLink}
-              onClick={() => { setMenuOpen(false); navigate(item.path); }}
-            >
+            <div key={i} className={styles.mobileLink} onClick={() => { setMenuOpen(false); navigate(item.path); }}>
               {item.label}
             </div>
           ))}
@@ -121,7 +119,7 @@ const LandingPage: React.FC = () => {
         </div>
       )}
 
-      {/* ── Hero ── */}
+      {/* Hero */}
       <section className={styles.hero}>
         <div className={styles.heroBg}>
           <div className={styles.heroBgGrid} />
@@ -142,12 +140,8 @@ const LandingPage: React.FC = () => {
             from AI-generated or AI-assisted content.
           </p>
           <div className={styles.heroCtas}>
-            <button className={styles.ctaPrimary} onClick={() => navigate('/login')}>
-              Start writing free
-            </button>
-            <a href="#how-it-works" className={styles.ctaSecondary}>
-              See how it works →
-            </a>
+            <button className={styles.ctaPrimary} onClick={() => navigate('/login')}>Start writing free</button>
+            <a href="#how-it-works" className={styles.ctaSecondary}>See how it works →</a>
           </div>
           <div className={styles.heroStats}>
             <div className={styles.heroStat}>
@@ -210,23 +204,19 @@ const LandingPage: React.FC = () => {
         </div>
       </section>
 
-      {/* ── Quick nav pills ── */}
+      {/* Quick nav pills */}
       <section className={styles.pillsSection}>
         <div className={styles.pillsInner}>
           <span className={styles.pillsLabel}>Quick access:</span>
           {navItems.map((item, i) => (
-            <button
-              key={i}
-              className={styles.pill}
-              onClick={() => navigate(item.path)}
-            >
+            <button key={i} className={styles.pill} onClick={() => navigate(item.path)}>
               {item.label} →
             </button>
           ))}
         </div>
       </section>
 
-      {/* ── Explore ── */}
+      {/* Explore */}
       <section className={styles.exploreSection} id="explore">
         <div className={styles.sectionInner}>
           <div className={`${styles.sectionHeader} ${styles.reveal}`}>
@@ -235,22 +225,9 @@ const LandingPage: React.FC = () => {
             <p className={styles.sectionSubtitle}>Click any card to go directly to that feature</p>
           </div>
           <div className={styles.exploreGrid}>
-            {[
-              { icon: '✎', label: 'Start writing', desc: 'Open the editor and start a monitored writing session', path: '/editor', color: 'rgba(74,222,128,0.1)', textColor: '#4ade80' },
-              { icon: '⊞', label: 'Dashboard', desc: 'View all your writing sessions and authenticity scores', path: '/dashboard', color: 'rgba(96,165,250,0.1)', textColor: '#60a5fa' },
-              { icon: '📊', label: 'Authenticity reports', desc: 'View behavioral, textual and correlation scores with PDF export', path: '/dashboard', color: 'rgba(251,191,36,0.1)', textColor: '#fbbf24' },
-              { icon: '🎓', label: 'Educator dashboard', desc: 'Review all student submissions and flag suspicious writing', path: '/educator', color: 'rgba(167,139,250,0.1)', textColor: '#a78bfa' },
-              { icon: '🔑', label: 'Forgot password', desc: 'Reset your password via email verification link', path: '/forgot-password', color: 'rgba(251,113,133,0.1)', textColor: '#fb7185' },
-              { icon: '👤', label: 'Create account', desc: 'Register as a writer or educator to get started', path: '/login', color: 'rgba(52,211,153,0.1)', textColor: '#34d399' },
-            ].map((card, i) => (
-              <div
-                key={i}
-                className={`${styles.exploreCard} ${styles.reveal}`}
-                onClick={() => navigate(card.path)}
-              >
-                <div className={styles.exploreIcon} style={{ background: card.color, color: card.textColor }}>
-                  {card.icon}
-                </div>
+            {exploreCards.map((card, i) => (
+              <div key={i} className={`${styles.exploreCard} ${styles.reveal}`} onClick={() => navigate(card.path)}>
+                <div className={styles.exploreIcon} style={{ background: card.color, color: card.textColor }}>{card.icon}</div>
                 <div className={styles.exploreCardBody}>
                   <div className={styles.exploreCardTitle}>{card.label}</div>
                   <div className={styles.exploreCardDesc}>{card.desc}</div>
@@ -262,7 +239,7 @@ const LandingPage: React.FC = () => {
         </div>
       </section>
 
-      {/* ── How it works ── */}
+      {/* How it works */}
       <section className={styles.howSection} id="how-it-works">
         <div className={styles.sectionInner}>
           <div className={`${styles.sectionHeader} ${styles.reveal}`}>
@@ -281,7 +258,7 @@ const LandingPage: React.FC = () => {
         </div>
       </section>
 
-      {/* ── Features ── */}
+      {/* Features */}
       <section className={styles.featuresSection} id="features">
         <div className={styles.sectionInner}>
           <div className={`${styles.sectionHeader} ${styles.reveal}`}>
@@ -300,7 +277,7 @@ const LandingPage: React.FC = () => {
         </div>
       </section>
 
-      {/* ── Privacy ── */}
+      {/* Privacy */}
       <section className={styles.privacySection}>
         <div className={styles.sectionInner}>
           <div className={`${styles.privacyCard} ${styles.reveal}`}>
@@ -309,8 +286,7 @@ const LandingPage: React.FC = () => {
               <h2 className={styles.privacyTitle}>We monitor behavior, not content</h2>
               <p className={styles.privacyDesc}>
                 Vi-Notes is built on a privacy-first foundation. We never store what keys you press —
-                only when you press them. Your writing content is encrypted at rest and
-                you control your data at all times.
+                only when you press them. Your writing content is encrypted at rest.
               </p>
               <ul className={styles.privacyList}>
                 <li>✓ No raw keystroke content ever stored</li>
@@ -338,18 +314,16 @@ const LandingPage: React.FC = () => {
         </div>
       </section>
 
-      {/* ── CTA ── */}
+      {/* CTA */}
       <section className={styles.ctaSection}>
         <div className={`${styles.ctaCard} ${styles.reveal}`}>
           <h2 className={styles.ctaTitle}>Ready to verify your writing?</h2>
           <p className={styles.ctaDesc}>Create a free account and generate your first authenticity report in minutes.</p>
-          <button className={styles.ctaPrimary} onClick={() => navigate('/login')}>
-            Get started for free
-          </button>
+          <button className={styles.ctaPrimary} onClick={() => navigate('/login')}>Get started for free</button>
         </div>
       </section>
 
-      {/* ── Footer ── */}
+      {/* Footer */}
       <footer className={styles.footer}>
         <div className={styles.footerTop}>
           <div className={styles.footerBrand}>
@@ -358,9 +332,7 @@ const LandingPage: React.FC = () => {
           </div>
           <div className={styles.footerLinks}>
             {navItems.map((item, i) => (
-              <span key={i} className={styles.footerLink} onClick={() => navigate(item.path)}>
-                {item.label}
-              </span>
+              <span key={i} className={styles.footerLink} onClick={() => navigate(item.path)}>{item.label}</span>
             ))}
             <span className={styles.footerLink} onClick={() => navigate('/login')}>Sign in</span>
           </div>

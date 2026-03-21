@@ -1,0 +1,17 @@
+{
+  "name": "vi-notes",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "client",
+    "server"
+  ],
+  "scripts": {
+    "dev": "concurrently \"npm run dev -w server\" \"npm run dev -w client\"",
+    "build": "npm run build -w client"
+  },
+  "dependencies": {
+    "concurrently": "^9.2.1"
+  }
+}

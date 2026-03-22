@@ -118,6 +118,52 @@ This repository currently serves as:
 
 ---
 
+## Local Development (MVP)
+
+This repo now includes a minimal **frontend + backend** implementation (no AI/ML):
+
+- Backend: Express + MongoDB (auth + writing sessions + keystroke timing metadata)
+- Frontend: Vite + React + Tailwind (login/register + distraction-free editor)
+
+### Prerequisites
+
+- Node.js + npm
+- MongoDB running locally (or a MongoDB connection string)
+
+### Backend (server)
+
+1. Configure env:
+	- Copy `server/.env.sample` → `server/.env`
+	- Update `MONGODB_URI` and `JWT_SECRET`
+
+2. Install + run:
+
+```bash
+cd server
+npm install
+npm run dev
+```
+
+Server health endpoint: `GET http://localhost:5000/health`
+
+### Frontend (client)
+
+1. (Optional) Configure env:
+	- Copy `client/.env.sample` → `client/.env`
+	- Set `VITE_API_URL` (defaults to `http://localhost:5000`)
+
+2. Install + run:
+
+```bash
+cd client
+npm install
+npm run dev
+```
+
+Open: `http://localhost:5173`
+
+---
+
 ## Contributing
 
 Contributions are welcome, especially for **feature requests and their implementation**.  

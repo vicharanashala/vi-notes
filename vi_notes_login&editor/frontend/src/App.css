@@ -1,0 +1,162 @@
+.editor-shell {
+  width: min(900px, 100%);
+  min-height: 100svh;
+  margin: 0 auto;
+  padding: 28px 18px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.editor-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.editor-header h1 {
+  margin: 0;
+  font-size: 2rem;
+}
+
+.editor-header p {
+  margin: 4px 0 0;
+  color: var(--muted-text);
+}
+
+.logout-button {
+  border: 1px solid var(--panel-border);
+  border-radius: 10px;
+  background: var(--editor-bg);
+  color: var(--text);
+  padding: 8px 14px;
+  cursor: pointer;
+}
+
+.logout-button:hover {
+  border-color: var(--focus);
+}
+
+.auth-card {
+  margin-top: 18px;
+  border: 1px solid var(--panel-border);
+  border-radius: 14px;
+  background: var(--editor-bg);
+  padding: 20px;
+}
+
+.auth-card h2 {
+  margin: 0 0 14px;
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.auth-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  color: var(--muted-text);
+}
+
+.auth-form input {
+  border: 1px solid var(--panel-border);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--text);
+  padding: 10px 12px;
+  font: inherit;
+}
+
+.auth-form input:focus {
+  outline: 2px solid var(--focus);
+  outline-offset: 1px;
+}
+
+.auth-form button {
+  margin-top: 4px;
+  border: 1px solid var(--focus);
+  border-radius: 10px;
+  background: var(--focus);
+  color: #fff;
+  padding: 10px 14px;
+  cursor: pointer;
+}
+
+.auth-form button:disabled {
+  opacity: 0.75;
+  cursor: not-allowed;
+}
+
+.auth-error {
+  margin: 0;
+  color: #8e2c2c;
+}
+
+.auth-switch {
+  margin: 14px 0 0;
+  color: var(--muted-text);
+}
+
+.link-button {
+  border: 0;
+  padding: 0;
+  background: none;
+  color: var(--focus);
+  font: inherit;
+  cursor: pointer;
+}
+
+.status-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--muted-text);
+  font-size: 0.92rem;
+}
+
+.editor {
+  width: 100%;
+  resize: none;
+  border: 1px solid var(--panel-border);
+  border-radius: 14px;
+  background: var(--editor-bg);
+  color: var(--text);
+  padding: 20px;
+  line-height: 1.65;
+  font-size: 1.08rem;
+  box-sizing: border-box;
+  min-height: 72vh;
+}
+
+.editor:focus {
+  outline: 2px solid var(--focus);
+  outline-offset: 1px;
+}
+
+.editor-footer {
+  color: var(--muted-text);
+  font-size: 0.92rem;
+  text-align: right;
+  color: var(--muted-text);
+}
+
+@media (max-width: 840px) {
+  .editor-shell {
+    padding: 16px;
+  }
+
+  .editor-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .status-row {
+    font-size: 0.88rem;
+  }
+}

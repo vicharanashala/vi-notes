@@ -1,0 +1,65 @@
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+}
+
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: #f5f5f7;
+  color: #111827;
+}
+
+.editor-shell {
+  min-height: 100vh;
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  padding: 24px 16px;
+}
+
+.editor-container {
+  flex: 1;
+  max-width: 960px;
+  margin: 0 auto;
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.12);
+  padding: 20px 18px;
+  display: flex;
+}
+
+.editor-input {
+  width: 100%;
+  resize: none;
+  border: none;
+  outline: none;
+  font-size: 1.05rem;
+  line-height: 1.7;
+  background: transparent;
+  color: inherit;
+  padding: 4px;
+  min-height: calc(100vh - 120px);
+}
+
+.editor-input::placeholder {
+  color: #9ca3af;
+}
+
+@media (max-width: 640px) {
+  .editor-container {
+    padding: 16px 12px;
+    border-radius: 10px;
+  }
+
+  .editor-input {
+    font-size: 1rem;
+    line-height: 1.6;
+    min-height: calc(100vh - 100px);
+  }
+}

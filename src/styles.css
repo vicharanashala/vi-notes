@@ -1,0 +1,213 @@
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+}
+
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: #050505;
+  color: #f9fafb;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+.app-root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: radial-gradient(circle at top, #050505 0, #050505 55%, #000000 100%);
+}
+
+.app-header {
+  padding: 18px 6vw 14px;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.3);
+  backdrop-filter: blur(18px);
+  background: linear-gradient(to bottom, rgba(15, 15, 15, 0.9), rgba(15, 15, 15, 0.78));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.brand-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 6px;
+}
+
+.brand-mark {
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  background: radial-gradient(circle at 30% 20%, #e5e7eb, #4b5563 55%, #050505 100%);
+  box-shadow: 0 0 0 1px rgba(156, 163, 175, 0.6), 0 0 22px rgba(249, 250, 251, 0.5);
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.app-title {
+  margin: 0;
+  font-size: 1.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #f9fafb;
+}
+
+.app-subtitle {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #9ca3af;
+}
+
+.app-tagline {
+  margin: 4px 0 0;
+  max-width: 640px;
+  font-size: 0.95rem;
+  color: #d1d5db;
+}
+
+.editor-shell {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 22px 6vw 30px;
+}
+
+.editor-panel {
+  flex: 1;
+  max-width: 1040px;
+  display: flex;
+  flex-direction: column;
+  background: #121212;
+  border-radius: 18px;
+  border: 2px solid #27272a;
+  box-shadow: 0 20px 55px rgba(0, 0, 0, 0.7);
+  padding: 20px 20px 16px;
+}
+
+.editor-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 12px;
+}
+
+.editor-title {
+  margin: 0 0 4px;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #f9fafb;
+}
+
+.editor-description {
+  margin: 0;
+  font-size: 0.82rem;
+  color: #9ca3af;
+}
+
+.editor-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.editor-button {
+  border-radius: 999px;
+  border: 1px solid transparent;
+  padding: 6px 14px;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.16s ease, border-color 0.16s ease, transform 0.08s ease;
+}
+
+.editor-button:active {
+  transform: translateY(1px);
+}
+
+.editor-button-primary {
+  background: linear-gradient(to right, #fafafa, #e5e5e5);
+  color: #111827;
+  border-color: #e5e5e5;
+}
+
+.editor-button-primary:hover {
+  background: linear-gradient(to right, #e5e5e5, #d4d4d4);
+}
+
+.editor-button-secondary {
+  background: #18181b;
+  color: #e5e7eb;
+  border-color: #3f3f46;
+}
+
+.editor-button-secondary:hover {
+  background: #27272a;
+}
+
+.editor-pill {
+  align-self: flex-start;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid #9ca3af;
+  color: #e5e7eb;
+  background: linear-gradient(to bottom right, #18181b, #27272a);
+}
+
+.editor-input {
+  width: 100%;
+  flex: 1;
+  resize: none;
+  border: 2px solid #27272a;
+  outline: none;
+  font-size: 0.98rem;
+  line-height: 1.7;
+  background: #18181b;
+  color: #f9fafb;
+  padding: 12px 10px 10px;
+  border-radius: 10px;
+  box-shadow: inset 0 0 0 1px rgba(55, 65, 81, 0.5);
+  min-height: 360px;
+}
+
+.editor-input::placeholder {
+  color: #6b7280;
+}
+
+.editor-input:focus-visible {
+  box-shadow: inset 0 0 0 1px #e5e7eb, 0 0 0 1px #e5e7eb;
+}
+
+@media (max-width: 640px) {
+  .app-header {
+    padding-inline: 16px;
+  }
+
+  .editor-shell {
+    padding-inline: 12px;
+  }
+
+  .editor-input {
+    font-size: 0.94rem;
+    line-height: 1.6;
+  }
+}

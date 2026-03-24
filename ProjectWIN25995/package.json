@@ -1,0 +1,20 @@
+{
+  "name": "project",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+   "scripts": {
+    "start": "concurrently \"npm run mongo\" \"npm run backend\" \"npm run frontend\"",
+
+    "mongo": "mongod --dbpath ./data",
+    "backend": "cd backend && npx nodemon mongo.js",
+    "frontend": "cd frontend && npm run dev"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "concurrently": "^9.2.1"
+  }
+}

@@ -1,0 +1,399 @@
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=JetBrains+Mono:wght@300;400;500&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #0a0b0d;
+  --surface: #111318;
+  --border: #1e2128;
+  --border-active: #2e3340;
+  --text-primary: #e8eaf0;
+  --text-secondary: #5a6070;
+  --text-muted: #363c4a;
+  --accent: #4fffb0;
+  --accent-dim: rgba(79,255,176,0.08);
+  --accent-dim2: rgba(79,255,176,0.15);
+  --warn: #ff6b4a;
+  --warn-dim: rgba(255,107,74,0.1);
+  --warn-border: rgba(255,107,74,0.3);
+  --font-ui: 'Syne', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+body {
+  background: var(--bg);
+}
+
+/* ── Root layout ─────────────────────────────── */
+.vi-root {
+  min-height: 100vh;
+  background: var(--bg);
+  font-family: var(--font-ui);
+  color: var(--text-primary);
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── Header ──────────────────────────────────── */
+.vi-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 32px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.vi-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.vi-logo-mark {
+  width: 32px;
+  height: 32px;
+  border: 2px solid var(--accent);
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--accent);
+  letter-spacing: -0.5px;
+  font-family: var(--font-ui);
+}
+
+.vi-logo-text {
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  color: var(--text-primary);
+}
+
+.vi-logo-text span { color: var(--accent); }
+
+.vi-header-status {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-family: var(--font-mono);
+  color: var(--text-secondary);
+  letter-spacing: 0.5px;
+}
+
+.vi-status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  animation: pulse-dot 2s ease-in-out infinite;
+}
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.3; }
+}
+
+/* ── Body ────────────────────────────────────── */
+.vi-body {
+  display: flex;
+  flex: 1;
+}
+
+/* ── Editor pane ─────────────────────────────── */
+.vi-editor-pane {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 40px 48px;
+  max-width: 820px;
+}
+
+.vi-editor-label {
+  font-size: 10px;
+  font-family: var(--font-mono);
+  letter-spacing: 2px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+
+.vi-textarea-wrapper {
+  position: relative;
+  flex: 1;
+}
+
+.vi-textarea {
+  width: 100%;
+  min-height: 520px;
+  background: transparent;
+  border: none;
+  outline: none;
+  resize: none;
+  font-family: var(--font-mono);
+  font-size: 15px;
+  font-weight: 300;
+  line-height: 1.85;
+  color: var(--text-primary);
+  caret-color: var(--accent);
+  padding: 0;
+  letter-spacing: 0.2px;
+}
+
+.vi-textarea::placeholder {
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+.vi-underline {
+  height: 1px;
+  background: var(--border);
+  margin-top: 24px;
+  position: relative;
+  overflow: hidden;
+}
+
+.vi-underline::after {
+  content: '';
+  position: absolute;
+  left: 0; top: 0;
+  height: 1px;
+  background: var(--accent);
+  width: 0;
+  transition: width 0.4s ease;
+}
+
+.vi-underline.active::after { width: 100%; }
+
+/* ── Stats bar ───────────────────────────────── */
+.vi-stats-bar {
+  display: flex;
+  gap: 32px;
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+}
+
+.vi-stat { display: flex; flex-direction: column; gap: 4px; }
+
+.vi-stat-value {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  letter-spacing: -0.5px;
+}
+
+.vi-stat-label {
+  font-size: 10px;
+  color: var(--text-muted);
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+/* ── Paste alert banner ──────────────────────── */
+.vi-paste-alert {
+  background: var(--warn-dim);
+  border: 1px solid var(--warn-border);
+  border-radius: 8px;
+  padding: 12px 16px;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 20px;
+  animation: slide-in 0.25s ease;
+}
+
+.vi-paste-alert-icon { font-size: 14px; flex-shrink: 0; margin-top: 1px; }
+
+.vi-paste-alert-text {
+  font-size: 12px;
+  font-family: var(--font-mono);
+  color: var(--warn);
+  line-height: 1.5;
+}
+
+.vi-paste-alert-dismiss {
+  margin-left: auto;
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  font-size: 14px;
+  flex-shrink: 0;
+  line-height: 1;
+  padding: 0 0 0 8px;
+}
+
+.vi-paste-alert-dismiss:hover { color: var(--text-secondary); }
+
+/* ── Sidebar ─────────────────────────────────── */
+.vi-sidebar {
+  width: 320px;
+  border-left: 1px solid var(--border);
+  background: var(--surface);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.vi-sidebar-header {
+  padding: 20px 24px 16px;
+  border-bottom: 1px solid var(--border);
+  font-size: 10px;
+  font-family: var(--font-mono);
+  letter-spacing: 2px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.vi-event-count {
+  background: var(--accent-dim);
+  color: var(--accent);
+  border: 1px solid rgba(79,255,176,0.2);
+  border-radius: 100px;
+  padding: 2px 8px;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+/* ── Event list ──────────────────────────────── */
+.vi-events-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.vi-events-list::-webkit-scrollbar { width: 4px; }
+.vi-events-list::-webkit-scrollbar-track { background: transparent; }
+.vi-events-list::-webkit-scrollbar-thumb { background: var(--border-active); border-radius: 4px; }
+
+.vi-event-item {
+  border-radius: 8px;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  animation: slide-in 0.25s ease;
+}
+
+@keyframes slide-in {
+  from { opacity: 0; transform: translateY(-6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.vi-event-item.paste  { border-color: var(--warn-border); background: var(--warn-dim); }
+.vi-event-item.typing { border-color: var(--accent-dim2); }
+
+.vi-event-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+
+.vi-event-badge {
+  font-size: 9px;
+  font-family: var(--font-mono);
+  font-weight: 500;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 2px 7px;
+  border-radius: 4px;
+}
+
+.vi-event-badge.paste  { color: var(--warn);   background: rgba(255,107,74,0.12); }
+.vi-event-badge.typing { color: var(--accent);  background: var(--accent-dim); }
+
+.vi-event-time {
+  font-size: 10px;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+}
+
+.vi-event-detail {
+  font-size: 12px;
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  line-height: 1.5;
+}
+
+.vi-event-detail strong { color: var(--text-primary); }
+
+/* ── Empty state ─────────────────────────────── */
+.vi-empty {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: var(--text-muted);
+  padding: 40px 24px;
+  text-align: center;
+}
+
+.vi-empty-icon  { font-size: 28px; opacity: 0.4; }
+
+.vi-empty-text {
+  font-size: 12px;
+  font-family: var(--font-mono);
+  line-height: 1.6;
+  letter-spacing: 0.3px;
+}
+
+/* ── Authenticity score ──────────────────────── */
+.vi-score-section {
+  padding: 20px 24px;
+  border-top: 1px solid var(--border);
+}
+
+.vi-score-label {
+  font-size: 10px;
+  font-family: var(--font-mono);
+  letter-spacing: 2px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.vi-score-bar-track {
+  height: 4px;
+  background: var(--border);
+  border-radius: 4px;
+  overflow: hidden;
+  margin-bottom: 8px;
+}
+
+.vi-score-bar-fill {
+  height: 100%;
+  border-radius: 4px;
+  transition: width 0.5s ease, background 0.5s ease;
+}
+
+.vi-score-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.vi-score-pct {
+  font-size: 20px;
+  font-weight: 700;
+  font-family: var(--font-mono);
+}
+
+.vi-score-desc {
+  font-size: 10px;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  text-align: right;
+}

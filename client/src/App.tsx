@@ -3,10 +3,10 @@ import React, { useRef, useState } from 'react';
 type KeystrokeEventType = 'down' | 'up';
 
 interface KeystrokeSample {
-  t: number; // absolute timestamp (ms since epoch)
-  dt: number | null; // ms since previous event
+  t: number; 
+  dt: number | null; 
   kind: KeystrokeEventType;
-  isCharKey: boolean; // metadata only, not the character itself
+  isCharKey: boolean; 
 }
 
 export const App: React.FC = () => {
@@ -23,7 +23,7 @@ export const App: React.FC = () => {
     const last = lastEventTimeRef.current;
     const dt = last == null ? null : nowPerf - last;
 
-    // Do NOT store event.key or event.code – we keep only timing + coarse type info
+    
     const isCharKey =
       event.key.length === 1 && !event.ctrlKey && !event.metaKey && !event.altKey;
 
@@ -50,7 +50,7 @@ export const App: React.FC = () => {
         textareaRef.current.setSelectionRange(content.length, content.length);
       }
     } catch {
-      // ignore copy errors for now
+      
     }
   };
 

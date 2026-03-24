@@ -1,130 +1,61 @@
-# Vi-Notes
+# Vi-Notes 🖋️
 
-**Vi-Notes** is an authenticity verification platform designed to distinguish genuine human-written content from AI-generated or AI-assisted text. The system focuses on analyzing **writing behavior** alongside **statistical and linguistic characteristics** of the text to establish reliable authorship verification.
+**Authenticity verification through keystroke dynamics and behavioral forensics.**
 
-This repository represents the **design and conceptual foundation** for the Vi-Notes system.
+Vi-Notes is a premium writing platform designed to prove human authorship. By analyzing the unique "statistical signature" of your typing rhythm, it distinguishes genuine human composition from AI-generated or scripted text.
 
----
+## 🚀 Vision
+In an era of ubiquitous AI text, Vi-Notes restores trust in the written word. We verify *how* you write, not just *what* you write.
 
-## Motivation
+## ✨ Key Features
+- **Privacy-First Monitoring**: Logs high-resolution timing data (`performance.now()`) without storing any raw character input.
+- **Rhythm Analysis Engine**: Calculates dwell times and standard deviation to detect bot-like consistency.
+- **Authenticity Dashboard**: A complete history of sessions with detailed "Human Confidence" report cards.
+- **Real-time Feedback**: A live "Human Rhythm Index" meter that gives immediate behavioral feedback.
+- **Premium Aesthetics**: A distraction-free, glassmorphism-inspired dark UI designed for professional writers.
 
-With the widespread availability of AI writing tools, verifying true human authorship has become increasingly challenging. Most existing detection methods rely primarily on textual analysis, which can be inconsistent and easy to bypass.
+## 🧠 Core Methodology
+Human writing is naturally erratic and iterative. Vi-Notes captures:
+- **Variable Typing Speeds**: Natural rhythm vs. robotic uniformity.
+- **Dwell Time Analysis**: The micro-duration of internal key presses.
+- **Anonymized Data**: We store timing pairs `{down, up}` ensuring your content remains 100% private.
 
-Vi-Notes approaches this problem by combining:
-- Behavioral signals from the writing process
-- Statistical analysis of the written content
-- Correlation between how content is written and what is written
+## 🛠 Project Structure
+```text
+/Project
+├── /frontend    # React + TypeScript + Vite
+├── /backend     # Node.js + Express + MongoDB
+├── /docs        # Implementation Plans & Walkthroughs
+└── README.md
+```
 
----
+## 🛠 Tech Stack
+- **Frontend**: React, TypeScript, Vite, lucide-react, jspdf.
+- **Backend**: Node.js, Express, Mongoose.
+- **Database**: MongoDB.
 
-## Core Idea
+## 🎯 Getting Started
 
-Human writing naturally includes:
-- Variable typing speeds
-- Pauses during thinking
-- Revisions during idea formation
-- Irregular sentence structures
-- A relationship between content complexity and editing frequency
+### 1. Requirements
+- Node.js (v18+)
+- MongoDB (Running locally on port 27017)
 
-AI-generated or pasted text often lacks these behavioral signatures.
+### 2. Setup
+```bash
+# Clone the repository
+git clone https://github.com/susreepatro18/vi-notes.git
+cd vi-notes
 
-Vi-Notes is designed to capture and analyze these characteristics to assess authorship authenticity.
+# Setup Backend
+cd backend
+npm install
+node index.js
 
----
-
-## Key Features
-
-### Writing Session Monitoring
-- Capture keystroke timing metadata (not raw key content)
-- Track pauses, deletions, edits, and writing flow
-- Detect pasted or externally inserted text blocks
-
-### Behavioral Pattern Analysis
-- Pause distribution before sentences and paragraphs
-- Typing speed variance
-- Revision frequency relative to text complexity
-- Micro-pauses around punctuation and structural boundaries
-
-### Textual Statistical Analysis
-- Sentence length variation
-- Vocabulary diversity metrics
-- Stylistic consistency analysis
-- Linguistic irregularities typical of human writing
-
-### Cross-Verification Engine
-- Correlate keyboard behavior with text evolution
-- Identify mismatches between behavioral data and content
-- Flag suspicious uniformity patterns
-
-### Authenticity Reports
-- Confidence score for human authorship
-- Highlighted suspicious segments
-- Supporting behavioral and textual indicators
-- Shareable verification summaries
+# Setup Frontend
+cd ../frontend
+npm install
+npm run dev
+```
 
 ---
-
-## Tech Stack (MERN Architecture)
-
-### Frontend
-- React
-- TypeScript
-- Electron for desktop-level keyboard event access
-
-### Backend
-- Node.js
-- Express.js
-- RESTful APIs for session handling and analysis
-
-### Database
-- MongoDB
-- Encrypted storage for writing sessions, keystroke metadata, and reports
-
-### Machine Learning
-- TensorFlow / PyTorch
-- Supervised learning for human vs AI-assisted writing
-- Unsupervised anomaly detection
-- NLP-based statistical signature analysis
-
----
-
-## Privacy & Ethics
-
-Vi-Notes is designed with privacy-first principles:
-
-- No storage of raw keystroke content
-- Only timing, frequency, and structural metadata is collected
-- Encrypted data storage
-- User-controlled session tracking
-- Monitoring limited strictly to active writing sessions
-
----
-
-## Project Goals
-
-- Restore trust in written content authenticity
-- Differentiate between human-written, AI-assisted, and AI-generated text
-- Adapt detection methods as AI writing tools evolve
-- Maintain ethical, transparent, and privacy-conscious verification
-
----
-
-## Repository Scope
-
-This repository currently serves as:
-- A design reference
-- A research and experimentation space
-- A foundation for future MERN-based implementation
-
----
-
-## Contributing
-
-Contributions are welcome, especially for **feature requests and their implementation**.  
-If you are interested in working on an existing feature request or proposing a new one, please open or comment on an issue to start the discussion.
-
----
-
-## License
-
-This project is licensed under the MIT License.
+*Developed with a focus on integrity, privacy, and user experience.*

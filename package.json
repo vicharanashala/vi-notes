@@ -1,0 +1,23 @@
+{
+  "name": "vinotes-project",
+  "version": "1.0.0",
+  "description": "Vi-Notes - Authenticity Verification Platform",
+  "private": true,
+  "scripts": {
+    "dev": "concurrently \"npm run backend-dev\" \"npm run frontend-dev\"",
+    "backend-dev": "cd backend && npm run dev",
+    "frontend-dev": "cd frontend && npm start",
+    "backend-start": "cd backend && npm start",
+    "frontend-build": "cd frontend && npm run build",
+    "electron-dev": "cd frontend && npm run electron-dev",
+    "electron-build": "cd frontend && npm run electron-build",
+    "install-all": "npm install && cd backend && npm install && cd ../frontend && npm install",
+    "build": "cd frontend && npm run build && cd ../backend && npm start"
+  },
+  "dependencies": {
+    "strip-comments": "^2.0.1"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1"
+  }
+}

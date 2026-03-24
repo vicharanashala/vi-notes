@@ -1,0 +1,35 @@
+:root {
+  --bg-top: #f5eddc;
+  --bg-bottom: #efe2c5;
+  --text: #2b2419;
+  --muted-text: #5f5444;
+  --editor-bg: #fffaf2;
+  --panel-border: #cdbda0;
+  --focus: #345f48;
+
+  font-family: Georgia, Cambria, 'Times New Roman', serif;
+  color: var(--text);
+  background: linear-gradient(170deg, var(--bg-top), var(--bg-bottom));
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+h1,
+p {
+  margin: 0;
+}

@@ -1,0 +1,13 @@
+# dependencies
+node_modules/
+client/node_modules/
+server/node_modules/
+
+# environment variables - never push this!
+server/.env
+
+# build output
+client/dist/
+
+# logs
+npm-debug.log*

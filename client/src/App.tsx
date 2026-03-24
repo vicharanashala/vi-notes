@@ -9,9 +9,15 @@ interface KeystrokeSample {
   isCharKey: boolean; 
 }
 
+interface PasteSample {
+  t: number;
+  length: number;
+}
+
 export const App: React.FC = () => {
   const [content, setContent] = useState('');
   const [keystrokes, setKeystrokes] = useState<KeystrokeSample[]>([]);
+  const [pastes, setPastes] = useState<PasteSample[]>([]);
   const lastEventTimeRef = useRef<number | null>(null);
   const textareaRef = useRef<HTMLTextAreaElement | null>(null);
 
@@ -77,6 +83,21 @@ export const App: React.FC = () => {
   };
 
   const lastSample = keystrokes[keystrokes.length - 1] ?? null;
+  const totalPastedChars = pastes.reduce((sum, sample) => sum + sample.length, 0);
+
+  const handlePaste = (event: React.ClipboardEvent<HTMLTextAreaElement>) => {
+    const text = event.clipboardData.getData('text/plain') ?? '';
+
+    setPastes((prev) => [
+      ...prev,
+      {
+        t: Date.now(),
+        length: text.length,
+      },
+    ]);
+
+    // Let the browser perform the actual paste into the textarea
+  };
 
   return (
     <div className="app-root">
@@ -113,6 +134,11 @@ export const App: React.FC = () => {
                   Δt: {lastSample.dt.toFixed(0)} ms
                 </span>
               )}
+              {pastes.length > 0 && (
+                <span className="editor-pill editor-pill-muted">
+                  Pastes: {pastes.length} · {totalPastedChars} chars
+                </span>
+              )}
             </div>
           </header>
 
@@ -143,6 +169,7 @@ export const App: React.FC = () => {
             onChange={(event) => setContent(event.target.value)}
             onKeyDown={(event) => recordKeystroke('down', event)}
             onKeyUp={(event) => recordKeystroke('up', event)}
+            onPaste={handlePaste}
           />
         </section>
       </main>

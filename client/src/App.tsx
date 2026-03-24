@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 
 type KeystrokeEventType = 'down' | 'up';
 
@@ -14,12 +14,42 @@ interface PasteSample {
   length: number;
 }
 
+interface SessionRecord {
+  id: string;
+  createdAt: string;
+  content: string;
+  keystrokes: KeystrokeSample[];
+  pastes: PasteSample[];
+  userId: string | null;
+}
+
+const SESSIONS_KEY = 'viNotesSessions';
+
+const loadSessions = (): SessionRecord[] => {
+  try {
+    const raw = localStorage.getItem(SESSIONS_KEY);
+    return raw ? (JSON.parse(raw) as SessionRecord[]) : [];
+  } catch {
+    return [];
+  }
+};
+
+const persistSessions = (sessions: SessionRecord[]) => {
+  localStorage.setItem(SESSIONS_KEY, JSON.stringify(sessions));
+};
+
 export const App: React.FC = () => {
   const [content, setContent] = useState('');
   const [keystrokes, setKeystrokes] = useState<KeystrokeSample[]>([]);
   const [pastes, setPastes] = useState<PasteSample[]>([]);
+  const [sessions, setSessions] = useState<SessionRecord[]>([]);
+  const [selectedSessionId, setSelectedSessionId] = useState<string | null>(null);
   const lastEventTimeRef = useRef<number | null>(null);
   const textareaRef = useRef<HTMLTextAreaElement | null>(null);
+
+  useEffect(() => {
+    setSessions(loadSessions());
+  }, []);
 
   const recordKeystroke = (
     kind: KeystrokeEventType,
@@ -99,6 +129,38 @@ export const App: React.FC = () => {
     // Let the browser perform the actual paste into the textarea
   };
 
+  const handleSaveSession = () => {
+    if (!content.trim() && keystrokes.length === 0 && pastes.length === 0) return;
+
+    const now = new Date();
+    const id = `session-${now.getTime()}`;
+
+    const record: SessionRecord = {
+      id,
+      createdAt: now.toISOString(),
+      content,
+      keystrokes,
+      pastes,
+      // Placeholder for now; can be wired to real auth user later
+      userId: 'local-user',
+    };
+
+    const updated = [...sessions, record];
+    setSessions(updated);
+    persistSessions(updated);
+    setSelectedSessionId(record.id);
+  };
+
+  const handleLoadSession = (id: string) => {
+    const found = sessions.find((s) => s.id === id);
+    if (!found) return;
+
+    setSelectedSessionId(id);
+    setContent(found.content);
+    setKeystrokes(found.keystrokes);
+    setPastes(found.pastes);
+  };
+
   return (
     <div className="app-root">
       <header className="app-header">
@@ -139,6 +201,11 @@ export const App: React.FC = () => {
                   Pastes: {pastes.length} · {totalPastedChars} chars
                 </span>
               )}
+              {sessions.length > 0 && (
+                <span className="editor-pill editor-pill-muted">
+                  Sessions saved: {sessions.length}
+                </span>
+              )}
             </div>
           </header>
 
@@ -157,6 +224,13 @@ export const App: React.FC = () => {
             >
               Save as file
             </button>
+            <button
+              type="button"
+              className="editor-button editor-button-secondary"
+              onClick={handleSaveSession}
+            >
+              Save session
+            </button>
           </div>
 
           <textarea
@@ -172,6 +246,43 @@ export const App: React.FC = () => {
             onPaste={handlePaste}
           />
         </section>
+        {sessions.length > 0 && (
+          <aside className="sessions-panel" aria-label="Saved sessions">
+            <h3 className="sessions-title">Sessions</h3>
+            <ul className="sessions-list">
+              {sessions
+                .slice()
+                .reverse()
+                .map((session) => {
+                  const isActive = session.id === selectedSessionId;
+                  const created = new Date(session.createdAt);
+                  const label = created.toLocaleString(undefined, {
+                    hour: '2-digit',
+                    minute: '2-digit',
+                    day: '2-digit',
+                    month: 'short',
+                  });
+
+                  const preview = session.content.trim().slice(0, 40) || 'Empty session';
+
+                  return (
+                    <li key={session.id}>
+                      <button
+                        type="button"
+                        className={
+                          'session-item' + (isActive ? ' session-item-active' : '')
+                        }
+                        onClick={() => handleLoadSession(session.id)}
+                      >
+                        <span className="session-label">{label}</span>
+                        <span className="session-preview">{preview}</span>
+                      </button>
+                    </li>
+                  );
+                })}
+            </ul>
+          </aside>
+        )}
       </main>
     </div>
   );

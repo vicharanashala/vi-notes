@@ -1,4 +1,4 @@
-// App.tsx - sets up our page routes
+// App.tsx - sets up page routes
 
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
 import Register from './pages/Register'

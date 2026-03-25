@@ -1,4 +1,4 @@
-// index.js - main entry point for our backend server
+// index.js - main entry point for backend server
 
 const express = require('express')
 const mongoose = require('mongoose')
@@ -8,10 +8,10 @@ require('dotenv').config()
 const authRoutes = require('./routes/auth')
 const app = express()
 
-// middleware - lets us read JSON from requests
+// middleware - read JSON from requests
 app.use(express.json())
 
-// allows our React frontend to talk to this server
+// allows React frontend to talk to this server
 app.use(cors())
 
 // test route - just to confirm server is working

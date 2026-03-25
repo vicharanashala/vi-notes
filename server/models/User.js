@@ -1,4 +1,4 @@
-// User.js - defines what a user looks like in our database
+// User.js - defines what a user looks like in database
 
 const mongoose = require('mongoose')
 

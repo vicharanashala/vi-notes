@@ -128,3 +128,48 @@ If you are interested in working on an existing feature request or proposing a n
 ## License
 
 This project is licensed under the MIT License.
+
+---
+
+## Implementation Progress
+
+- [x] Feature 1: User login and registration
+- [x] Feature 2: Basic writing editor
+- [x] Feature 3: Capture keystroke timing
+- [x] Feature 4: Detect pasted text
+- [x] Feature 5: Save writing session data
+
+Detailed feature documentation:
+- `docs/FEATURE-01-user-auth.md`
+- `docs/FEATURE-02-basic-writing-editor.md`
+- `docs/FEATURE-03-keystroke-timing.md`
+- `docs/FEATURE-04-paste-detection.md`
+- `docs/FEATURE-05-save-writing-session-data.md`
+
+Architecture and no-clash roadmap:
+- `docs/IMPLEMENTATION-ROADMAP.md`
+
+## Project Structure
+
+```
+vi-notes/
+	backend/        # Node + Express + MongoDB API
+	frontend/       # React + TypeScript frontend
+  docs/           # Feature-wise implementation docs
+  README.md
+```
+
+## Local Setup
+
+1. Install dependencies from the root:
+	- `npm install`
+2. Create env files:
+	- `cp backend/.env.example backend/.env`
+	- `cp frontend/.env.example frontend/.env`
+3. Ensure MongoDB is running locally.
+4. Start backend:
+	- `npm run dev:server`
+5. Start frontend:
+	- `npm run dev:web`
+
+Frontend runs on `http://localhost:5173` and backend on `http://localhost:5001`.

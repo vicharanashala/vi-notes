@@ -1,0 +1,25 @@
+This application is basically a simple text editor that can understand how a user is entering text, 
+whether they are typing it manually or just pasting it. When we start the monitoring, the editor begins tracking 
+everything in the background. It counts how many keys are pressed and how the text is growing.
+
+If the user types normally, the text increases step by step and the system records it as genuine typing.
+But if the user pastes something, a large amount of text appears instantly.
+ The application detects this difference and identifies it as a paste action. 
+It also records how many characters were pasted and shows a small notification to indicate that 
+a paste has been detected.
+
+While this is happening, the application keeps updating statistics like total characters, keys pressed,
+ and number of paste events. It also gives a basic idea of how suspicious the activity is based on how often
+pasting happens.
+
+Once the user stops monitoring, all the collected data is sent to the backend server. 
+The server then stores this information in a database so that it can be used later for analysis.
+ This helps in understanding whether the content was mostly typed or copied.
+
+To use the application, first the backend server and frontend need to be started. 
+After opening the app in the browser, the user clicks on “Start Monitoring” to begin. 
+Then they can type or paste text into the editor and observe how the system responds. When finished, 
+clicking “Stop Monitoring” will save the data. There is also a clear option to reset everything and start again.
+
+Overall, this project is useful for situations where we need to check whether 
+content is original or pasted, like in online tests or writing tasks.

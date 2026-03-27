@@ -132,7 +132,7 @@ export default function App() {
   }
 const saveLogToBackend = async () => {
   try {
-    const res = await fetch('http://localhost:5000/save-log', {
+    const res = await fetch('/api/save-log', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({

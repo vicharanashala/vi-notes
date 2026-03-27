@@ -1,0 +1,275 @@
+:root {
+  font-family: "Manrope", "Segoe UI", sans-serif;
+  color: #111827;
+  background: radial-gradient(circle at top left, #ecfccb 0%, #f8fafc 45%, #e0f2fe 100%);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+.app-shell {
+  min-height: 100vh;
+  display: flex;
+  padding: 20px;
+}
+
+.auth-card,
+.success-card {
+  width: min(520px, 100%);
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid rgba(17, 24, 39, 0.08);
+  border-radius: 20px;
+  box-shadow: 0 16px 40px rgba(15, 23, 42, 0.12);
+  padding: 28px;
+  backdrop-filter: blur(3px);
+}
+
+.editor-shell {
+  width: min(1100px, 100%);
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 16px;
+}
+
+.session-panel,
+.editor-panel {
+  background: rgba(255, 255, 255, 0.95);
+  border: 1px solid rgba(17, 24, 39, 0.08);
+  border-radius: 18px;
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.1);
+}
+
+.session-panel {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.session-user {
+  margin: 4px 0 0;
+  color: #334155;
+  font-size: 0.9rem;
+}
+
+.session-list {
+  display: grid;
+  gap: 8px;
+  overflow: auto;
+  max-height: 52vh;
+}
+
+.session-item {
+  text-align: left;
+  display: grid;
+  gap: 4px;
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
+  color: #0f172a;
+  border-radius: 10px;
+  padding: 10px;
+}
+
+.session-item small {
+  color: #64748b;
+}
+
+.session-item.active {
+  border-color: #0891b2;
+  background: #ecfeff;
+}
+
+.editor-panel {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.title-input {
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 1.02rem;
+  font-weight: 700;
+}
+
+.writing-area {
+  min-height: 58vh;
+  border: 1px solid #d1d5db;
+  border-radius: 12px;
+  padding: 14px;
+  resize: vertical;
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+.writing-area:focus,
+.title-input:focus {
+  outline: none;
+  border-color: #0ea5e9;
+  box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.16);
+}
+
+.editor-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.stats-row {
+  display: flex;
+  gap: 10px;
+  color: #475569;
+  font-size: 0.92rem;
+}
+
+.action-row {
+  display: flex;
+  gap: 8px;
+}
+
+.secondary-btn {
+  background: linear-gradient(135deg, #64748b, #475569);
+}
+
+.ghost-btn {
+  background: #e2e8f0;
+  color: #0f172a;
+}
+
+.status-text,
+.hint-text {
+  color: #475569;
+  margin: 0;
+}
+
+.empty-editor {
+  min-height: 58vh;
+  border: 1px dashed #94a3b8;
+  border-radius: 12px;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  gap: 8px;
+  padding: 24px;
+}
+
+h1 {
+  margin: 0;
+  font-size: 1.8rem;
+}
+
+.subtitle,
+.info-text {
+  color: #4b5563;
+  margin-top: 10px;
+  line-height: 1.45;
+}
+
+.auth-form {
+  margin-top: 18px;
+  display: grid;
+  gap: 10px;
+}
+
+label {
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+input {
+  border: 1px solid #d1d5db;
+  border-radius: 10px;
+  font-size: 1rem;
+  padding: 12px;
+  outline: none;
+}
+
+input:focus {
+  border-color: #0ea5e9;
+  box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.18);
+}
+
+button {
+  border: none;
+  border-radius: 10px;
+  padding: 12px 14px;
+  background: linear-gradient(135deg, #0ea5e9, #0891b2);
+  color: white;
+  font-weight: 700;
+  font-size: 0.96rem;
+  cursor: pointer;
+  transition: transform 140ms ease, box-shadow 140ms ease;
+}
+
+button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 18px rgba(8, 145, 178, 0.25);
+}
+
+button:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.error-text {
+  color: #b91c1c;
+  font-size: 0.92rem;
+  margin: 2px 0 4px;
+}
+
+.toggle-group {
+  margin-top: 14px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.toggle-group button {
+  background: #e2e8f0;
+  color: #0f172a;
+}
+
+.toggle-group button.active {
+  background: #0f172a;
+  color: #ffffff;
+}
+
+@media (max-width: 560px) {
+  .auth-card,
+  .success-card {
+    padding: 20px;
+    border-radius: 16px;
+  }
+
+  h1 {
+    font-size: 1.45rem;
+  }
+}
+
+@media (max-width: 920px) {
+  .editor-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .session-list {
+    max-height: 220px;
+  }
+
+  .writing-area {
+    min-height: 44vh;
+  }
+}

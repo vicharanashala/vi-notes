@@ -1,0 +1,162 @@
+/* Animated background and glassmorphism styling */
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&family=Inter:wght@400;500;600&display=swap');
+
+.editor-layout {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
+  display: flex;
+  flex-direction: column;
+  font-family: 'Inter', sans-serif;
+  color: #333;
+  transition: background 0.5s ease;
+}
+
+.glass {
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.07);
+}
+
+.editor-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.nav-brand {
+  font-family: 'Outfit', sans-serif;
+  font-weight: 600;
+  font-size: 1.5rem;
+  background: linear-gradient(90deg, #4b6cb7 0%, #182848 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  letter-spacing: -0.5px;
+}
+
+.nav-actions {
+  display: flex;
+  gap: 1rem;
+}
+
+.action-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1.2rem;
+  border-radius: 8px;
+  border: none;
+  background: white;
+  color: #4b6cb7;
+  font-family: 'Inter', sans-serif;
+  font-weight: 500;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.action-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.action-btn.saved {
+  background: #e8f5e9;
+  color: #2e7d32;
+}
+
+.action-btn.logout {
+  color: #d32f2f;
+}
+
+.action-btn.logout:hover {
+  background: #ffebee;
+}
+
+.editor-container {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  padding: 2rem;
+}
+
+.editor-wrapper {
+  width: 100%;
+  max-width: 900px;
+  border-radius: 16px;
+  padding: 2.5rem;
+  display: flex;
+  flex-direction: column;
+  transition: all 0.3s ease;
+}
+
+.editor-wrapper:focus-within {
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+  border-color: rgba(75, 108, 183, 0.2);
+}
+
+.distraction-free-editor {
+  flex: 1;
+  width: 100%;
+  font-size: 1.25rem;
+  line-height: 1.8;
+  border: none;
+  outline: none;
+  resize: none;
+  background-color: transparent;
+  color: #2c3e50;
+  font-family: 'Inter', sans-serif;
+}
+
+.distraction-free-editor::placeholder {
+  color: #adb5bd;
+  font-weight: 300;
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+  .editor-layout {
+    background: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%);
+    color: #e0e0e0;
+  }
+  .glass {
+    background: rgba(15, 23, 42, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  .nav-brand {
+    background: linear-gradient(90deg, #a1c4fd 0%, #c2e9fb 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .action-btn {
+    background: rgba(255, 255, 255, 0.1);
+    color: #e2e8f0;
+  }
+  .action-btn:hover {
+    background: rgba(255, 255, 255, 0.2);
+  }
+  .action-btn.saved {
+    background: rgba(46, 125, 50, 0.3);
+    color: #a5d6a7;
+  }
+  .action-btn.logout {
+    color: #ef9a9a;
+  }
+  .action-btn.logout:hover {
+    background: rgba(211, 47, 47, 0.2);
+  }
+  .distraction-free-editor {
+    color: #f8f9fa;
+  }
+  .editor-wrapper:focus-within {
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+    border-color: rgba(161, 196, 253, 0.2);
+  }
+}

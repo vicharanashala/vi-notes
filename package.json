@@ -1,0 +1,19 @@
+{
+  "name": "vinotes",
+  "version": "1.0.0",
+  "description": "Full stack notes application with React, Node.js, TypeScript, MongoDB, and Express",
+  "main": "server/dist/index.js",
+  "scripts": {
+    "dev": "concurrently \"npm run dev --prefix server\" \"npm run start --prefix client\"",
+    "dev-backend": "npm run dev --prefix server",
+    "dev-frontend": "npm start --prefix client",
+    "build": "npm run build --prefix server && npm run build --prefix client",
+    "start": "npm run start --prefix server"
+  },
+  "keywords": ["notes", "react", "nodejs", "express", "mongodb", "typescript"],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "concurrently": "^8.2.0"
+  }
+}

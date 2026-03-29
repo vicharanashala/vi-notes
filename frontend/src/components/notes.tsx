@@ -17,7 +17,7 @@ const Notes = ()=> {
         const fetchProtectedData = async () => {
             try {
                 const res = await axios.get(
-                    "http://localhost:4000/api/notes" , 
+                    "https://vi-notes-backend-vr28.onrender.com/api/notes" , 
                     { headers: { Authorization : token }}
                 );
                 console.log("Protected data: ", res.data);
@@ -38,7 +38,7 @@ const Notes = ()=> {
 
     return(
         <div>
-            
+
             <div style={{ 
                 display:"flex",
                 justifyContent: "space-between", 

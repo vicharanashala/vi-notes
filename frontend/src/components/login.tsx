@@ -11,7 +11,7 @@ const Login = () => {
 
     const handleLogin = async () => {
         try{
-            const res = await axios.post("http://localhost:4000/api/auth/login", { 
+            const res = await axios.post("https://vi-notes-backend-vr28.onrender.com/api/auth/login", { 
                 email:email.trim(),
                 password : password.trim() 
             });
@@ -34,7 +34,7 @@ const Login = () => {
     const handleGoogleLogin = async (credentialResponse:any) => {
         try{
             const res = await axios.post(
-                "http://localhost:4000/api/auth/google",
+                "https://vi-notes-backend-vr28.onrender.com/api/auth/google",
                 { token : credentialResponse.credential }
             );
 

@@ -10,7 +10,7 @@ const Signup = () => {
 
     const handleSignup = async () => {
         try{
-            await axios.post("http://localhost:4000/api/auth/signup", { email,password });
+            await axios.post("https://vi-notes-backend-vr28.onrender.com/api/auth/signup", { email,password });
 
             alert("Signup Successful !");
             navigate("/notes");
@@ -67,7 +67,7 @@ const Signup = () => {
                 <p style={{ marginTop: "10px" }}>
                     Already have an account or Continue with Google ? <Link to='/login'>Login</Link>
                 </p>
-                
+
             </div>
         </div>
     );

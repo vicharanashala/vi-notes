@@ -25,10 +25,24 @@ const Signup = () => {
     };
 
     return (
-        <div style={{ paddingTop: "50px", textAlign: "center" }}>
-            <h2>Signup</h2>
+        <div style={{  
+            backgroundColor:"#f2f2f2",
+            display:"flex",
+            height:"100vh",
+            justifyContent:"center",
+            alignItems:"center"
+        }}>
+            <div style={{ 
+                backgroundColor:"white", 
+                textAlign: "center" ,
+                padding:"30px",
+                borderRadius:"10px",
+                boxShadow:"0 0 10px rgba(0,0,0,0.1)",
+                width:"300px"
+            }}>
 
-            <div style={{ marginTop: "20px" }}>
+                <h2>Signup</h2>
+
                 <input 
                     type="email" 
                     value={email}
@@ -51,8 +65,9 @@ const Signup = () => {
                 > Signup </button>
 
                 <p style={{ marginTop: "10px" }}>
-                    Already have an account ? <Link to='/login'>Login</Link>
+                    Already have an account or Continue with Google ? <Link to='/login'>Login</Link>
                 </p>
+                
             </div>
         </div>
     );

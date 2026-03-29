@@ -1,8 +1,8 @@
+require('dotenv').config();
 const express = require('express');
 const port = 4000 ;
 const mongoose = require('mongoose');
 const cors = require('cors') ;
-require('dotenv').config();
 
 const app = express();
 // middlewares
@@ -12,6 +12,9 @@ app.use(express.json());
 // import routes
 const authRoutes = require('./routes/authRoutes');
 app.use('/api/auth',authRoutes);
+
+const notesRoutes = require('./routes/notesRoutes');
+app.use('/api/notes', notesRoutes);
 
 // DB connection
 mongoose.connect(process.env.MONGO_URI)

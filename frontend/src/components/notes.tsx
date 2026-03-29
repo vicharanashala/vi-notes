@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
+import axios from "axios";
 
 const Notes = ()=> {
     const navigate =useNavigate();
@@ -9,7 +10,25 @@ const Notes = ()=> {
 
         if(!token){
             navigate("/login");
+            return;
         }
+
+        // calling protected api
+        const fetchProtectedData = async () => {
+            try {
+                const res = await axios.get(
+                    "http://localhost:4000/api/notes" , 
+                    { headers: { Authorization : token }}
+                );
+                console.log("Protected data: ", res.data);
+
+            } catch (err) {
+                console.log("Access denied or error");
+                navigate("/login");
+            }
+        };
+        fetchProtectedData();
+
     },[]);
 
     const handleLogout = () => {
@@ -19,7 +38,7 @@ const Notes = ()=> {
 
     return(
         <div>
-
+            
             <div style={{ 
                 display:"flex",
                 justifyContent: "space-between", 

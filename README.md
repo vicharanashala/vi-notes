@@ -136,7 +136,7 @@ This project is licensed under the MIT License.
 
 This update introduces basic user authentication :
 - User Signup
-- User Login
+- User Login ( With email,password or with google )
 - JWT-based authentication
 
 ---
@@ -145,7 +145,7 @@ This update introduces basic user authentication :
 
 ## Backend 
 - Install backend
-- Create a .env file using .env.example and add MONGO_URI , JWT_SECRET
+- Create a .env file using .env.example and add MONGO_URI , JWT_SECRET , GOOGLE_CLIENT_ID
 - Run backend : node app.js
 
 ## Frontend

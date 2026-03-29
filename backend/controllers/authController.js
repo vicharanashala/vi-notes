@@ -1,6 +1,7 @@
 const User = require('../models/user');
 const bcrypt = require('bcrypt');
 const jwt = require('jsonwebtoken');
+const { OAuth2Client } = require('google-auth-library');
 
 // SIGNUP
 const signup = async(req,res) => {
@@ -65,4 +66,38 @@ const login = async (req,res) => {
     }
 };
 
-module.exports = { signup, login} ;
+// Google login
+const client = new OAuth2Client(process.env.GOOGLE_CLIENT_ID);
+
+const googleLogin = async (req,res) => {
+    try {
+        const {token}= req.body ;
+
+        const ticket = await client.verifyIdToken({
+            idToken : token ,
+            audience : process.env.GOOGLE_CLIENT_ID
+        });
+
+        const payload = ticket.getPayload();
+        const email = payload.email;
+
+        let user = await User.findOne({email});
+
+        if(!user){
+            user = new User({
+                email,
+                googleAuth : true
+            });
+            await user.save();
+        }
+
+        const jwtToken = jwt.sign( { id:user._id} , process.env.JWT_SECRET);
+        res.json({ token: jwtToken , userId : user._id });
+
+    } catch(err){
+        console.log(err);
+        res.status(500).json({ error:"Login with Google failed"});
+    }
+};
+
+module.exports = { signup, login , googleLogin } ;

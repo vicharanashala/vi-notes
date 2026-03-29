@@ -26,7 +26,6 @@ Human writing naturally includes:
 - Irregular sentence structures
 - A relationship between content complexity and editing frequency
 
-AI-generated or pasted text often lacks these behavioral signatures.
 
 Vi-Notes is designed to capture and analyze these characteristics to assess authorship authenticity.
 

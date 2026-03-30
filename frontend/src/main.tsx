@@ -9,9 +9,9 @@ import { GoogleOAuthProvider } from "@react-oauth/google";
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <BrowserRouter>
-    <GoogleOAuthProvider clientId="8803596939-q9fs6huq0j6jhjs6u7rglqah85hmidbq.apps.googleusercontent.com">
-          <App />
-    </GoogleOAuthProvider>
+      <GoogleOAuthProvider clientId={import.meta.env.VITE_GOOGLE_CLIENT_ID}>
+        <App />
+      </GoogleOAuthProvider>
     </BrowserRouter>
   </StrictMode>,
 )

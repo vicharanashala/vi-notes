@@ -1,0 +1,29 @@
+# dependencies
+client/node_modules/
+server/node_modules/
+
+# build outputs
+client/build/
+server/dist/
+coverage/
+
+# logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# environment files
+.env
+.env.*
+client/.env
+client/.env.*
+server/.env
+server/.env.*
+!.env.example
+!client/.env.example
+!server/.env.example
+
+# OS/editor
+.DS_Store
+Thumbs.db
+.vscode/

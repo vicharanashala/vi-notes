@@ -9,10 +9,8 @@
     "frontend-dev": "cd frontend && npm start",
     "backend-start": "cd backend && npm start",
     "frontend-build": "cd frontend && npm run build",
-    "electron-dev": "cd frontend && npm run electron-dev",
-    "electron-build": "cd frontend && npm run electron-build",
     "install-all": "npm install && cd backend && npm install && cd ../frontend && npm install",
-    "build": "cd frontend && npm run build && cd ../backend && npm start"
+    "build": "cd frontend && npm run build"
   },
   "dependencies": {
     "strip-comments": "^2.0.1"

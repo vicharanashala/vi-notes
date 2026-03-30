@@ -1,3 +1,11 @@
+.page-container {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: #f5f5f5;
+}
+
 .dashboard-header {
   background: #667eea;
   color: white;
@@ -16,6 +24,11 @@
 .dashboard-header p {
   margin: 5px 0 0 0;
   opacity: 0.9;
+}
+
+.header-actions {
+  display: flex;
+  gap: 10px;
 }
 
 .dashboard-content {
@@ -87,26 +100,67 @@
   margin: 8px 0;
   color: #666;
   font-size: 14px;
-}
-
-.session-stats {
-  margin-bottom: 15px;
-  padding: 10px;
-  background: #f9f9f9;
-  border-radius: 5px;
-}
-
-.session-stats p {
-  margin: 6px 0;
-  color: #667eea;
-  font-size: 13px;
-  font-weight: 500;
+  line-height: 1.6;
 }
 
 .session-actions {
   display: flex;
   gap: 10px;
   justify-content: flex-end;
+}
+
+.btn-primary {
+  padding: 10px 20px;
+  background: #667eea;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: #5568d3;
+  transform: translateY(-2px);
+}
+
+.btn-primary:disabled {
+  background: #ccc;
+  cursor: not-allowed;
+}
+
+.btn-secondary {
+  padding: 10px 20px;
+  background: #6c757d;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.btn-secondary:hover {
+  background: #5a6268;
+}
+
+.btn-danger {
+  background: #dc3545;
+  color: white;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.btn-danger:hover {
+  background: #c82333;
 }
 
 .btn-danger-small {
@@ -124,45 +178,6 @@
   background: #c82333;
 }
 
-.btn-primary,
-.btn-secondary,
-.btn-secondary {
-  padding: 10px 20px;
-  border: none;
-  border-radius: 5px;
-  cursor: pointer;
-  font-size: 14px;
-  font-weight: 500;
-  transition: all 0.3s ease;
-}
-
-.btn-primary {
-  background: #667eea;
-  color: white;
-}
-
-.btn-primary:hover {
-  background: #5568d3;
-}
-
-.btn-secondary {
-  background: #6c757d;
-  color: white;
-}
-
-.btn-secondary:hover {
-  background: #5a6268;
-}
-
-.btn-danger {
-  background: #dc3545;
-  color: white;
-}
-
-.btn-danger:hover {
-  background: #c82333;
-}
-
 @media (max-width: 768px) {
   .sessions-grid {
     grid-template-columns: 1fr;
@@ -172,5 +187,14 @@
     flex-direction: column;
     align-items: flex-start;
     gap: 15px;
+  }
+
+  .header-actions {
+    width: 100%;
+    flex-direction: column;
+  }
+
+  .header-actions button {
+    width: 100%;
   }
 }

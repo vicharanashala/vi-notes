@@ -1,1 +1,101 @@
-import React, { useState, useRef, useEffect } from 'react';import { useNavigate } from 'react-router-dom';import apiClient from '../services/api';import KeystrokeTracker from '../utils/keystrokeTracker';import '../styles/Editor.css';function Editor({ user, onLogout }) {  const [content, setContent] = useState('');  const [isTracking, setIsTracking] = useState(false);  const [sessionData, setSessionData] = useState(null);  const [stats, setStats] = useState({    keystrokes: 0,    pastedChunks: 0,    avgTypingSpeed: 0,    sessionDuration: 0  });  const textareRef = useRef(null);  const keystrokeTrackerRef = useRef(null);  const navigate = useNavigate();  useEffect(() => {    // Initialize keystroke tracker    keystrokeTrackerRef.current = new KeystrokeTracker();  }, []);  const handleStartTracking = () => {    setIsTracking(true);    keystrokeTrackerRef.current.startTracking();    setContent('');    setStats({      keystrokes: 0,      pastedChunks: 0,      avgTypingSpeed: 0,      sessionDuration: 0    });  };  const handleStopTracking = () => {    setIsTracking(false);    const trackedData = keystrokeTrackerRef.current.stopTracking();    setSessionData(trackedData);    updateStats(trackedData);  };  const handleTextChange = (e) => {    const newContent = e.target.value;    // Detect pasted text    if (newContent.length - content.length > 1) {      keystrokeTrackerRef.current.detectPaste(newContent.length - content.length);      setStats(prev => ({        ...prev,        pastedChunks: prev.pastedChunks + 1      }));    }    setContent(newContent);  };  const updateStats = (trackedData) => {    setStats({      keystrokes: trackedData.keystrokes || 0,      pastedChunks: trackedData.pastedChunks || 0,      avgTypingSpeed: (trackedData.avgTypingSpeed || 0).toFixed(2),      sessionDuration: trackedData.sessionDuration || 0    });  };  const handleSaveSession = async () => {    try {      const sessionDataToSave = {        userId: user._id,        title: `Writing Session - ${new Date().toLocaleString()}`,        content: content,        keystrokeData: sessionData,        stats: stats      };      const response = await apiClient.post('/sessions/save', sessionDataToSave);      alert('Session saved successfully!');      setContent('');      setStats({        keystrokes: 0,        pastedChunks: 0,        avgTypingSpeed: 0,        sessionDuration: 0      });    } catch (err) {      alert('Failed to save session: ' + (err.response?.data?.message || err.message));    }  };  const handleLogoutClick = () => {    localStorage.removeItem('token');    localStorage.removeItem('user');    onLogout();    navigate('/login');  };  return (    <div className="page-container">      <div className="editor-header">        <div>          <h1>Vi-Notes Editor</h1>          <p>Welcome, {user?.name}</p>        </div>        <div className="header-actions">          <button onClick={() => navigate('/dashboard')} className="btn-secondary">            View Sessions          </button>          <button onClick={handleLogoutClick} className="btn-danger">            Logout          </button>        </div>      </div>      <div className="editor-container">        <div className="editor-main">          <div className="editor-controls">            <button              onClick={handleStartTracking}              disabled={isTracking}              className="btn-primary"            >              {isTracking ? 'Tracking...' : 'Start Writing'}            </button>            <button              onClick={handleStopTracking}              disabled={!isTracking}              className="btn-warning"            >              Stop Tracking            </button>            <button              onClick={handleSaveSession}              disabled={!sessionData}              className="btn-success"            >              Save Session            </button>          </div>          <textarea            ref={textareRef}            value={content}            onChange={handleTextChange}            disabled={!isTracking}            placeholder="Start typing here... (disabled until you click Start Writing)"            className="editor-textarea"          />        </div>        <div className="editor-stats">          <h3>Session Statistics</h3>          <div className="stat-item">            <span className="stat-label">Keystrokes:</span>            <span className="stat-value">{stats.keystrokes}</span>          </div>          <div className="stat-item">            <span className="stat-label">Pasted Chunks:</span>            <span className="stat-value">{stats.pastedChunks}</span>          </div>          <div className="stat-item">            <span className="stat-label">Avg Typing Speed (chars/sec):</span>            <span className="stat-value">{stats.avgTypingSpeed}</span>          </div>          <div className="stat-item">            <span className="stat-label">Session Duration (sec):</span>            <span className="stat-value">{stats.sessionDuration}</span>          </div>          {isTracking && (            <div className="tracking-indicator">              <span className="pulse"></span> Tracking Active            </div>          )}        </div>      </div>    </div>  );}export default Editor;
+import React, { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import apiClient from '../services/api';
+import '../styles/Editor.css';
+
+function Editor({ user, onLogout }) {
+  const [content, setContent] = useState('');
+  const [title, setTitle] = useState('');
+  const [isSaving, setIsSaving] = useState(false);
+  const navigate = useNavigate();
+
+  const handleSaveSession = async () => {
+    if (!title.trim() || !content.trim()) {
+      alert('Please enter a title and some content!');
+      return;
+    }
+
+    setIsSaving(true);
+    try {
+      await apiClient.post('/sessions/save', {
+        title: title,
+        content: content
+      });
+      alert('Session saved successfully!');
+      setContent('');
+      setTitle('');
+    } catch (err) {
+      alert('Failed to save session: ' + (err.response?.data?.message || err.message));
+    } finally {
+      setIsSaving(false);
+    }
+  };
+
+  const handleLogoutClick = () => {
+    localStorage.removeItem('token');
+    localStorage.removeItem('user');
+    onLogout();
+    navigate('/login');
+  };
+
+  return (
+    <div className="page-container">
+      <div className="editor-header">
+        <div>
+          <h1>Vi-Notes Editor</h1>
+          <p>Welcome, {user?.name}</p>
+        </div>
+        <div className="header-actions">
+          <button onClick={() => navigate('/dashboard')} className="btn-secondary">
+            View Sessions
+          </button>
+          <button onClick={handleLogoutClick} className="btn-danger">
+            Logout
+          </button>
+        </div>
+      </div>
+
+      <div className="editor-container">
+        <div className="editor-main">
+          <div className="editor-form">
+            <input
+              type="text"
+              value={title}
+              onChange={(e) => setTitle(e.target.value)}
+              placeholder="Enter session title..."
+              className="editor-title-input"
+            />
+            <textarea
+              value={content}
+              onChange={(e) => setContent(e.target.value)}
+              placeholder="Write your content here..."
+              className="editor-textarea"
+            />
+            <div className="editor-controls">
+              <button
+                onClick={handleSaveSession}
+                disabled={isSaving}
+                className="btn-primary"
+              >
+                {isSaving ? 'Saving...' : 'Save Session'}
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div className="editor-info">
+          <h3>About Vi-Notes</h3>
+          <p>A simple writing platform to save your content securely.</p>
+          <div className="word-count">
+            <strong>Characters:</strong> {content.length}
+          </div>
+          <div className="word-count">
+            <strong>Words:</strong> {content.trim().split(/\s+/).filter(w => w.length > 0).length}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export default Editor;

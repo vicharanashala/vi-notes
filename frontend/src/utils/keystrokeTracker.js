@@ -1,1 +1,16 @@
-class KeystrokeTracker {  constructor() {    this.keystrokes = [];    this.isTracking = false;    this.startTime = null;    this.pastedChunks = 0;    this.lastKeystrokeTime = null;  }  startTracking() {    this.isTracking = true;    this.startTime = Date.now();    this.keystrokes = [];    this.pastedChunks = 0;    this.lastKeystrokeTime = this.startTime;  }  stopTracking() {    this.isTracking = false;    const endTime = Date.now();    const sessionDuration = (endTime - this.startTime) / 1000;     const avgTypingSpeed = this.keystrokes.length > 0       ? this.keystrokes.length / (sessionDuration || 1)      : 0;    return {      keystrokes: this.keystrokes.length,      pastedChunks: this.pastedChunks,      avgTypingSpeed: avgTypingSpeed,      sessionDuration: Math.round(sessionDuration),      keystrokeDetails: this.keystrokes    };  }  recordKeystroke(char, timestamp = Date.now()) {    if (!this.isTracking) return;    const timeSinceLastKeystroke = timestamp - (this.lastKeystrokeTime || timestamp);    this.keystrokes.push({      char: char,      timestamp: timestamp,      timeSinceLastKeystroke: timeSinceLastKeystroke    });    this.lastKeystrokeTime = timestamp;  }  detectPaste(pastedTextLength) {    if (!this.isTracking) return;    this.pastedChunks++;    for (let i = 0; i < pastedTextLength; i++) {      this.keystrokes.push({        char: 'PASTED',        timestamp: Date.now(),        isPasted: true      });    }  }  analyzePattern() {    if (this.keystrokes.length < 2) {      return { humanLikelihood: 0, anomalies: [] };    }    const anomalies = [];    let consistentSpeed = true;    let hasNaturalPauses = false;    const intervals = [];    for (let i = 1; i < this.keystrokes.length; i++) {      const interval = this.keystrokes[i].timeSinceLastKeystroke || 0;      intervals.push(interval);      if (interval > 500 && interval < 3000) {        hasNaturalPauses = true;      }      if (i > 1 && Math.abs(interval - intervals[i - 2]) < 10) {        consistentSpeed = false;      }    }    const avgInterval = intervals.reduce((a, b) => a + b, 0) / intervals.length;    const stdDev = Math.sqrt(      intervals.reduce((sq, n) => sq + Math.pow(n - avgInterval, 2), 0) / intervals.length    );    if (stdDev < 50) {      anomalies.push('Suspiciously consistent typing speed');    }    if (this.pastedChunks > 0) {      anomalies.push(`Detected ${this.pastedChunks} pasted chunks`);    }    let humanLikelihood = 100;    if (!hasNaturalPauses) humanLikelihood -= 20;    if (!consistentSpeed) humanLikelihood -= 15;    if (anomalies.length > 0) humanLikelihood -= anomalies.length * 10;    return {      humanLikelihood: Math.max(0, Math.min(100, humanLikelihood)),      anomalies: anomalies    };  }}export default KeystrokeTracker;
+class KeystrokeTracker {
+  constructor() {
+  }
+
+  startTracking() {
+  }
+
+  stopTracking() {
+    return {};
+  }
+
+  recordKeystroke() {
+  }
+}
+
+export default KeystrokeTracker;

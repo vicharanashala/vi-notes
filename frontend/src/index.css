@@ -57,14 +57,20 @@ body{
 
 p{
   display: inline-block;
-  padding-top: 50px;
+  padding-top: 20px;
   text-align: center;
   
 }
  Link{
   display: inline-block;
-  padding: 20px;
+  padding-top: 20px;
   text-align: center;
+}
+
+.google-btn * {
+
+    margin-top: 20px;
+  color: #080710;
 }
 
 label{

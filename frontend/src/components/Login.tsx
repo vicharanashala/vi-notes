@@ -1,6 +1,7 @@
 import { useState } from "react";
 import axios from "axios";
 import { Link, useNavigate } from "react-router-dom";
+import { GoogleLogin } from "@react-oauth/google";
 
 const Login = () =>{
     const [email, setEmail] = useState("");
@@ -13,6 +14,7 @@ const Login = () =>{
       email,
       password,
     });
+    localStorage.setItem("token", res.data.token);
 
     alert(res.data.msg); // success
     navigate("/home");
@@ -22,19 +24,46 @@ const Login = () =>{
   }
     }
 
+     const handleGoogle = async (credentialResponse: any) => {
+      
+    try {
+      const res = await axios.post(
+        "http://localhost:5000/api/auth/google",
+        {
+          token: credentialResponse.credential,
+        }
+      );
+ localStorage.setItem("token", res.data.token);
 
+      alert(res.data.msg);
+      navigate("/home");
+    } catch {
+      alert("Google login failed");
+    }
+  };
 
     return(
         <>
            
             <div className="formstyle">
-                <h2>Login</h2>
+               <div style={{textAlign:"center"}}><h2>Login</h2></div>
                 <label>Email : </label>
-                <input onChange={(e)=>setEmail(e.target.value)}/>
+                <input onChange={(e)=>setEmail(e.target.value)} placeholder="Email"/>
                 <label>Password : </label>
-                <input type="password" onChange={(e)=>setPassword(e.target.value)}/>
+                <input type="password" onChange={(e)=>setPassword(e.target.value)} placeholder="Password"/>
                 <button onClick={handleLogin}>Login</button>
-                <p>Do not have an account? </p> <Link to="/register">Register</Link>
+
+              <div className="google-btn">
+                <GoogleLogin
+                    onSuccess={handleGoogle}
+                    onError={() => console.log("Error")}
+                      theme="outline"   
+                      shape="pill"      
+                      text="signin_with"
+                  />
+              </div>
+
+                <div style={{textAlign:"center"}}><p>Do not have an account? </p> <Link to="/register">Register</Link></div>
            </div>
         </>
     )

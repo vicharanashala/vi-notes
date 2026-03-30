@@ -1,7 +1,13 @@
+import { Link } from "react-router-dom";
+
 const Home =()=>{
     return(
         <>
-            <h1 style={{color:"white"}}>Home Component</h1>
+            <div style={{color:"white", textAlign:"center"}}>
+                 <h1>Home Component</h1>
+                 <br/>
+                 <Link to="/login" style={{color:"white"}} >Go back to Login</Link>
+            </div>
         </>
     )
 }

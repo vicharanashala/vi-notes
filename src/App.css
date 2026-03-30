@@ -12,6 +12,7 @@ body {
 
 .app-container {
   min-height: 100vh;
+  background:rgb(23, 27, 106);
   display: flex;
   justify-content: center;
   align-items: center;
@@ -19,7 +20,7 @@ body {
 }
 
 .editor-card {
-  background: #111111;
+  background: rgb(23, 27, 106);
   width: 100%;
   max-width: 900px;
   padding: 32px;
@@ -120,6 +121,9 @@ button {
 }
 
 .history-section ul {
+  list-style:none;
+  padding-left:0;
+  margin:0:
   display: flex;
   flex-direction: column;
   gap: 10px;

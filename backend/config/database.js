@@ -20,15 +20,15 @@ const connectDB = async () => {
     await mongoose.connect(mongodbUri, mongooseOptions);
 
     mongoose.connection.on('connected', () => {
-      console.log('✅ Mongoose connected to MongoDB Atlas/Compass');
+      console.log('Mongoose connected to MongoDB Atlas/Compass');
     });
 
     mongoose.connection.on('error', (err) => {
-      console.error('❌ Mongoose connection error:', err);
+      console.error('Mongoose connection error:', err);
     });
 
     mongoose.connection.on('disconnected', () => {
-      console.log('⚠️  Mongoose disconnected from MongoDB');
+      console.log('Mongoose disconnected from MongoDB');
     });
 
     process.on('SIGTERM', () => {
@@ -38,7 +38,7 @@ const connectDB = async () => {
 
     return mongoose.connection;
   } catch (error) {
-    console.error('❌ Failed to connect to MongoDB:', error.message);
+    console.error('Failed to connect to MongoDB:', error.message);
     process.exit(1); // Exit the process if connection fails
   }
 };

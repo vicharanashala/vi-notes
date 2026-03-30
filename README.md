@@ -1,130 +1,95 @@
-# Vi-Notes
+# vi-notes
 
-**Vi-Notes** is an authenticity verification platform designed to distinguish genuine human-written content from AI-generated or AI-assisted text. The system focuses on analyzing **writing behavior** alongside **statistical and linguistic characteristics** of the text to establish reliable authorship verification.
+A distraction-free MERN stack writing application with keystroke timing analysis.
 
-This repository represents the **design and conceptual foundation** for the Vi-Notes system.
+## Features
 
----
+- **Clean Text Editor** — Minimal, distraction-free writing area (no formatting buttons)
+- **Auth System** — Email/password registration and login (JWT-based, 7-day sessions)
+- **Keystroke Timing** — Captures press-duration and inter-key intervals per session  
+  ⚠️ *No characters are ever stored — only millisecond timing values*
+- **Session History** — View past typing session stats (keystrokes, avg durations)
 
-## Motivation
+## Project Structure
 
-With the widespread availability of AI writing tools, verifying true human authorship has become increasingly challenging. Most existing detection methods rely primarily on textual analysis, which can be inconsistent and easy to bypass.
+```
+vi-notes/
+├── backend/
+│   ├── models/
+│   │   ├── User.js               # Mongoose user model (bcrypt hashed passwords)
+│   │   └── KeystrokeSession.js   # Timing-only session model
+│   ├── middleware/
+│   │   └── authMiddleware.js     # JWT protect middleware
+│   ├── routes/
+│   │   ├── authRoutes.js         # POST /api/auth/register, /api/auth/login
+│   │   └── keystrokeRoutes.js    # POST/GET /api/keystrokes/session(s)
+│   ├── .env                      # PORT, MONGO_URI, JWT_SECRET
+│   └── server.js                 # Express entry point
+│
+└── frontend/
+    └── src/
+        ├── context/
+        │   └── AuthContext.jsx   # Global auth state (token + user)
+        ├── services/
+        │   ├── authService.js    # Axios wrappers for auth API
+        │   └── keystrokeService.js
+        ├── pages/
+        │   ├── AuthPage.jsx      # Login + register (glassmorphism design)
+        │   └── EditorPage.jsx    # Main writing area + keystroke tracker
+        ├── components/
+        │   └── SessionHistory.jsx
+        └── App.jsx               # BrowserRouter + protected routes
+```
 
-Vi-Notes approaches this problem by combining:
-- Behavioral signals from the writing process
-- Statistical analysis of the written content
-- Correlation between how content is written and what is written
+## Prerequisites
 
----
+- Node.js ≥ 18
+- MongoDB running locally on `mongodb://127.0.0.1:27017`
 
-## Core Idea
+## Quick Start
 
-Human writing naturally includes:
-- Variable typing speeds
-- Pauses during thinking
-- Revisions during idea formation
-- Irregular sentence structures
-- A relationship between content complexity and editing frequency
+**1. Start MongoDB**  
+Make sure mongod is running (or use MongoDB Compass).
 
-AI-generated or pasted text often lacks these behavioral signatures.
+**2. Start the backend**
+```bash
+cd backend
+npm install   # if not already done
+npm run dev
+# → http://localhost:5000
+```
 
-Vi-Notes is designed to capture and analyze these characteristics to assess authorship authenticity.
+**3. Start the frontend**
+```bash
+cd frontend
+npm install   # if not already done
+npm run dev
+# → http://localhost:3000
+```
 
----
+**4. Open** http://localhost:3000
 
-## Key Features
+## API Endpoints
 
-### Writing Session Monitoring
-- Capture keystroke timing metadata (not raw key content)
-- Track pauses, deletions, edits, and writing flow
-- Detect pasted or externally inserted text blocks
+| Method | Path | Auth | Description |
+|--------|------|------|-------------|
+| POST | `/api/auth/register` | ✗ | Create account |
+| POST | `/api/auth/login` | ✗ | Get JWT token |
+| POST | `/api/keystrokes/session` | ✓ | Save timing events |
+| GET | `/api/keystrokes/sessions` | ✓ | List all sessions |
+| GET | `/api/keystrokes/sessions/:id` | ✓ | Get session detail |
 
-### Behavioral Pattern Analysis
-- Pause distribution before sentences and paragraphs
-- Typing speed variance
-- Revision frequency relative to text complexity
-- Micro-pauses around punctuation and structural boundaries
+## Privacy Notes
 
-### Textual Statistical Analysis
-- Sentence length variation
-- Vocabulary diversity metrics
-- Stylistic consistency analysis
-- Linguistic irregularities typical of human writing
+The keystroke tracker explicitly:
+- ❌ Does **NOT** store what key was pressed
+- ❌ Does **NOT** store the text being written  
+- ✅ Only stores `pressDuration` (ms key held) and `interKeyInterval` (ms between keys)
 
-### Cross-Verification Engine
-- Correlate keyboard behavior with text evolution
-- Identify mismatches between behavioral data and content
-- Flag suspicious uniformity patterns
+## Environment Variables (backend/.env)
 
-### Authenticity Reports
-- Confidence score for human authorship
-- Highlighted suspicious segments
-- Supporting behavioral and textual indicators
-- Shareable verification summaries
-
----
-
-## Tech Stack (MERN Architecture)
-
-### Frontend
-- React
-- TypeScript
-- Electron for desktop-level keyboard event access
-
-### Backend
-- Node.js
-- Express.js
-- RESTful APIs for session handling and analysis
-
-### Database
-- MongoDB
-- Encrypted storage for writing sessions, keystroke metadata, and reports
-
-### Machine Learning
-- TensorFlow / PyTorch
-- Supervised learning for human vs AI-assisted writing
-- Unsupervised anomaly detection
-- NLP-based statistical signature analysis
-
----
-
-## Privacy & Ethics
-
-Vi-Notes is designed with privacy-first principles:
-
-- No storage of raw keystroke content
-- Only timing, frequency, and structural metadata is collected
-- Encrypted data storage
-- User-controlled session tracking
-- Monitoring limited strictly to active writing sessions
-
----
-
-## Project Goals
-
-- Restore trust in written content authenticity
-- Differentiate between human-written, AI-assisted, and AI-generated text
-- Adapt detection methods as AI writing tools evolve
-- Maintain ethical, transparent, and privacy-conscious verification
-
----
-
-## Repository Scope
-
-This repository currently serves as:
-- A design reference
-- A research and experimentation space
-- A foundation for future MERN-based implementation
-
----
-
-## Contributing
-
-Contributions are welcome, especially for **feature requests and their implementation**.  
-If you are interested in working on an existing feature request or proposing a new one, please open or comment on an issue to start the discussion.
-
----
-
-## License
-
-This project is licensed under the MIT License.
+```
+PORT=5000
+MONGO_URI=mongodb://127.0.0.1:27017/vinotes
+JWT_SECRET=your_secret_here
+```

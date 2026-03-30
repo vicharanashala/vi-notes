@@ -1,0 +1,152 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background: linear-gradient(135deg, #0b0f0c, #111827);
+  min-height: 100vh;
+}
+
+.app-container {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 30px 16px;
+}
+
+.editor-card {
+  background: #111111;
+  width: 100%;
+  max-width: 900px;
+  padding: 32px;
+}
+
+.main-heading {
+  font-size: 3rem;
+  margin-bottom: 8px;
+  color: #22c55e;
+  text-align: center;
+}
+
+.sub-heading {
+  text-align: center;
+  color: #9ca3af;
+  margin-bottom: 24px;
+  font-size: 1rem;
+}
+
+.title-input {
+  width: 100%;
+  padding: 14px 16px;
+  font-size: 1rem;
+  margin-bottom: 18px;
+  background: white;
+  color: black;
+}
+
+
+
+.editor-box {
+  width: 100%;
+  min-height: 260px;
+  padding: 18px;
+  font-size: 1rem;
+  line-height: 1.6;
+  resize: vertical;
+  margin-bottom: 20px;
+  background: white;
+  color: black;
+}
+
+.button-group {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 28px;
+}
+
+button {
+  padding: 12px 18px;
+  cursor: pointer;
+  font-size: 0.95rem;
+  font-weight: bold;
+}
+
+.clear-btn {
+  background: #14532d;
+  color: white;
+}
+
+.copy-btn {
+  background: #22c55e;
+  color: black;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.stat-card {
+  background: #86efac;
+  padding: 18px;
+  text-align: center;
+}
+
+.stat-card h3 {
+  color: #000;
+  margin-bottom: 8px;
+  font-size: 1rem;
+}
+
+.stat-card p {
+  font-size: 1.6rem;
+  font-weight: bold;
+  color: #f9fafb;
+}
+
+.history-section {
+  margin-top: 12px;
+}
+
+.history-section h2 {
+  margin-bottom: 14px;
+  color: #22c55e;
+}
+
+.history-section ul {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.history-section li {
+  background: #0f172a;
+  border-left: 4px solid #22c55e;
+  padding: 14px 16px;
+  color: #e5e7eb;
+}
+
+.empty-history {
+  color: #9ca3af;
+  font-style: italic;
+}
+
+@media (max-width: 640px) {
+  .editor-card {
+    padding: 20px;
+  }
+
+  .main-heading {
+    font-size: 2.2rem;
+  }
+
+  .button-group {
+    flex-direction: column;
+  }
+}

@@ -1,4 +1,6 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { FormEvent, useEffect, useRef, useState } from 'react';
+
+const API_BASE = 'http://localhost:5000';
 
 type KeystrokeEventType = 'down' | 'up';
 
@@ -23,7 +25,20 @@ interface SessionRecord {
   userId: string | null;
 }
 
+interface UserInfo {
+  id: string;
+  email: string;
+  name: string | null;
+}
+
+interface AuthResponse {
+  token: string;
+  user: UserInfo;
+}
+
 const SESSIONS_KEY = 'viNotesSessions';
+const AUTH_TOKEN_KEY = 'viNotesAuthToken';
+const AUTH_USER_KEY = 'viNotesAuthUser';
 
 const loadSessions = (): SessionRecord[] => {
   try {
@@ -44,12 +59,71 @@ export const App: React.FC = () => {
   const [pastes, setPastes] = useState<PasteSample[]>([]);
   const [sessions, setSessions] = useState<SessionRecord[]>([]);
   const [selectedSessionId, setSelectedSessionId] = useState<string | null>(null);
+  const [view, setView] = useState<'editor' | 'account'>('editor');
+  const [authEmail, setAuthEmail] = useState('');
+  const [authPassword, setAuthPassword] = useState('');
+  const [authMode, setAuthMode] = useState<'login' | 'register'>('login');
+  const [authToken, setAuthToken] = useState<string | null>(null);
+  const [currentUser, setCurrentUser] = useState<UserInfo | null>(null);
+  const [authMessage, setAuthMessage] = useState<string | null>(null);
+  const [loadingSessions, setLoadingSessions] = useState(false);
+  const [savingSession, setSavingSession] = useState(false);
   const lastEventTimeRef = useRef<number | null>(null);
   const textareaRef = useRef<HTMLTextAreaElement | null>(null);
 
   useEffect(() => {
-    setSessions(loadSessions());
+    const local = loadSessions();
+    if (local.length > 0) {
+      setSessions(local);
+    }
   }, []);
+
+  useEffect(() => {
+    const savedToken = localStorage.getItem(AUTH_TOKEN_KEY);
+    const savedUserRaw = localStorage.getItem(AUTH_USER_KEY);
+
+    if (savedToken && savedUserRaw) {
+      try {
+        const savedUser = JSON.parse(savedUserRaw) as UserInfo;
+        setAuthToken(savedToken);
+        setCurrentUser(savedUser);
+      } catch {
+        // ignore corrupted auth state
+      }
+    }
+  }, []);
+
+  useEffect(() => {
+    if (authToken) {
+      void loadSessionsFromServer(authToken);
+    }
+  }, []);
+
+  const loadSessionsFromServer = async (token: string) => {
+    setLoadingSessions(true);
+    try {
+      const res = await fetch(`${API_BASE}/api/sessions`, {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      });
+
+      const payload = await res.json().catch(() => null);
+
+      if (!res.ok) {
+        throw new Error((payload && (payload as any).message) || 'Failed to load sessions');
+      }
+
+      const data = (payload || []) as SessionRecord[];
+      setSessions(data);
+      persistSessions(data);
+    } catch (error) {
+      // eslint-disable-next-line no-console
+      console.error('Failed to fetch sessions', error);
+    } finally {
+      setLoadingSessions(false);
+    }
+  };
 
   const recordKeystroke = (
     kind: KeystrokeEventType,
@@ -129,26 +203,59 @@ export const App: React.FC = () => {
     // Let the browser perform the actual paste into the textarea
   };
 
-  const handleSaveSession = () => {
+  const handleSaveSession = async () => {
     if (!content.trim() && keystrokes.length === 0 && pastes.length === 0) return;
 
-    const now = new Date();
-    const id = `session-${now.getTime()}`;
+    if (!authToken) {
+      setAuthMessage('Please log in or register to save sessions to the cloud. Falling back to local-only save.');
 
-    const record: SessionRecord = {
-      id,
-      createdAt: now.toISOString(),
-      content,
-      keystrokes,
-      pastes,
-      // Placeholder for now; can be wired to real auth user later
-      userId: 'local-user',
-    };
+      const now = new Date();
+      const id = `session-${now.getTime()}`;
+      const localRecord: SessionRecord = {
+        id,
+        createdAt: now.toISOString(),
+        content,
+        keystrokes,
+        pastes,
+        userId: 'local-user',
+      };
 
-    const updated = [...sessions, record];
-    setSessions(updated);
-    persistSessions(updated);
-    setSelectedSessionId(record.id);
+      const updatedLocal = [...sessions, localRecord];
+      setSessions(updatedLocal);
+      persistSessions(updatedLocal);
+      setSelectedSessionId(localRecord.id);
+      return;
+    }
+
+    setSavingSession(true);
+    try {
+      const res = await fetch(`${API_BASE}/api/sessions`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${authToken}`,
+        },
+        body: JSON.stringify({ content, keystrokes, pastes }),
+      });
+
+      const payload = await res.json().catch(() => null);
+
+      if (!res.ok) {
+        throw new Error((payload && (payload as any).message) || 'Failed to save session');
+      }
+
+      const saved = payload as SessionRecord;
+      const updated = [...sessions, saved];
+      setSessions(updated);
+      persistSessions(updated);
+      setSelectedSessionId(saved.id);
+    } catch (error) {
+      // eslint-disable-next-line no-console
+      console.error('Failed to save session', error);
+      setAuthMessage('Failed to save session to server. It may still be saved locally.');
+    } finally {
+      setSavingSession(false);
+    }
   };
 
   const handleLoadSession = (id: string) => {
@@ -161,9 +268,63 @@ export const App: React.FC = () => {
     setPastes(found.pastes);
   };
 
+  const handleAuthSubmit = async (event: FormEvent) => {
+    event.preventDefault();
+
+    if (!authEmail.trim() || !authPassword.trim()) {
+      setAuthMessage('Email and password are required');
+      return;
+    }
+
+    setAuthMessage(null);
+
+    try {
+      const res = await fetch(`${API_BASE}/api/auth/${authMode}`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ email: authEmail.trim(), password: authPassword }),
+      });
+
+      const payload = await res.json().catch(() => null);
+
+      if (!res.ok) {
+        throw new Error((payload && (payload as any).message) || 'Authentication failed');
+      }
+
+      const data = payload as AuthResponse;
+      setAuthToken(data.token);
+      setCurrentUser(data.user);
+      localStorage.setItem(AUTH_TOKEN_KEY, data.token);
+      localStorage.setItem(AUTH_USER_KEY, JSON.stringify(data.user));
+      setAuthMessage(authMode === 'login' ? 'Logged in successfully' : 'Registered and logged in successfully');
+      setAuthPassword('');
+      void loadSessionsFromServer(data.token);
+    } catch (error: any) {
+      setAuthMessage(error?.message || 'Authentication failed');
+    }
+  };
+
+  const handleLogout = () => {
+    setAuthToken(null);
+    setCurrentUser(null);
+    localStorage.removeItem(AUTH_TOKEN_KEY);
+    localStorage.removeItem(AUTH_USER_KEY);
+    setAuthMessage('Logged out');
+  };
+
   return (
     <div className="app-root">
       <header className="app-header">
+        <button
+          type="button"
+          className="user-icon-button"
+          aria-label={currentUser ? 'Open account settings' : 'Login or register'}
+          onClick={() => setView('account')}
+        >
+          {currentUser ? currentUser.email.charAt(0).toUpperCase() : 'U'}
+        </button>
         <div className="brand-row">
           <div className="brand-mark" aria-hidden="true" />
           <div className="brand-text">
@@ -176,9 +337,9 @@ export const App: React.FC = () => {
           themselves.
         </p>
       </header>
-
-      <main className="editor-shell">
-        <section className="editor-panel" aria-label="Writing editor">
+      {view === 'editor' ? (
+        <main className="editor-shell">
+          <section className="editor-panel" aria-label="Writing editor">
           <header className="editor-header">
             <div>
               <h2 className="editor-title">Current draft</h2>
@@ -228,8 +389,9 @@ export const App: React.FC = () => {
               type="button"
               className="editor-button editor-button-secondary"
               onClick={handleSaveSession}
+              disabled={savingSession}
             >
-              Save session
+              {savingSession ? 'Saving…' : 'Save session'}
             </button>
           </div>
 
@@ -245,9 +407,9 @@ export const App: React.FC = () => {
             onKeyUp={(event) => recordKeystroke('up', event)}
             onPaste={handlePaste}
           />
-        </section>
-        {sessions.length > 0 && (
-          <aside className="sessions-panel" aria-label="Saved sessions">
+          </section>
+          {sessions.length > 0 && (
+            <aside className="sessions-panel" aria-label="Saved sessions">
             <h3 className="sessions-title">Sessions</h3>
             <ul className="sessions-list">
               {sessions
@@ -281,9 +443,89 @@ export const App: React.FC = () => {
                   );
                 })}
             </ul>
-          </aside>
-        )}
-      </main>
+            </aside>
+          )}
+        </main>
+      ) : (
+        <main className="auth-shell" aria-label="Account">
+          <section className="auth-card">
+            <header className="auth-card-header">
+              <h2 className="auth-title">{authMode === 'login' ? 'Login' : 'Create account'}</h2>
+              <p className="auth-subtitle">
+                {authMode === 'login'
+                  ? 'Sign in to sync your writing sessions to the cloud.'
+                  : 'Create an account to keep your sessions backed up.'}
+              </p>
+            </header>
+            <form className="auth-form" onSubmit={handleAuthSubmit}>
+              <div className="auth-fields">
+                <label className="auth-label">
+                  Email
+                  <input
+                    type="email"
+                    className="auth-input"
+                    placeholder="you@example.com"
+                    value={authEmail}
+                    onChange={(event) => setAuthEmail(event.target.value)}
+                  />
+                </label>
+                <label className="auth-label">
+                  Password
+                  <input
+                    type="password"
+                    className="auth-input"
+                    placeholder="Password"
+                    value={authPassword}
+                    onChange={(event) => setAuthPassword(event.target.value)}
+                  />
+                </label>
+                <div className="auth-mode-row">
+                  <label className="auth-toggle-label">
+                    Mode
+                    <select
+                      className="auth-select"
+                      value={authMode}
+                      onChange={(event) =>
+                        setAuthMode(
+                          event.target.value === 'register' ? 'register' : 'login'
+                        )
+                      }
+                    >
+                      <option value="login">Login</option>
+                      <option value="register">Register</option>
+                    </select>
+                  </label>
+                  {currentUser && (
+                    <button
+                      type="button"
+                      className="editor-button editor-button-secondary auth-logout-button"
+                      onClick={handleLogout}
+                    >
+                      Logout
+                    </button>
+                  )}
+                </div>
+              </div>
+              {authMessage && <p className="auth-message">{authMessage}</p>}
+              {loadingSessions && (
+                <p className="auth-message">Loading sessions from server…</p>
+              )}
+              <div className="auth-actions">
+                <button
+                  type="button"
+                  className="editor-button editor-button-secondary"
+                  onClick={() => setView('editor')}
+                >
+                  Back to editor
+                </button>
+                <button type="submit" className="editor-button editor-button-primary">
+                  {authMode === 'login' ? 'Login' : 'Register'}
+                </button>
+              </div>
+            </form>
+          </section>
+        </main>
+      )}
     </div>
   );
 };

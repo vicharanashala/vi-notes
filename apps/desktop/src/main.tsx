@@ -41,7 +41,7 @@ function classifyCharClass(key: string): CharacterClass {
 async function postJSON<T>(path: string, body: unknown): Promise<T> {
   try {
     const apiBase = await resolveApiBase();
-    const response = await fetch(`${apiBase}${path}`, {
+    const response = await fetch(toUrl(apiBase, path), {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(body)
@@ -54,6 +54,7 @@ async function postJSON<T>(path: string, body: unknown): Promise<T> {
 
     return response.json() as Promise<T>;
   } catch (error) {
+    discoveredApiBasePromise = null;
     throw toUserFacingError(error);
   }
 }
@@ -61,12 +62,13 @@ async function postJSON<T>(path: string, body: unknown): Promise<T> {
 async function getJSON<T>(path: string): Promise<T> {
   try {
     const apiBase = await resolveApiBase();
-    const response = await fetch(`${apiBase}${path}`);
+    const response = await fetch(toUrl(apiBase, path));
     if (!response.ok) {
       throw new Error(`Failed to fetch ${path}`);
     }
     return response.json() as Promise<T>;
   } catch (error) {
+    discoveredApiBasePromise = null;
     throw toUserFacingError(error);
   }
 }
@@ -82,23 +84,34 @@ async function resolveApiBase(): Promise<string> {
 
   discoveredApiBasePromise = (async () => {
     if (configuredApiBase) {
+      const normalizedConfiguredBase = normalizeBase(configuredApiBase);
       try {
-        const configuredHealth = await fetch(`${configuredApiBase}/health`);
+        const configuredHealth = await fetch(toUrl(normalizedConfiguredBase, "/health"));
         if (configuredHealth.ok) {
-          return configuredApiBase;
+          return normalizedConfiguredBase;
         }
       } catch {
         // Fallback to automatic port discovery.
       }
     }
 
+    // Prefer same-origin first (works with Vite proxy and remote dev environments).
+    try {
+      const sameOriginHealth = await fetch("/health");
+      if (sameOriginHealth.ok) {
+        return "";
+      }
+    } catch {
+      // Continue to host/port probing.
+    }
+
     const host = window.location.hostname || "localhost";
     const candidatePorts = Array.from({ length: 11 }, (_value, index) => 4000 + index);
 
     for (const port of candidatePorts) {
-      const candidate = `http://${host}:${port}`;
+      const candidate = normalizeBase(`http://${host}:${port}`);
       try {
-        const response = await fetch(`${candidate}/health`);
+        const response = await fetch(toUrl(candidate, "/health"));
         if (response.ok) {
           return candidate;
         }
@@ -107,10 +120,27 @@ async function resolveApiBase(): Promise<string> {
       }
     }
 
-    return "http://localhost:4000";
+    return normalizeBase("http://localhost:4000");
   })();
 
   return discoveredApiBasePromise;
+}
+
+function normalizeBase(base: string): string {
+  const trimmed = base.trim();
+  if (!trimmed || trimmed === "/") {
+    return "";
+  }
+
+  return trimmed.endsWith("/") ? trimmed.slice(0, -1) : trimmed;
+}
+
+function toUrl(base: string, path: string): string {
+  if (!base) {
+    return path;
+  }
+
+  return `${base}${path}`;
 }
 
 function App(): JSX.Element {

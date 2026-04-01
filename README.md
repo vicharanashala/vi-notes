@@ -1,130 +1,254 @@
-# Vi-Notes
+# vi-notes Frontend
 
-**Vi-Notes** is an authenticity verification platform designed to distinguish genuine human-written content from AI-generated or AI-assisted text. The system focuses on analyzing **writing behavior** alongside **statistical and linguistic characteristics** of the text to establish reliable authorship verification.
+A distraction-free writing interface with keystroke typing analysis. The frontend provides authentication, a minimalist editor, and session history tracking with performance metrics.
 
-This repository represents the **design and conceptual foundation** for the Vi-Notes system.
+## 📋 Project Overview
 
----
+**vi-notes** is a full-stack typing analytics platform that captures keystroke data while users write. The frontend offers:
+- **Minimalist B&W UI**: Clean, distraction-free writing environment
+- **Left Sidebar Navigation**: Logo, status, quick actions, and user info
+- **Real-time Editor**: Local keystroke tracking with automatic server sync
+- **Session History**: View past writing sessions with performance statistics
+- **Authentication**: Secure login/register with JWT tokens
 
-## Motivation
+## 🛠️ Technologies Stack
 
-With the widespread availability of AI writing tools, verifying true human authorship has become increasingly challenging. Most existing detection methods rely primarily on textual analysis, which can be inconsistent and easy to bypass.
+### Core Framework
+- **React 18+**: Component-based UI with hooks
+- **Vite 5.4.21**: Lightning-fast build tool with HMR
+- **React Router**: Client-side routing (login → editor)
 
-Vi-Notes approaches this problem by combining:
-- Behavioral signals from the writing process
-- Statistical analysis of the written content
-- Correlation between how content is written and what is written
+### Styling & Design
+- **CSS3**: Pure CSS with flexbox/grid layouts
+- **Fonts**: Inter (UI), Lora (content typography)
+- **SVG Icons**: Custom minimalist icon assets
+- **Responsive Design**: Desktop and mobile optimized
 
----
+### State Management & Context
+- **React Context API**: `AuthContext` for user authentication state
+- **useCallback/useRef**: Optimization for keystroke tracking
 
-## Core Idea
+### API Client
+- **Axios**: HTTP requests to Node.js backend
+- **JWT Token Storage**: localStorage-based session management
 
-Human writing naturally includes:
-- Variable typing speeds
-- Pauses during thinking
-- Revisions during idea formation
-- Irregular sentence structures
-- A relationship between content complexity and editing frequency
+### Build & Development
+- **ESLint**: Code quality linting
+- **Hot Module Replacement (HMR)**: Instant feedback during development
 
-AI-generated or pasted text often lacks these behavioral signatures.
+## 🔌 API Endpoints
 
-Vi-Notes is designed to capture and analyze these characteristics to assess authorship authenticity.
+All endpoints connect to the backend at `http://localhost:5000/api/`
 
----
+### Authentication Routes (`/auth`)
 
-## Key Features
+| Method | Endpoint | Description | Body | Response |
+|--------|----------|-------------|------|----------|
+| POST | `/auth/register` | Create new account | `{ email, password }` | `{ token, user: { id, email } }` |
+| POST | `/auth/login` | Login with credentials | `{ email, password }` | `{ token, user: { id, email } }` |
 
-### Writing Session Monitoring
-- Capture keystroke timing metadata (not raw key content)
-- Track pauses, deletions, edits, and writing flow
-- Detect pasted or externally inserted text blocks
+### Keystroke Routes (`/keystrokes`)
+*All endpoints require JWT token in `Authorization: Bearer {token}` header*
 
-### Behavioral Pattern Analysis
-- Pause distribution before sentences and paragraphs
-- Typing speed variance
-- Revision frequency relative to text complexity
-- Micro-pauses around punctuation and structural boundaries
+| Method | Endpoint | Description | Body | Response |
+|--------|----------|-------------|------|----------|
+| POST | `/keystrokes/session` | Save keystroke batch | `{ sessionId, events: [...] }` | `{ totalKeystrokes, averagePressDuration, averageInterKeyInterval }` |
+| GET | `/keystrokes/sessions` | List all sessions | — | `[{ sessionId, totalKeystrokes, ... }]` |
+| GET | `/keystrokes/sessions/:sessionId` | Get session details | — | `{ sessionId, events: [...], timestamps, ... }` |
 
-### Textual Statistical Analysis
-- Sentence length variation
-- Vocabulary diversity metrics
-- Stylistic consistency analysis
-- Linguistic irregularities typical of human writing
+### Event Object Structure
+```javascript
+{
+  pressDuration: number,      // ms key was held down
+  interKeyInterval: number    // ms between this and previous key (null if first)
+}
+```
 
-### Cross-Verification Engine
-- Correlate keyboard behavior with text evolution
-- Identify mismatches between behavioral data and content
-- Flag suspicious uniformity patterns
+## 🔄 Application Flow
 
-### Authenticity Reports
-- Confidence score for human authorship
-- Highlighted suspicious segments
-- Supporting behavioral and textual indicators
-- Shareable verification summaries
+### 1. Authentication Flow
+```
+User visits app
+  ↓
+AuthPage (Login/Register)
+  ↓
+Submit credentials → POST /auth/login or /auth/register
+  ↓
+Backend validates & returns JWT token
+  ↓
+Token stored in localStorage
+  ↓
+AuthContext updated
+  ↓
+Redirect to EditorPage
+```
 
----
+### 2. Writing Session Flow
+```
+User opens EditorPage
+  ↓
+Session ID generated (UUID v4)
+  ↓
+User types in textarea
+  ↓
+Keystroke handlers track timing:
+  - onKeyDown: Record key press start time
+  - onKeyUp: Calculate duration & inter-key interval
+  ↓
+Events batched locally (50 events or 5s interval)
+  ↓
+POST /keystrokes/session with batch
+  ↓
+Server saves & calculates statistics
+  ↓
+Sidebar displays save status (Saving → Saved ✓)
+  ↓
+UI updates with typing metrics (words, characters, keystrokes)
+```
 
-## Tech Stack (MERN Architecture)
+### 3. Session History Flow
+```
+User clicks History button
+  ↓
+GET /keystrokes/sessions
+  ↓
+SessionHistory component renders list
+  ↓
+User clicks session → GET /keystrokes/sessions/:id
+  ↓
+Display detailed metrics (duration, IKI, statistics)
+```
 
-### Frontend
-- React
-- TypeScript
-- Electron for desktop-level keyboard event access
+## 📁 Project Structure
 
-### Backend
-- Node.js
-- Express.js
-- RESTful APIs for session handling and analysis
+```
+frontend/
+├── src/
+│   ├── pages/
+│   │   ├── AuthPage.jsx          # Login/Register UI
+│   │   ├── AuthPage.css           # Auth styling
+│   │   ├── EditorPage.jsx         # Main writing interface + sidebar
+│   │   └── EditorPage.css         # Editor styling
+│   ├── components/
+│   │   ├── SessionHistory.jsx     # Session list & details
+│   │   └── SessionHistory.css     # History styling
+│   ├── context/
+│   │   └── AuthContext.jsx        # Authentication state
+│   ├── services/
+│   │   ├── authService.js         # Auth API calls
+│   │   └── keystrokeService.js    # Keystroke batch API calls
+│   ├── App.jsx                    # Root component + routing
+│   ├── index.css                  # Global styles
+│   └── main.jsx                   # React DOM entry
+├── public/
+│   ├── favicon.svg                # Minimalist icon
+│   └── images/                    # SVG assets
+├── index.html                     # HTML entry point
+├── vite.config.js                 # Vite configuration
+└── package.json                   # Dependencies
+```
 
-### Database
-- MongoDB
-- Encrypted storage for writing sessions, keystroke metadata, and reports
+## 🎨 Design System
 
-### Machine Learning
-- TensorFlow / PyTorch
-- Supervised learning for human vs AI-assisted writing
-- Unsupervised anomaly detection
-- NLP-based statistical signature analysis
+### Color Palette
+| Color | Hex | Usage |
+|-------|-----|-------|
+| White | #ffffff | Background |
+| Black | #000000 | Text, borders |
+| Light Gray | #f8f8f8 | Sidebar, cards |
+| Medium Gray | #666666 | Secondary text |
+| Light Gray | #e0e0e0 | Borders, dividers |
 
----
+### Typography
+- **UI Text**: Inter (400, 500, 600, 700)
+- **Editor Content**: Lora (400, 500)
+- **Buttons**: Lora (700 weight, bold serif style)
 
-## Privacy & Ethics
+### Responsive Breakpoints
+- **Desktop**: ≥769px (full width)
+- **Tablet/Mobile**: ≤768px (sidebar collapses, icon-only buttons)
 
-Vi-Notes is designed with privacy-first principles:
+## 🚀 Getting Started
 
-- No storage of raw keystroke content
-- Only timing, frequency, and structural metadata is collected
-- Encrypted data storage
-- User-controlled session tracking
-- Monitoring limited strictly to active writing sessions
+### Prerequisites
+- Node.js 16+
+- npm or yarn
 
----
+### Installation
 
-## Project Goals
+```bash
+cd frontend
+npm install
+```
 
-- Restore trust in written content authenticity
-- Differentiate between human-written, AI-assisted, and AI-generated text
-- Adapt detection methods as AI writing tools evolve
-- Maintain ethical, transparent, and privacy-conscious verification
+### Development Server
 
----
+```bash
+npm run dev
+```
 
-## Repository Scope
+Starts at `http://localhost:5173` with HMR enabled.
 
-This repository currently serves as:
-- A design reference
-- A research and experimentation space
-- A foundation for future MERN-based implementation
+### Production Build
 
----
+```bash
+npm run build
+```
 
-## Contributing
+Generates optimized files in `dist/` directory.
 
-Contributions are welcome, especially for **feature requests and their implementation**.  
-If you are interested in working on an existing feature request or proposing a new one, please open or comment on an issue to start the discussion.
+### Preview Built App
 
----
+```bash
+npm run preview
+```
 
-## License
+## 📊 Key Components
 
-This project is licensed under the MIT License.
+### AuthPage
+- Login/Register tabs
+- Email and password validation
+- Error message display
+- Loading state handling
+
+### EditorPage
+- **Sidebar**: Logo, save status, History/Logout buttons, user email
+- **Editor**: Textarea with keystroke tracking
+- **Stats Strip**: Real-time word/character counts and keystroke metrics
+- **Footer**: Session ID and character statistics
+
+### SessionHistory
+- List of previous sessions with timestamps
+- Click to view detailed metrics
+- Empty state with helpful messaging
+
+## 🔐 Security Features
+
+- **JWT Authentication**: 7-day expiring tokens
+- **Password Encryption**: bcrypt hashing
+- **Protected Routes**: Middleware validates tokens
+- **No Key Logging**: Only timing data stored (never character/key identity)
+- **CORS Configuration**: Secure backend communication
+
+## 📈 Performance Metrics
+
+Current build output:
+- HTML: 0.60 kB (gzip: 0.37 kB)
+- CSS: 11.40 kB (gzip: 2.95 kB)
+- JS: 227.59 kB (gzip: 76.40 kB)
+- Build time: ~800ms
+
+## 🐛 Troubleshooting
+
+### CORS Errors
+Ensure backend is running on `http://localhost:5000`
+
+### Token Expired
+Clear localStorage and log in again: `localStorage.clear()`
+
+### Keystroke Data Not Saving
+Check network tab in DevTools; verify backend `/keystrokes/session` endpoint is responding
+
+## 📝 License
+
+See root LICENSE file

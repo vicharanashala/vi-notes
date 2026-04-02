@@ -1,127 +1,202 @@
 # Vi-Notes
 
-**Vi-Notes** is an authenticity verification platform designed to distinguish genuine human-written content from AI-generated or AI-assisted text. The system focuses on analyzing **writing behavior** alongside **statistical and linguistic characteristics** of the text to establish reliable authorship verification.
-
-This repository represents the **design and conceptual foundation** for the Vi-Notes system.
-
----
-
-## Motivation
-
-With the widespread availability of AI writing tools, verifying true human authorship has become increasingly challenging. Most existing detection methods rely primarily on textual analysis, which can be inconsistent and easy to bypass.
-
-Vi-Notes approaches this problem by combining:
-- Behavioral signals from the writing process
-- Statistical analysis of the written content
-- Correlation between how content is written and what is written
+Vi-Notes is a prototype authenticity verification platform focused on capturing
+writing session content plus typing metadata. This repository currently ships a
+minimal TypeScript/Express API that stores sessions in MongoDB.
 
 ---
 
-## Core Idea
+## What This Prototype Does
 
-Human writing naturally includes:
-- Variable typing speeds
-- Pauses during thinking
-- Revisions during idea formation
-- Irregular sentence structures
-- A relationship between content complexity and editing frequency
+- Accepts writing sessions with `content` and `typingMetadata`.
+- Associates each session with a `userId`.
+- Persists sessions in MongoDB for later retrieval.
+- Exposes simple REST endpoints for create/list/fetch.
 
-AI-generated or pasted text often lacks these behavioral signatures.
-
-Vi-Notes is designed to capture and analyze these characteristics to assess authorship authenticity.
+This version intentionally skips advanced analysis so it can be integrated into
+a larger app without conflicting design choices.
 
 ---
 
-## Key Features
+## How It Works
 
-### Writing Session Monitoring
-- Capture keystroke timing metadata (not raw key content)
-- Track pauses, deletions, edits, and writing flow
-- Detect pasted or externally inserted text blocks
+### Request Flow
 
-### Behavioral Pattern Analysis
-- Pause distribution before sentences and paragraphs
-- Typing speed variance
-- Revision frequency relative to text complexity
-- Micro-pauses around punctuation and structural boundaries
+1. `src/index.ts` boots the Express app and mounts the routes.
+2. `src/routes/sessions.ts` wires REST endpoints to controllers.
+3. `src/controllers/sessionsController.ts` validates inputs and shapes responses.
+4. `src/services/sessionService.ts` builds the session record and delegates to
+   storage.
+5. `src/services/storage.ts` connects to MongoDB and performs CRUD operations.
 
-### Textual Statistical Analysis
-- Sentence length variation
-- Vocabulary diversity metrics
-- Stylistic consistency analysis
-- Linguistic irregularities typical of human writing
+### Storage Model
 
-### Cross-Verification Engine
-- Correlate keyboard behavior with text evolution
-- Identify mismatches between behavioral data and content
-- Flag suspicious uniformity patterns
+Sessions are stored in MongoDB documents with this shape:
 
-### Authenticity Reports
-- Confidence score for human authorship
-- Highlighted suspicious segments
-- Supporting behavioral and textual indicators
-- Shareable verification summaries
+```json
+{
+    "id": "uuid",
+    "userId": "user-123",
+    "content": "Text written in the session",
+    "typingMetadata": {
+        "pauseCount": 12,
+        "deletions": 4
+    },
+    "createdAt": "2026-04-02T12:34:56.000Z",
+    "updatedAt": "2026-04-02T12:34:56.000Z"
+}
+```
 
----
-
-## Tech Stack (MERN Architecture)
-
-### Frontend
-- React
-- TypeScript
-- Electron for desktop-level keyboard event access
-
-### Backend
-- Node.js
-- Express.js
-- RESTful APIs for session handling and analysis
-
-### Database
-- MongoDB
-- Encrypted storage for writing sessions, keystroke metadata, and reports
-
-### Machine Learning
-- TensorFlow / PyTorch
-- Supervised learning for human vs AI-assisted writing
-- Unsupervised anomaly detection
-- NLP-based statistical signature analysis
+No raw keystroke content is stored. Only metadata supplied by the client is
+persisted.
 
 ---
 
-## Privacy & Ethics
+## API Reference
 
-Vi-Notes is designed with privacy-first principles:
+### Health Check
 
-- No storage of raw keystroke content
-- Only timing, frequency, and structural metadata is collected
-- Encrypted data storage
-- User-controlled session tracking
-- Monitoring limited strictly to active writing sessions
+- `GET /health`
+- Response: `{ "ok": true }`
+
+### Create Session
+
+- `POST /sessions`
+- Body:
+
+```json
+{
+    "userId": "user-123",
+    "content": "Draft text...",
+    "typingMetadata": {
+        "pauseCount": 10,
+        "avgSpeed": 3.4
+    }
+}
+```
+
+Example request:
+
+```bash
+curl -X POST http://localhost:3000/sessions \
+    -H "Content-Type: application/json" \
+    -d "{\"userId\":\"user-123\",\"content\":\"Draft text...\",\"typingMetadata\":{\"pauseCount\":10,\"avgSpeed\":3.4}}"
+```
+
+Example response:
+
+```json
+{
+    "id": "1b4b1f9a-9e4f-4f6e-8e9b-0a0f7c2b3e21",
+    "userId": "user-123",
+    "content": "Draft text...",
+    "typingMetadata": {
+        "pauseCount": 10,
+        "avgSpeed": 3.4
+    },
+    "createdAt": "2026-04-02T12:34:56.000Z",
+    "updatedAt": "2026-04-02T12:34:56.000Z"
+}
+```
+
+- Response: `201` and the stored session record.
+- Validation rules:
+    - `userId` must be a non-empty string.
+    - `content` must be a string.
+    - `typingMetadata` (if provided) must be an object.
+
+### List Sessions By User
+
+- `GET /sessions?userId=user-123`
+- Response:
+
+```json
+{
+    "sessions": [
+        {
+            "id": "...",
+            "userId": "...",
+            "content": "...",
+            "typingMetadata": {},
+            "createdAt": "...",
+            "updatedAt": "..."
+        }
+    ]
+}
+```
+
+Example request:
+
+```bash
+curl "http://localhost:3000/sessions?userId=user-123"
+```
+
+### Get Session By Id
+
+- `GET /sessions/:id`
+- Response: session record or `404` if not found.
+
+Example request:
+
+```bash
+curl http://localhost:3000/sessions/1b4b1f9a-9e4f-4f6e-8e9b-0a0f7c2b3e21
+```
 
 ---
 
-## Project Goals
+## Project Structure
 
-- Restore trust in written content authenticity
-- Differentiate between human-written, AI-assisted, and AI-generated text
-- Adapt detection methods as AI writing tools evolve
-- Maintain ethical, transparent, and privacy-conscious verification
+```
+src/
+    index.ts
+    routes/
+        sessions.ts
+    controllers/
+        sessionsController.ts
+    services/
+        sessionService.ts
+        storage.ts
+```
 
 ---
 
-## Repository Scope
+## Running The Server
 
-This repository currently serves as:
-- A design reference
-- A research and experimentation space
-- A foundation for future MERN-based implementation
+1. Install dependencies: `npm install`
+2. Start the server: `npm start`
+
+The server listens on `PORT` (default `3000`).
+
+### Environment Variables
+
+Create a `.env` file based on `.env.example`:
+
+- `MONGODB_URI` required connection string
+- `MONGODB_DB` optional database name (default `vi_notes`)
+- `MONGODB_COLLECTION` optional collection name (default `sessions`)
+- `PORT` optional server port (default `3000`)
+
+### Important Note About TypeScript Runtime
+
+The current start script runs `node src/index.ts`. Running TypeScript directly
+requires a TypeScript runtime such as `tsx` or `ts-node`, or a build step using
+`tsc` to compile to JavaScript. If you plan to run this as-is, add a TS runtime
+or convert the script to point at compiled output.
+
+---
+
+## Extensibility Notes
+
+- Add authentication middleware to secure session endpoints.
+- Expand `typingMetadata` to match your keystroke capture schema.
+- Introduce analysis pipelines without changing the API contract.
 
 ---
 
 ## Contributing
 
-Contributions are welcome, especially for **feature requests and their implementation**.  
-If you are interested in working on an existing feature request or proposing a new one, please open or comment on an issue to start the discussion.
+Contributions are welcome. If you want to add new features or change the
+behavior, open an issue or pull request with a brief description and rationale.
 
 ---
 

@@ -1,6 +1,6 @@
 import { MongoClient } from "mongodb";
 
-let client;
+let client: any = null;
 
 function getConfig() {
     const uri = process.env.MONGODB_URI;
@@ -25,18 +25,18 @@ async function getCollection() {
     return client.db(dbName).collection(collectionName);
 }
 
-export async function insertSession(session) {
+export async function insertSession(session: any) {
     const collection = await getCollection();
     await collection.insertOne(session);
     return session;
 }
 
-export async function findSessionById(id) {
+export async function findSessionById(id: string) {
     const collection = await getCollection();
     return collection.findOne({ id });
 }
 
-export async function listSessionsByUser(userId) {
+export async function listSessionsByUser(userId: string) {
     const collection = await getCollection();
     return collection.find({ userId }).toArray();
 }

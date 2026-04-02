@@ -4,15 +4,15 @@ import {
     listSessionsForUser,
 } from "../services/sessionService.ts";
 
-function isNonEmptyString(value) {
+function isNonEmptyString(value: any) {
     return typeof value === "string" && value.trim() !== "";
 }
 
-function isPlainObject(value) {
+function isPlainObject(value: any) {
     return value !== null && typeof value === "object" && !Array.isArray(value);
 }
 
-export async function createSession(req, res) {
+export async function createSession(req: any, res: any) {
     const { userId, content, typingMetadata } = req.body || {};
 
     if (!isNonEmptyString(userId)) {
@@ -38,7 +38,7 @@ export async function createSession(req, res) {
     return res.status(201).json(saved);
 }
 
-export async function listSessions(req, res) {
+export async function listSessions(req: any, res: any) {
     const { userId } = req.query;
 
     if (!isNonEmptyString(userId)) {
@@ -51,7 +51,7 @@ export async function listSessions(req, res) {
     return res.json({ sessions });
 }
 
-export async function getSession(req, res) {
+export async function getSession(req: any, res: any) {
     const session = await getSessionById(req.params.id);
     if (!session) {
         return res.status(404).json({ error: "session not found" });

@@ -5,7 +5,7 @@ import {
     listSessionsByUser,
 } from "./storage.ts";
 
-export async function createSessionRecord({ userId, content, typingMetadata }) {
+export async function createSessionRecord({ userId, content, typingMetadata }: { userId: string; content: string; typingMetadata?: any }) {
     const now = new Date().toISOString();
     const session = {
         id: crypto.randomUUID(),
@@ -19,10 +19,10 @@ export async function createSessionRecord({ userId, content, typingMetadata }) {
     return insertSession(session);
 }
 
-export async function getSessionById(id) {
+export async function getSessionById(id: string) {
     return findSessionById(id);
 }
 
-export async function listSessionsForUser(userId) {
+export async function listSessionsForUser(userId: string) {
     return listSessionsByUser(userId);
 }

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <rect width="32" height="32" rx="8" fill="#0a0a0f"/>
+  <rect x="4" y="4" width="24" height="24" rx="6" fill="none" stroke="#63f1c4" stroke-width="1.5"/>
+  <text x="16" y="22" font-family="sans-serif" font-weight="800" font-size="14" fill="#63f1c4" text-anchor="middle">VI</text>
+</svg>

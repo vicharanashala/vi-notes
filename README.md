@@ -118,6 +118,26 @@ This repository currently serves as:
 
 ---
 
+## Quick Start
+
+1. Backend setup:
+
+   - Copy `backend/.env.example` to `backend/.env`.
+   - Update MongoDB and JWT values.
+
+2. Install dependencies:
+
+   - `cd backend && npm install`
+   - `cd ../frontend && npm install`
+
+3. Run apps:
+   - Backend: `cd backend && npm run dev`
+   - Frontend: `cd frontend && npm run dev`
+
+Frontend runs on `http://localhost:5173` and backend runs on `http://localhost:5000` by default.
+
+---
+
 ## Contributing
 
 Contributions are welcome, especially for **feature requests and their implementation**.  

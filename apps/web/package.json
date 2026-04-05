@@ -1,0 +1,53 @@
+{
+  "name": "web",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "react-router build",
+    "dev": "react-router dev",
+    "start": "react-router-serve ./build/server/index.js",
+    "typecheck": "react-router typegen && tsc",
+    "generate-pwa-assets": "pwa-assets-generator"
+  },
+  "dependencies": {
+    "@blocknote/core": "^0.47.2",
+    "@blocknote/mantine": "^0.47.2",
+    "@blocknote/react": "^0.47.2",
+    "@react-router/fs-routes": "^7.10.1",
+    "@react-router/node": "^7.10.1",
+    "@react-router/serve": "^7.10.1",
+    "@tanstack/react-form": "^1.28.0",
+    "@vercel/react-router": "^1.2.6",
+    "@vi-notes/auth": "workspace:*",
+    "@vi-notes/env": "workspace:*",
+    "@vi-notes/ui": "workspace:*",
+    "axios": "^1.14.0",
+    "better-auth": "catalog:",
+    "dompurify": "^3.2.6",
+    "dotenv": "catalog:",
+    "isbot": "^5.1.28",
+    "lucide-react": "catalog:",
+    "marked": "^16.3.0",
+    "next-themes": "catalog:",
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "react-router": "^7.10.1",
+    "sonner": "catalog:",
+    "vite-plugin-pwa": "^1.0.1",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@react-router/dev": "^7.10.1",
+    "@tailwindcss/vite": "^4.1.18",
+    "@types/node": "^20",
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
+    "@vi-notes/config": "workspace:*",
+    "@vite-pwa/assets-generator": "^1.0.0",
+    "react-router-devtools": "^1.1.0",
+    "tailwindcss": "catalog:",
+    "typescript": "^5.8.3",
+    "vite": "^7.2.7",
+    "vite-tsconfig-paths": "^5.1.4"
+  }
+}

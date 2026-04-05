@@ -1,0 +1,23 @@
+{
+  "name": "@vi-notes/emailer",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": {
+      "default": "./src/index.ts"
+    }
+  },
+  "scripts": {},
+  "dependencies": {
+    "@vi-notes/env": "workspace:*",
+    "dotenv": "catalog:",
+    "nodemailer": "^6.10.1",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@types/nodemailer": "^6.4.17",
+    "@vi-notes/config": "workspace:*",
+    "typescript": "^5"
+  }
+}

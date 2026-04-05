@@ -1,0 +1,26 @@
+{
+  "name": "@vi-notes/db",
+  "type": "module",
+  "exports": {
+    ".": {
+      "default": "./src/index.ts"
+    },
+    "./*": {
+      "default": "./src/*.ts"
+    },
+    "./models/*": {
+      "default": "./src/models/*.ts"
+    }
+  },
+  "scripts": {},
+  "dependencies": {
+    "@vi-notes/env": "workspace:*",
+    "dotenv": "catalog:",
+    "mongoose": "^8.14.0",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@vi-notes/config": "workspace:*",
+    "typescript": "^5"
+  }
+}

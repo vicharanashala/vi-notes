@@ -1,0 +1,29 @@
+{
+  "name": "server",
+  "type": "module",
+  "main": "src/index.ts",
+  "scripts": {
+    "check-types": "tsc -b",
+    "dev": "bun --watch src/index.ts",
+    "bundle": "bun build ./src/index.ts --outdir dist --target node --format esm --external express --external nodemailer",
+    "start": "bun dist/index.js"
+  },
+  "dependencies": {
+    "@vi-notes/auth": "workspace:*",
+    "@vi-notes/db": "workspace:*",
+    "@vi-notes/emailer": "workspace:*",
+    "@vi-notes/env": "workspace:*",
+    "better-auth": "catalog:",
+    "cors": "^2.8.5",
+    "dotenv": "catalog:",
+    "express": "^5.1.0",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@types/bun": "catalog:",
+    "@types/cors": "^2.8.17",
+    "@types/express": "^5.0.1",
+    "@vi-notes/config": "workspace:*",
+    "typescript": "^5"
+  }
+}

@@ -19,41 +19,21 @@ let dbConnected = false;
 app.use(cors());
 app.use(express.json());
 
-// Test route
 app.get('/health', (req, res) => {
-  console.log('🔍 Health check requested');
   res.json({ status: 'ok', database: dbConnected ? 'connected' : 'disconnected' });
 });
 
-// Initialize database connection
 connect().then(connected => {
   dbConnected = connected;
-  if (connected) {
-    console.log('✅ Connected to MongoDB');
-  } else {
-    console.log('❌ MongoDB connection failed - using fallback mode');
-  }
-
-  // Start server after database connection attempt
   app.listen(5000, () => {
-    console.log("🚀 Server running on port 5000");
-    if (connected) {
-      console.log('🚀 Server ready with database integration');
-    } else {
-      console.log('⚠️  Server running without database - using fallback mode');
-    }
+    console.log("Server running on port 5000");
   });
 }).catch(error => {
-  console.error('💥 Failed to initialize server:', error);
+  console.error('Failed to initialize server:', error);
   process.exit(1);
 });
 
-/**
- * POST /session/start
- * Initialize a new typing session
- */
 app.post("/session/start", async (req, res) => {
-  console.log('🔍 Session start requested:', req.body);
   try {
     const { userId } = req.body;
 
@@ -63,7 +43,6 @@ app.post("/session/start", async (req, res) => {
 
     const sessionId = `${userId}-${Date.now()}-${Math.random().toString(36).substr(2, 9)}`;
 
-    // Create session in database
     const session = await dbService.sessions.create({
       sessionId,
       userId,
@@ -71,12 +50,11 @@ app.post("/session/start", async (req, res) => {
       status: "active"
     });
 
-    // Get baseline summary
     const baselineSummary = dbConnected
       ? await dbService.baselines.getSummary(userId)
       : getBaselineSummary(createBaseline());
 
-    console.log(`\n📝 Session started: ${sessionId} for user ${userId}`);
+    console.log(`Session started: ${sessionId}`);
 
     res.json({
       status: "ok",
@@ -84,46 +62,39 @@ app.post("/session/start", async (req, res) => {
       baseline: baselineSummary
     });
   } catch (error) {
-    console.error('❌ Failed to start session:', error);
+    console.error('Failed to start session:', error);
     res.status(500).json({ error: "Failed to start session" });
   }
 });
 
-/**
- * POST /session/end
- * Finalize a typing session and generate report
- */
 app.post("/session/end", async (req, res) => {
   try {
-    const { sessionId } = req.body;
+    const { sessionId, content } = req.body;
 
     if (!sessionId) {
       return res.status(400).json({ error: "sessionId required" });
     }
 
-    // Get session from database
     const session = await dbService.sessions.getById(sessionId);
     if (!session) {
       return res.status(404).json({ error: "Session not found" });
     }
 
-    // Update session with end time
     const endTime = new Date();
     const duration = endTime - new Date(session.startTime);
 
     const updatedSession = await dbService.sessions.update(sessionId, {
       endTime,
       status: "completed",
-      duration
+      duration,
+      content: content || ""
     });
 
-    // Get final baseline state
     const baselineSummary = dbConnected
       ? await dbService.baselines.getSummary(session.userId)
       : getBaselineSummary(createBaseline());
 
-    console.log(`\n✅ Session ended: ${sessionId}`);
-    console.log(`Duration: ${Math.round(duration / 1000)}s, Events: ${updatedSession.eventCount}`);
+    console.log(`Session ended: ${sessionId}`);
 
     res.json({
       status: "ok",
@@ -138,15 +109,11 @@ app.post("/session/end", async (req, res) => {
       finalBaseline: baselineSummary
     });
   } catch (error) {
-    console.error('❌ Failed to end session:', error);
+    console.error('Failed to end session:', error);
     res.status(500).json({ error: "Failed to end session" });
   }
 });
 
-/**
- * POST /events/batch
- * Receives event batch from client, extracts features, stores for analysis
- */
 app.post("/events/batch", async (req, res) => {
   try {
     const { events } = req.body || {};
@@ -158,14 +125,12 @@ app.post("/events/batch", async (req, res) => {
       });
     }
 
-    console.log(`\n📦 Received batch with ${events.length} events`);
 
-    // Extract session ID and user ID
+
     const sessionId = events[0]?.sessionId;
     const userId = sessionId?.split('-')[0] || 'anonymous';
 
     if (sessionId && dbConnected) {
-      // Update session event count in database
       await dbService.sessions.incrementEventCount(sessionId, events.length);
     }
 
@@ -175,7 +140,7 @@ app.post("/events/batch", async (req, res) => {
     // Detect behavioral patterns
     const detection = detectBehavior(features);
 
-    console.log("📊 Extracted features:", {
+    console.log("Extracted features:", {
       avgDelay: features.avgDelay,
       stdDeviation: features.stdDeviation,
       pauseCount: features.pauseCount,
@@ -184,57 +149,35 @@ app.post("/events/batch", async (req, res) => {
       sampleSize: features.sampleSize,
     });
 
-    console.log("🔍 Detection result:", {
-      score: detection.score,
-      confidence: detection.confidence,
-      flags: detection.flags,
-      explanation: detection.explanation,
-    });
 
-    // Handle baseline comparison and updates
+
     let baselineComparison = { isAnomalous: false, confidence: 0 };
     let baselineSummary = getBaselineSummary(createBaseline());
 
     if (dbConnected) {
-      // Get current baseline from database
       const currentBaseline = await dbService.baselines.getByUserId(userId);
-
       if (currentBaseline) {
-        // Compare with existing baseline
         baselineComparison = compareToBaseline(currentBaseline, features);
-        // Update baseline with new data
         await dbService.baselines.update(userId, features);
       } else {
-        // Create new baseline
         await dbService.baselines.create(userId, features);
       }
-
-      // Get updated baseline summary
       baselineSummary = await dbService.baselines.getSummary(userId);
     } else {
-      // Fallback to in-memory baseline handling
       let baseline = userBaselines.get(userId);
-
       if (!baseline) {
         baseline = createBaseline();
         baseline.userId = userId;
         userBaselines.set(userId, baseline);
       }
-
       baselineComparison = compareToBaseline(baseline, features);
       const updatedBaseline = updateBaseline(baseline, features);
       userBaselines.set(userId, updatedBaseline);
       baselineSummary = getBaselineSummary(updatedBaseline);
     }
 
-    console.log("📈 Baseline comparison:", {
-      userId: userId,
-      isAnomalous: baselineComparison.isAnomalous,
-      confidence: baselineComparison.confidence,
-      anomalousFeatures: baselineComparison.stats?.anomalousFeatures || 0
-    });
 
-    // Store events in database if connected
+
     if (dbConnected && sessionId) {
       await dbService.events.batchCreate(sessionId, events);
     }
@@ -249,15 +192,11 @@ app.post("/events/batch", async (req, res) => {
       }
     });
   } catch (error) {
-    console.error('❌ Failed to process event batch:', error);
+    console.error('Failed to process event batch:', error);
     res.status(500).json({ error: "Failed to process events" });
   }
 });
 
-/**
- * GET /report/:sessionId
- * Retrieve comprehensive behavior analysis report for a session
- */
 app.get("/report/:sessionId", async (req, res) => {
   try {
     const { sessionId } = req.params;
@@ -270,26 +209,18 @@ app.get("/report/:sessionId", async (req, res) => {
       return res.status(503).json({ error: "Database not available" });
     }
 
-    // Get session details
     const session = await dbService.sessions.getById(sessionId);
     if (!session) {
       return res.status(404).json({ error: "Session not found" });
     }
 
-    // Get all events for this session
     const events = await dbService.events.getBySessionId(sessionId);
-
-    // Extract features from all session events
     const features = extractFeatures(events);
-
-    // Get detection results
-    const detection = detectBehavior(features);
-
-    // Get baseline comparison
+    const wordCount = (session.content || "").trim().split(/\s+/).filter(w => w.length > 0).length;
+    const detection = detectBehavior(features, wordCount);
     const baseline = await dbService.baselines.getByUserId(session.userId);
     const baselineComparison = baseline ? compareToBaseline(baseline, features) : null;
 
-    // Generate comprehensive report
     const report = {
       sessionId,
       userId: session.userId,
@@ -304,21 +235,23 @@ app.get("/report/:sessionId", async (req, res) => {
         features,
         detection,
         baselineComparison,
-        overallRisk: detection.score > 0.7 ? "high" : detection.score > 0.4 ? "medium" : "low",
-        confidence: Math.max(detection.confidence, baselineComparison?.confidence || 0)
+        overallRisk: detection.confidence === "low" ? "high" : detection.confidence === "medium" ? "medium" : "low",
+        confidence: typeof detection.confidence === "string"
+          ? detection.confidence
+          : baselineComparison?.confidence || "unknown"
       },
       events: events.length,
       generatedAt: new Date().toISOString()
     };
 
-    console.log(`\n📋 Generated report for session: ${sessionId}`);
+    console.log(`Report generated: ${sessionId}`);
 
     res.json({
       status: "ok",
       report
     });
   } catch (error) {
-    console.error('❌ Failed to generate report:', error);
+    console.error('Failed to generate report:', error);
     res.status(500).json({ error: "Failed to generate report" });
   }
 });

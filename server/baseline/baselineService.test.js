@@ -1,8 +1,3 @@
-/**
- * Test suite for Baseline Service
- * Run with: node server/baseline/baselineService.test.js
- */
-
 const {
   createBaseline,
   updateBaseline,
@@ -11,13 +6,12 @@ const {
   getStdDev
 } = require("./baselineService");
 
-// Test helper
 const assert = (condition, message) => {
   if (!condition) {
-    console.error(`❌ FAILED: ${message}`);
+    console.error(`FAILED: ${message}`);
     process.exit(1);
   }
-  console.log(`✅ PASSED: ${message}`);
+  console.log(`PASSED: ${message}`);
 };
 
 // Test 1: Create baseline
@@ -140,7 +134,7 @@ const invalidFeatures = { avgDelay: "invalid", stdDeviation: null };
 const invalidUpdate = updateBaseline(currentBaseline, invalidFeatures);
 assert(invalidUpdate.sessionCount === currentBaseline.sessionCount + 1, "Invalid features don't break update");
 
-console.log("\n✨ All baseline service tests passed!\n");
+console.log("\nAll baseline service tests passed!\n");
 
 // Show example results
 console.log("Example Results:");

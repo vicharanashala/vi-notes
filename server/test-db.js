@@ -2,13 +2,13 @@ const dbService = require('./database/service');
 const { connect } = require('./database/models');
 
 async function runTests() {
-  console.log('🧪 Running Database Integration Tests...\n');
+  console.log('Running Database Integration Tests...\n');
 
   try {
     // Connect to database
     const connected = await connect();
     if (!connected) {
-      console.log('❌ Database connection failed - skipping tests');
+      console.log('Database connection failed - skipping tests');
       return;
     }
 
@@ -28,15 +28,15 @@ async function runTests() {
       };
 
       const createdSession = await dbService.sessions.create(sessionData);
-      console.log('✅ Session created:', createdSession.sessionId);
+      console.log('Session created:', createdSession.sessionId);
 
       // Get session
       const retrievedSession = await dbService.sessions.getById('test-session-123');
       if (retrievedSession && retrievedSession.sessionId === 'test-session-123') {
-        console.log('✅ Session retrieved successfully');
+        console.log('Session retrieved successfully');
         passed++;
       } else {
-        console.log('❌ Session retrieval failed');
+        console.log('Session retrieval failed');
         failed++;
       }
 
@@ -47,15 +47,15 @@ async function runTests() {
         status: 'completed'
       });
       if (updatedSession && updatedSession.eventCount === 10) {
-        console.log('✅ Session updated successfully');
+        console.log('Session updated successfully');
         passed++;
       } else {
-        console.log('❌ Session update failed');
+        console.log('Session update failed');
         failed++;
       }
 
     } catch (error) {
-      console.log('❌ Session tests failed:', error.message);
+      console.log('Session tests failed:', error.message);
       failed++;
     }
 
@@ -74,15 +74,15 @@ async function runTests() {
 
       // Create baseline
       await dbService.baselines.create('test-user', baselineData);
-      console.log('✅ Baseline created');
+      console.log('Baseline created');
 
       // Get baseline
       const retrievedBaseline = await dbService.baselines.getByUserId('test-user');
       if (retrievedBaseline && retrievedBaseline.avgDelay === 150) {
-        console.log('✅ Baseline retrieved successfully');
+        console.log('Baseline retrieved successfully');
         passed++;
       } else {
-        console.log('❌ Baseline retrieval failed');
+        console.log('Baseline retrieval failed');
         failed++;
       }
 
@@ -91,15 +91,15 @@ async function runTests() {
       await dbService.baselines.update('test-user', updatedData);
       const updatedBaseline = await dbService.baselines.getByUserId('test-user');
       if (updatedBaseline && updatedBaseline.sampleSize === 200) {
-        console.log('✅ Baseline updated successfully');
+        console.log('Baseline updated successfully');
         passed++;
       } else {
-        console.log('❌ Baseline update failed');
+        console.log('Baseline update failed');
         failed++;
       }
 
     } catch (error) {
-      console.log('❌ Baseline tests failed:', error.message);
+      console.log('Baseline tests failed:', error.message);
       failed++;
     }
 
@@ -114,7 +114,7 @@ async function runTests() {
 
       // Create events
       await dbService.events.batchCreate('test-session-123', events);
-      console.log('✅ Events created');
+      console.log('Events created');
 
       // Get events
       const retrievedEvents = await dbService.events.getBySessionId('test-session-123');

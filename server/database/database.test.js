@@ -17,7 +17,7 @@ describe('Database Integration Tests', () => {
     // Connect to test database
     const connected = await connect(TEST_DB_URI);
     if (!connected) {
-      console.log('⚠️  MongoDB not available - skipping database tests');
+      console.log('MongoDB not available - skipping database tests');
       return;
     }
   });
@@ -173,22 +173,22 @@ describe('Database Integration Tests', () => {
   // Run basic connectivity test
   test('database connectivity', async () => {
     if (mongoose.connection.readyState === 1) {
-      console.log('✅ Database tests completed successfully');
+      console.log('Database tests completed successfully');
     } else {
-      console.log('⚠️  Database not connected - tests skipped');
+      console.log('Database not connected - tests skipped');
     }
   });
 });
 
 // Simple test runner (since Jest might not be available)
 async function runTests() {
-  console.log('🧪 Running Database Integration Tests...\n');
+  console.log('Running Database Integration Tests...\n');
 
   try {
     // Connect
     const connected = await connect(TEST_DB_URI);
     if (!connected) {
-      console.log('❌ MongoDB connection failed - install MongoDB and try again');
+      console.log('MongoDB connection failed - install MongoDB and try again');
       return;
     }
 
@@ -199,21 +199,21 @@ async function runTests() {
       startTime: new Date()
     });
 
-    console.log('✅ Database create operation successful');
+    console.log('Database create operation successful');
 
     const retrieved = await dbService.sessions.getById('test-connectivity');
-    console.log('✅ Database read operation successful');
+    console.log('Database read operation successful');
 
     // Cleanup
     await mongoose.connection.db.dropDatabase();
     await disconnect();
 
-    console.log('\n✨ Basic database connectivity test passed!');
-    console.log('📝 Note: Full test suite requires Jest or similar test runner');
+    console.log('\nBasic database connectivity test passed!');
+    console.log('Note: Full test suite requires Jest or similar test runner');
 
   } catch (error) {
     console.error('❌ Database test failed:', error.message);
-    console.log('💡 Make sure MongoDB is running: mongod --dbpath /path/to/db');
+    console.log('Make sure MongoDB is running: mongod --dbpath /path/to/db');
   }
 }
 

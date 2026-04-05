@@ -1,50 +1,31 @@
-/**
- * Detection Engine Module
- * Rule-based scoring system for behavioral authorship verification
- * Pure functions with no side effects
- */
-
-/**
- * Score a single feature based on suspicious thresholds
- * @param {string} featureName - Name of the feature
- * @param {number} value - Feature value
- * @returns {Object} { score: number, flag: string|null }
- */
 const scoreFeature = (featureName, value) => {
   switch (featureName) {
     case "pasteRatio":
-      // High paste ratio = suspicious (not typing naturally)
-      if (value > 50) return { score: -30, flag: "high_paste_ratio" };
-      if (value > 20) return { score: -15, flag: "moderate_paste_ratio" };
+      if (value > 20) return { score: -40, flag: "high_paste_ratio" };
+      if (value > 5) return { score: -10, flag: "moderate_paste_ratio" };
       return { score: 0, flag: null };
 
     case "stdDeviation":
-      // Low std deviation = too consistent (bot-like)
-      if (value < 50) return { score: -25, flag: "low_typing_variance" };
-      if (value < 100) return { score: -10, flag: "moderate_typing_variance" };
-      return { score: 10, flag: null }; // Natural variance = good
+      if (value < 50) return { score: -10, flag: "low_typing_variance" };
+      if (value < 100) return { score: -5, flag: "moderate_typing_variance" };
+      return { score: 10, flag: null };
 
     case "pauseCount":
-      // No pauses = suspicious (no thinking time)
-      if (value === 0) return { score: -20, flag: "no_pauses" };
-      if (value < 2) return { score: -5, flag: "few_pauses" };
-      return { score: 15, flag: null }; // Natural pauses = good
+      if (value === 0) return { score: -2, flag: "no_pauses" };
+      if (value < 2) return { score: -1, flag: "few_pauses" };
+      return { score: 10, flag: null };
 
     case "backspaceRate":
-      // Low backspace rate = suspicious (no self-corrections)
-      if (value < 1) return { score: -15, flag: "no_backspaces" };
-      if (value < 5) return { score: -5, flag: "low_backspace_rate" };
-      return { score: 10, flag: null }; // Natural corrections = good
+      if (value < 1) return { score: -3, flag: "no_backspaces" };
+      if (value < 5) return { score: -1, flag: "low_backspace_rate" };
+      return { score: 10, flag: null };
 
     case "avgDelay":
-      // Very fast typing = suspicious
-      if (value < 100) return { score: -10, flag: "very_fast_typing" };
-      // Very slow typing = suspicious
-      if (value > 500) return { score: -5, flag: "very_slow_typing" };
-      return { score: 5, flag: null }; // Normal speed = good
+      if (value < 220) return { score: -35, flag: "very_fast_typing" };
+      if (value < 280) return { score: -10, flag: "fast_typing" };
+      return { score: 5, flag: null };
 
     case "maxPauseDuration":
-      // Very long pauses = suspicious (could be copy-paste)
       if (value > 10000) return { score: -10, flag: "excessive_pause" };
       return { score: 0, flag: null };
 
@@ -53,25 +34,13 @@ const scoreFeature = (featureName, value) => {
   }
 };
 
-/**
- * Calculate confidence level based on score
- * @param {number} score - Total score
- * @returns {string} "low" | "medium" | "high"
- */
 const calculateConfidence = (score) => {
-  if (score >= 20) return "high";      // Strong natural behavior
-  if (score >= -10) return "medium";   // Mixed signals
-  return "low";                        // Strong suspicious signals
+  if (score >= 20) return "high";
+  if (score >= -10) return "medium";
+  return "low";
 };
 
-/**
- * Detect behavioral patterns from extracted features
- * Main entry point for behavior detection
- * @param {Object} features - Feature object from extractFeatures
- * @returns {Object} Detection result
- */
-const detectBehavior = (features) => {
-  // Validate input
+const detectBehavior = (features, wordCount = 0) => {
   if (!features || typeof features !== "object") {
     return {
       score: 0,
@@ -81,7 +50,6 @@ const detectBehavior = (features) => {
     };
   }
 
-  // Ensure all required features exist with defaults
   const safeFeatures = {
     pasteRatio: features.pasteRatio || 0,
     stdDeviation: features.stdDeviation || 0,
@@ -91,33 +59,42 @@ const detectBehavior = (features) => {
     maxPauseDuration: features.maxPauseDuration || 0
   };
 
-  // Start with neutral score (0-100 scale)
-  let totalScore = 50; // Neutral starting point
+  let totalScore = 50;
   const flags = [];
+  let featureScores;
 
-  // Score each feature
-  const featureScores = {
-    pasteRatio: scoreFeature("pasteRatio", safeFeatures.pasteRatio),
-    stdDeviation: scoreFeature("stdDeviation", safeFeatures.stdDeviation),
-    pauseCount: scoreFeature("pauseCount", safeFeatures.pauseCount),
-    backspaceRate: scoreFeature("backspaceRate", safeFeatures.backspaceRate),
-    avgDelay: scoreFeature("avgDelay", safeFeatures.avgDelay),
-    maxPauseDuration: scoreFeature("maxPauseDuration", safeFeatures.maxPauseDuration)
-  };
+  if (wordCount > 0 && wordCount <= 15) {
+    featureScores = {
+      pasteRatio: scoreFeature("pasteRatio", safeFeatures.pasteRatio),
+      stdDeviation: { score: 0, flag: null },
+      pauseCount: { score: 0, flag: null },
+      backspaceRate: { score: 0, flag: null },
+      avgDelay: { score: 0, flag: null },
+      maxPauseDuration: { score: 0, flag: null }
+    };
 
-  // Aggregate scores and collect flags
-  Object.values(featureScores).forEach(({ score, flag }) => {
-    totalScore += score;
-    if (flag) flags.push(flag);
-  });
+    Object.values(featureScores).forEach(({ score, flag }) => {
+      totalScore += score;
+      if (flag) flags.push(flag);
+    });
+  } else {
+    featureScores = {
+      pasteRatio: scoreFeature("pasteRatio", safeFeatures.pasteRatio),
+      stdDeviation: scoreFeature("stdDeviation", safeFeatures.stdDeviation),
+      pauseCount: scoreFeature("pauseCount", safeFeatures.pauseCount),
+      backspaceRate: scoreFeature("backspaceRate", safeFeatures.backspaceRate),
+      avgDelay: scoreFeature("avgDelay", safeFeatures.avgDelay),
+      maxPauseDuration: scoreFeature("maxPauseDuration", safeFeatures.maxPauseDuration)
+    };
 
-  // Clamp score to 0-100 range
+    Object.values(featureScores).forEach(({ score, flag }) => {
+      totalScore += score;
+      if (flag) flags.push(flag);
+    });
+  }
+
   totalScore = Math.max(0, Math.min(100, totalScore));
-
-  // Calculate confidence
-  const confidence = calculateConfidence(totalScore - 50); // Adjust for neutral start
-
-  // Generate explanation
+  const confidence = calculateConfidence(totalScore - 50);
   const explanation = generateExplanation(totalScore, flags, confidence);
 
   return {
@@ -125,17 +102,10 @@ const detectBehavior = (features) => {
     flags: flags,
     confidence: confidence,
     explanation: explanation,
-    featureScores: featureScores // For debugging/transparency
+    featureScores: featureScores
   };
 };
 
-/**
- * Generate human-readable explanation of detection result
- * @param {number} score - Final score
- * @param {Array} flags - Array of flags
- * @param {string} confidence - Confidence level
- * @returns {string} Explanation text
- */
 const generateExplanation = (score, flags, confidence) => {
   if (score >= 80) {
     return "Strong indicators of natural human typing behavior.";
@@ -146,11 +116,11 @@ const generateExplanation = (score, flags, confidence) => {
   }
 
   if (score >= 40) {
-    return "Mixed signals - could be human or automated behavior.";
+    return "Mixed signals - primarily due to low pause/correction behavior.";
   }
 
   if (score >= 20) {
-    return "Several suspicious patterns detected.";
+    return "Suspicious behavior detected; verify for copy/paste or very fast typing.";
   }
 
   return "Strong indicators of automated or copied content.";

@@ -1,32 +1,17 @@
 const { Session, Baseline, Report } = require('./models');
 
-/**
- * Database Service
- * High-level operations for Vi-Notes behavioral analysis data
- */
-
-/**
- * Session Operations
- */
 const sessionOps = {
-  /**
-   * Create a new session
-   */
   create: async (sessionData) => {
     try {
       const session = new Session(sessionData);
       await session.save();
-      console.log(`📝 Session created: ${session.sessionId}`);
       return session;
     } catch (error) {
-      console.error('❌ Failed to create session:', error);
+      console.error('Failed to create session:', error);
       throw error;
     }
   },
 
-  /**
-   * Update session with new data
-   */
   update: async (sessionId, updateData) => {
     try {
       const session = await Session.findOneAndUpdate(
@@ -36,14 +21,11 @@ const sessionOps = {
       );
       return session;
     } catch (error) {
-      console.error('❌ Failed to update session:', error);
+      console.error('Failed to update session:', error);
       throw error;
     }
   },
 
-  /**
-   * Increment event count for session
-   */
   incrementEventCount: async (sessionId, count) => {
     try {
       const session = await Session.findOneAndUpdate(
@@ -65,33 +47,24 @@ const sessionOps = {
     try {
       return await Session.findOne({ sessionId });
     } catch (error) {
-      console.error('❌ Failed to get session:', error);
+      console.error('Failed to get session:', error);
       throw error;
     }
   },
 
-  /**
-   * Get user's recent sessions
-   */
   getUserSessions: async (userId, limit = 10) => {
     try {
       return await Session.find({ userId })
         .sort({ startTime: -1 })
         .limit(limit);
     } catch (error) {
-      console.error('❌ Failed to get user sessions:', error);
+      console.error('Failed to get user sessions:', error);
       throw error;
     }
   }
 };
 
-/**
- * Baseline Operations
- */
 const baselineOps = {
-  /**
-   * Create new baseline for user
-   */
   create: async (userId, initialFeatures) => {
     try {
       const baseline = new Baseline({
@@ -114,7 +87,6 @@ const baselineOps = {
       });
 
       await baseline.save();
-      console.log(`📊 Baseline created for user: ${userId}`);
       return baseline;
     } catch (error) {
       console.error('❌ Failed to create baseline:', error);

@@ -8,14 +8,12 @@ export const setSessionId = (sessionId: string) => {
 };
 
 export const addEventToBuffer = (event: EditorEvent) => {
-  console.log("Captured Event:", event);
+  if (!currentSessionId) return;
   buffer.push(event);
 };
 
 export const flushBuffer = async () => {
   if (buffer.length === 0 || !currentSessionId) return;
-
-  console.log("Flushing buffer:", buffer.length, "events for session:", currentSessionId);
 
   const payload = [...buffer];
   buffer = [];
@@ -33,11 +31,8 @@ export const flushBuffer = async () => {
       throw new Error(`HTTP ${response.status}: ${response.statusText}`);
     }
 
-    const result = await response.json();
-    console.log("Analysis result:", result);
+    await response.json();
   } catch (err) {
-    console.error("Failed to send events", err);
-    // Re-add events to buffer for retry
     buffer.unshift(...payload);
   }
 };

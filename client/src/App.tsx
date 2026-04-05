@@ -1,10 +1,10 @@
-import Editor from "./components/Editor";
+import NotesApp from "./components/NotesApp";
 
 function App() {
   return (
-    <div style={{ maxWidth: "800px", margin: "40px auto" }}>
-      <h2>Vi-Notes Editor</h2>
-      <Editor />
+    <div style={{ maxWidth: "1000px", margin: "40px auto", padding: "0 16px" }}>
+      <h1>Vi-Notes</h1>
+      <NotesApp />
     </div>
   );
 }

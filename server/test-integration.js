@@ -2,7 +2,7 @@ const http = require('http');
 
 // Comprehensive API Integration Test
 async function testAPI() {
-  console.log('🧪 Comprehensive Vi-Notes API Integration Test\n');
+  console.log('Comprehensive Vi-Notes API Integration Test\n');
 
   let sessionId = null;
   let testPassed = 0;
@@ -10,20 +10,20 @@ async function testAPI() {
 
   try {
     // Test 1: Session Start
-    console.log('1️⃣ Testing /session/start...');
+    console.log('Testing /session/start...');
     const startResponse = await makeRequest('/session/start', 'POST', { userId: 'alice' });
     const startData = JSON.parse(startResponse);
     if (startData.status === 'ok' && startData.sessionId && startData.baseline) {
       sessionId = startData.sessionId;
-      console.log('✅ Session started:', sessionId);
+      console.log('Session started:', sessionId);
       testPassed++;
     } else {
-      console.log('❌ Session start failed');
+      console.log('Session start failed');
       testFailed++;
     }
 
     // Test 2: Event Batch Processing
-    console.log('\n2️⃣ Testing /events/batch...');
+    console.log('\nTesting /events/batch...');
     const events = [
       { type: 'keydown', key: 'H', timestamp: Date.now(), sessionId },
       { type: 'keydown', key: 'e', timestamp: Date.now() + 150, sessionId },
@@ -42,41 +42,41 @@ async function testAPI() {
     const eventResponse = await makeRequest('/events/batch', 'POST', { events });
     const eventData = JSON.parse(eventResponse);
     if (eventData.status === 'ok' && eventData.features && eventData.detection && eventData.baseline) {
-      console.log('✅ Events processed - Features:', eventData.features.sampleSize, 'events');
-      console.log('✅ Detection score:', eventData.detection.score, '(', eventData.detection.confidence, ')');
+      console.log('Events processed - Features:', eventData.features.sampleSize, 'events');
+      console.log('Detection score:', eventData.detection.score, '(', eventData.detection.confidence, ')');
       testPassed++;
     } else {
-      console.log('❌ Event processing failed');
+      console.log('Event processing failed');
       testFailed++;
     }
 
     // Test 3: Session End
-    console.log('\n3️⃣ Testing /session/end...');
+    console.log('\nTesting /session/end...');
     const endResponse = await makeRequest('/session/end', 'POST', { sessionId });
     const endData = JSON.parse(endResponse);
     if (endData.status === 'ok' && endData.session.duration && endData.finalBaseline) {
-      console.log('✅ Session ended - Duration:', Math.round(endData.session.duration / 1000), 'seconds');
+      console.log('Session ended - Duration:', Math.round(endData.session.duration / 1000), 'seconds');
       testPassed++;
     } else {
-      console.log('❌ Session end failed');
+      console.log('Session end failed');
       testFailed++;
     }
 
     // Test 4: Report Generation
-    console.log('\n4️⃣ Testing /report/:sessionId...');
+    console.log('\nTesting /report/:sessionId...');
     const reportResponse = await makeRequest(`/report/${sessionId}`, 'GET');
     const reportData = JSON.parse(reportResponse);
     if (reportData.status === 'ok' && reportData.report && reportData.report.analysis) {
-      console.log('✅ Report generated - Risk Level:', reportData.report.analysis.overallRisk);
-      console.log('✅ Confidence:', reportData.report.analysis.confidence);
+      console.log('Report generated - Risk Level:', reportData.report.analysis.overallRisk);
+      console.log('Confidence:', reportData.report.analysis.confidence);
       testPassed++;
     } else {
-      console.log('❌ Report generation failed');
+      console.log('Report generation failed');
       testFailed++;
     }
 
     // Test 5: Second Session (Baseline Learning)
-    console.log('\n5️⃣ Testing baseline learning with second session...');
+    console.log('\nTesting baseline learning with second session...');
     const start2Response = await makeRequest('/session/start', 'POST', { userId: 'alice' });
     const start2Data = JSON.parse(start2Response);
     const sessionId2 = start2Data.sessionId;
@@ -92,18 +92,18 @@ async function testAPI() {
     await makeRequest('/events/batch', 'POST', { events: events2 });
     await makeRequest('/session/end', 'POST', { sessionId: sessionId2 });
 
-    console.log('✅ Second session completed for baseline learning');
+    console.log('Second session completed for baseline learning');
     testPassed++;
 
     // Test 6: Updated Baseline
-    console.log('\n6️⃣ Testing updated baseline after learning...');
+    console.log('\nTesting updated baseline after learning...');
     const start3Response = await makeRequest('/session/start', 'POST', { userId: 'alice' });
     const start3Data = JSON.parse(start3Response);
     if (start3Data.baseline.sessionCount > 0) {
-      console.log('✅ Baseline updated - Sessions:', start3Data.baseline.sessionCount);
+      console.log('Baseline updated - Sessions:', start3Data.baseline.sessionCount);
       testPassed++;
     } else {
-      console.log('❌ Baseline not updated');
+      console.log('Baseline not updated');
       testFailed++;
     }
 
@@ -119,9 +119,9 @@ async function testAPI() {
 
   if (testFailed === 0) {
     console.log('🎉 All API integration tests passed!');
-    console.log('🚀 System is production-ready!');
+    console.log('System is production-ready!');
   } else {
-    console.log('❌ Some tests failed - check server logs');
+    console.log('Some tests failed - check server logs');
   }
 
   process.exit(testFailed > 0 ? 1 : 0);

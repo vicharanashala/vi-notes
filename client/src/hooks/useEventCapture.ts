@@ -7,7 +7,11 @@ export const useEventCapture = (
   sessionId: string
 ) => {
   useEffect(() => {
-    // Set session ID in event buffer
+    if (!sessionId) {
+      setSessionId("");
+      return;
+    }
+
     setSessionId(sessionId);
 
     const el = ref.current;

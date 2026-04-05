@@ -1,12 +1,15 @@
 import { useEffect } from "react";
 import type { EditorEvent } from "../types/event";
-import { addEventToBuffer } from "../services/eventBuffer";
+import { addEventToBuffer, setSessionId } from "../services/eventBuffer";
 
 export const useEventCapture = (
   ref: React.RefObject<HTMLDivElement | null>,
   sessionId: string
 ) => {
   useEffect(() => {
+    // Set session ID in event buffer
+    setSessionId(sessionId);
+
     const el = ref.current;
     if (!el) return;
 

@@ -1,0 +1,33 @@
+{
+  "name": "vi-notes-backend",
+  "version": "1.0.0",
+  "description": "Backend for Vi-Notes authenticity verification platform",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "nodemon src/server.js",
+    "test": "jest"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.6.1",
+    "express": "^4.18.2",
+    "express-validator": "^7.0.1",
+    "google-auth-library": "^9.0.0",
+    "jsonwebtoken": "^9.0.2",
+    "mongoose": "^7.8.9"
+  },
+  "devDependencies": {
+    "jest": "^29.6.4",
+    "nodemon": "^3.0.1"
+  },
+  "keywords": [
+    "authenticity",
+    "verification",
+    "writing",
+    "behavior"
+  ],
+  "author": "",
+  "license": "ISC"
+}

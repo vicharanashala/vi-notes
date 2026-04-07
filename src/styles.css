@@ -1,0 +1,65 @@
+:root {
+  color-scheme: light;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  line-height: 1.5;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #f5f7fb;
+  color: #1f2937;
+}
+
+.app {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1rem;
+}
+
+.panel {
+  background: #ffffff;
+  border: 1px solid #dbe3ef;
+  border-radius: 8px;
+  padding: 1rem;
+}
+
+.editor {
+  width: 100%;
+  min-height: 220px;
+  resize: vertical;
+  border-radius: 6px;
+  border: 1px solid #c9d5e4;
+  padding: 0.75rem;
+  font: inherit;
+}
+
+.status {
+  display: inline-block;
+  padding: 0.35rem 0.6rem;
+  border-radius: 6px;
+}
+
+.status.normal {
+  background: #e7f8ee;
+  color: #0f6f3d;
+}
+
+.status.suspicious {
+  background: #fde8e8;
+  color: #9b1c1c;
+}
+
+.events {
+  padding-left: 1rem;
+  margin: 0;
+}

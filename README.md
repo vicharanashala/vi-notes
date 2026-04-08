@@ -1,130 +1,141 @@
-# Vi-Notes
+# Vi-Notes (MVP)
 
-**Vi-Notes** is an authenticity verification platform designed to distinguish genuine human-written content from AI-generated or AI-assisted text. The system focuses on analyzing **writing behavior** alongside **statistical and linguistic characteristics** of the text to establish reliable authorship verification.
+Vi-Notes is an authenticity verification platform for written content. This desktop MVP combines:
 
-This repository represents the **design and conceptual foundation** for the Vi-Notes system.
+- A distraction-free writing interface
+- Real-time keyboard behavior capture (typing, deletion, paste events)
+- Statistical text signature analysis
+- Session authenticity reports with confidence score and suspicious pattern evidence
 
----
+## Tech Stack
 
-## Motivation
+- Frontend: React + TypeScript + Vite
+- Desktop Shell: Electron
+- Backend: Node.js + Express
 
-With the widespread availability of AI writing tools, verifying true human authorship has become increasingly challenging. Most existing detection methods rely primarily on textual analysis, which can be inconsistent and easy to bypass.
+## Features
 
-Vi-Notes approaches this problem by combining:
-- Behavioral signals from the writing process
-- Statistical analysis of the written content
-- Correlation between how content is written and what is written
+- Email/password registration and login
+- JWT-based authenticated sessions
+- MongoDB-backed writing-session storage
+- Saved report history per user
+- Real-time typing-behavior capture and authenticity analysis
 
----
+## Environment Setup
 
-## Core Idea
+Create a `.env` file from `.env.example`:
 
-Human writing naturally includes:
-- Variable typing speeds
-- Pauses during thinking
-- Revisions during idea formation
-- Irregular sentence structures
-- A relationship between content complexity and editing frequency
+```bash
+cp .env.example .env
+```
 
-AI-generated or pasted text often lacks these behavioral signatures.
+Then set:
 
-Vi-Notes is designed to capture and analyze these characteristics to assess authorship authenticity.
+- `MONGODB_URI`: your MongoDB connection string
+- `JWT_SECRET`: any long random string used to sign login tokens
+- `VI_NOTES_PORT`: optional, defaults to `4173`
 
----
+## Run Locally
 
-## Key Features
+```bash
+npm install
+npm run dev
+```
 
-### Writing Session Monitoring
-- Capture keystroke timing metadata (not raw key content)
-- Track pauses, deletions, edits, and writing flow
-- Detect pasted or externally inserted text blocks
+This starts:
 
-### Behavioral Pattern Analysis
-- Pause distribution before sentences and paragraphs
-- Typing speed variance
-- Revision frequency relative to text complexity
-- Micro-pauses around punctuation and structural boundaries
+- React app on `http://localhost:5173`
+- Analysis API on `http://localhost:4173`
+- Electron desktop window loading the React app
 
-### Textual Statistical Analysis
-- Sentence length variation
-- Vocabulary diversity metrics
-- Stylistic consistency analysis
-- Linguistic irregularities typical of human writing
+## MongoDB Setup
 
-### Cross-Verification Engine
-- Correlate keyboard behavior with text evolution
-- Identify mismatches between behavioral data and content
-- Flag suspicious uniformity patterns
+### Local MongoDB Community Server
 
-### Authenticity Reports
-- Confidence score for human authorship
-- Highlighted suspicious segments
-- Supporting behavioral and textual indicators
-- Shareable verification summaries
+1. Install MongoDB Community Edition for macOS.
+2. Start MongoDB locally.
 
----
+If you installed with Homebrew, the common commands are:
 
-## Tech Stack (MERN Architecture)
+```bash
+brew tap mongodb/brew
+brew install mongodb-community
+brew services start mongodb-community
+```
 
-### Frontend
-- React
-- TypeScript
-- Electron for desktop-level keyboard event access
+Use this in `.env`:
 
-### Backend
-- Node.js
-- Express.js
-- RESTful APIs for session handling and analysis
+```bash
+MONGODB_URI=mongodb://127.0.0.1:27017/vi-notes
+```
 
-### Database
-- MongoDB
-- Encrypted storage for writing sessions, keystroke metadata, and reports
+### MongoDB Atlas
 
-### Machine Learning
-- TensorFlow / PyTorch
-- Supervised learning for human vs AI-assisted writing
-- Unsupervised anomaly detection
-- NLP-based statistical signature analysis
+1. Create a free cluster in MongoDB Atlas.
+2. Create a database user and allow your IP address.
+3. Copy the connection string into `.env`.
 
----
+Example:
 
-## Privacy & Ethics
+```bash
+MONGODB_URI=mongodb+srv://<username>:<password>@<cluster-url>/vi-notes?retryWrites=true&w=majority
+```
 
-Vi-Notes is designed with privacy-first principles:
+## JWT Setup
 
-- No storage of raw keystroke content
-- Only timing, frequency, and structural metadata is collected
-- Encrypted data storage
-- User-controlled session tracking
-- Monitoring limited strictly to active writing sessions
+JWT is used here for login authentication after a user signs in.
 
----
+1. Generate a long random secret.
+2. Put it in `.env` as `JWT_SECRET`.
 
-## Project Goals
+Example:
 
-- Restore trust in written content authenticity
-- Differentiate between human-written, AI-assisted, and AI-generated text
-- Adapt detection methods as AI writing tools evolve
-- Maintain ethical, transparent, and privacy-conscious verification
+```bash
+JWT_SECRET=9e4f22f70f4f0b3d4d1d6f889d0f1f8d8a1d4cdd3e785d1a
+```
 
----
+You do not need a separate JWT service. The Express server signs and verifies tokens itself using this secret.
 
-## Repository Scope
+## Auth And Session Flow
 
-This repository currently serves as:
-- A design reference
-- A research and experimentation space
-- A foundation for future MERN-based implementation
+- Users register with email and password.
+- Passwords are hashed before storing in MongoDB.
+- Login returns a JWT token.
+- The frontend stores that token and sends it with authenticated requests.
+- Saved writing sessions are stored with:
+  - the user id
+  - the written text
+  - the captured typing events
+  - session timing
+  - the generated authenticity report
 
----
+## Saved Data Shape
 
-## Contributing
+Each writing session stores:
 
-Contributions are welcome, especially for **feature requests and their implementation**.  
-If you are interested in working on an existing feature request or proposing a new one, please open or comment on an issue to start the discussion.
+- `userId`
+- `text`
+- `events`
+- `startedAt`
+- `endedAt`
+- `report`
+- `createdAt`
 
----
+## Current Detection Signals
 
-## License
+- Typing rhythm variability
+- Pause distribution
+- Deletion/correction frequency
+- Paste event tracking
+- Lexical diversity and sentence length variance
+- Keyboard activity volume vs text length correlation
 
-This project is licensed under the MIT License.
+## Important Note
+
+This is an MVP scoring engine intended for iterative improvement. For production use, add:
+
+- Secure keystroke storage and encryption at rest
+- Per-user baseline modeling
+- Supervised human/AI classifiers (TensorFlow/PyTorch)
+- Anomaly detection and adversarial robustness testing
+- Formal calibration and false-positive evaluation

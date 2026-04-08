@@ -1,0 +1,45 @@
+.editor-container {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: #292a0f;
+  color: white;
+}
+
+.editor {
+  flex: 1;
+  width: 100%;
+  padding: 20px;
+  font-size: 18px;
+  border: none;
+  outline: none;
+  resize: none;
+  background: #0f172a;
+  color: #e2e8f0;
+  line-height: 1.6;
+}
+
+.editor::placeholder {
+  color: #64748b;
+}
+
+.save-btn {
+  padding: 12px;
+  background: #22c55e;
+  border: none;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.save-btn:hover {
+  background: #16a34a;
+}
+
+.stats {
+  padding: 10px;
+  background: #1e293b;
+  color: #facc15;
+  font-size: 14px;
+  text-align: center;
+}

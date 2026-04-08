@@ -1,0 +1,30 @@
+{
+  "dependencies": {
+    "axios": "^1.14.0",
+    "bcryptjs": "^3.0.3",
+    "cors": "^2.8.6",
+    "dotenv": "^17.3.1",
+    "express": "^5.2.1",
+    "jsonwebtoken": "^9.0.3",
+    "mongoose": "^9.3.3"
+  },
+  "scripts": {
+    "build": "npx tsc",
+    "start": "node dist/server.js",
+    "dev": "nodemon --watch src --exec node --loader ts-node/esm src/server.ts",
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "build-frontend": "cd ../frontend && npm install && npm run build",
+    "postinstall": "npm run build-frontend && npm run build"
+  },
+
+  "devDependencies": {
+    "@types/axios": "^0.9.36",
+    "@types/cors": "^2.8.19",
+    "@types/express": "^5.0.6",
+    "@types/jsonwebtoken": "^9.0.10",
+    "@types/node": "^25.5.0",
+    "ts-node": "^10.9.2",
+    "typescript": "~5.3.3"
+  },
+  "type": "module"
+}

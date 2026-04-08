@@ -1,0 +1,1 @@
+import{i as e}from"./rolldown-runtime-B1FJdls4.js";import{r as t,t as n}from"./vendor-react-DXdZHQaa.js";var r=e(t(),1),i=n(),a=({message:e,type:t=`success`,onClose:n})=>((0,r.useEffect)(()=>{let e=setTimeout(n,3e3);return()=>clearTimeout(e)},[n]),(0,i.jsx)(`div`,{className:`toast ${t}`,children:e}));export{a as t};

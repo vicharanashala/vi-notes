@@ -1,0 +1,82 @@
+@import "tailwindcss";
+
+@theme {
+  --color-background: #0a0b0d;
+  --color-surface: #12141a;
+  --color-primary: #d97706;        /* Golden Amber */
+  --color-secondary: #7c3aed;      /* Deep Violet */
+  --color-accent: #f59e0b;         /* Brighter Amber */
+  
+  --radius-4xl: 2.5rem;
+  --radius-5xl: 3.5rem;
+  
+  --shadow-primary: 0 0 60px -15px rgba(217, 119, 6, 0.3);
+  --shadow-secondary: 0 0 60px -15px rgba(124, 58, 237, 0.25);
+}
+
+@layer base {
+  body {
+    @apply bg-background text-slate-200 font-sans antialiased selection:bg-primary/30;
+    margin: 0;
+    min-height: 100vh;
+  }
+}
+
+@layer utilities {
+  .grid-overlay {
+    background-image: 
+      linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    background-position: center center;
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+  }
+
+  .mesh-glow {
+    background-image: 
+      radial-gradient(at 0% 0%, rgba(217, 119, 6, 0.1) 0, transparent 50%),
+      radial-gradient(at 100% 100%, rgba(124, 58, 237, 0.05) 0, transparent 50%);
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    pointer-events: none;
+  }
+}
+
+@utility glass {
+  background-color: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+@utility glass-card {
+  @apply glass rounded-4xl p-8 transition-all duration-500;
+  &:hover {
+    border-color: rgba(217, 119, 6, 0.2);
+    background-color: rgba(255, 255, 255, 0.05);
+    box-shadow: 0 0 80px -20px rgba(217, 119, 6, 0.15);
+  }
+}
+
+@utility btn-primary {
+  @apply bg-gradient-to-r from-primary to-[#b45309] hover:from-[#f59e0b] hover:to-primary text-white px-8 py-3.5 rounded-full font-bold transition-all duration-300 shadow-2xl shadow-primary/40 hover:shadow-primary/60 active:scale-95 disabled:opacity-50;
+}
+
+@utility btn-secondary {
+  @apply bg-white/5 hover:bg-white/10 text-white px-8 py-3.5 rounded-full font-bold border border-white/10 transition-all duration-300 active:scale-95;
+}
+
+@utility gradient-text {
+  @apply bg-clip-text text-transparent bg-gradient-to-r from-primary via-[#fbbf24] to-secondary;
+}
+
+@utility primary-glow {
+  box-shadow: var(--shadow-primary);
+}
+
+@utility secondary-glow {
+  box-shadow: var(--shadow-secondary);
+}

@@ -1,25 +1,65 @@
-// Template for Express.js application with TypeScript [created by https://github.com/CodesWithSubham]
+import express from "express";
 
-import express, { type NextFunction, type Request, type Response } from "express";
+// Middleware
+import { errorMiddleware } from "./middleware/error.middleware";
+import { corsMiddleware } from "./middleware/cors.middleware";
+import { rateLimitMiddleware } from "./middleware/rateLimit.middleware";
 
-const app = express();
-app.use(express.json());
+import registerRoutes from "./routes/index";
+import { toNodeHandler } from "better-auth/node";
+import { auth } from "./auth";
+import { ENV } from "./env";
+import { getLocalIP } from "./lib/getLocalIP";
 
-const PORT = 3000;
+function bootstrap() {
+  const app = express();
 
-app.get("/", (_req, res) => {
-  res.send("Hello, World!");
-});
+  // CORS
+  app.use(corsMiddleware);
 
-// error handling middleware
-app.use((err: unknown, _req: Request, res: Response, _next: NextFunction) => {
-  console.error(err);
+  // Auth (must be before body parsing and other middlewares)
+  app.all("/api/auth/*splat", toNodeHandler(auth));
 
-  return res
-    .status(500)
-    .json({ error: err instanceof Error ? err.message : "Internal Server Error" });
-});
+  // Body parsing
+  app.use(express.json());
+  app.use(express.urlencoded({ extended: true }));
 
-app.listen(PORT, () => {
-  console.info(`Server is running on http://localhost:${PORT}`);
-});
+  // Middleware
+  app.use((req, res, next) => {
+    if (req.path.startsWith("/api/auth")) return next();
+    return rateLimitMiddleware(req, res, next);
+  });
+
+  // Routes
+  registerRoutes(app);
+
+  // Error handler must be last
+  app.use(errorMiddleware);
+
+  // Start server
+  const server = app.listen(ENV.PORT, ENV.HOST, () => {
+    console.info(`\n🤖 Server running on:`);
+
+    console.info(`➜  Local:   http://localhost:${ENV.PORT}`);
+
+    if (ENV.HOST === "0.0.0.0") {
+      console.info(`➜  Network: http://${getLocalIP()}:${ENV.PORT}`);
+    } else {
+      console.info(`➜  Host:    http://${ENV.HOST}:${ENV.PORT}`);
+    }
+  });
+
+  // Graceful shutdown
+  const shutdown = (signal: string) => {
+    console.info(`Received ${signal}, shutting down...`);
+    server.close(() => {
+      console.info("Server closed");
+      process.exit(0);
+    });
+  };
+
+  process.on("SIGTERM", () => void shutdown("SIGTERM"));
+  process.on("SIGINT", () => void shutdown("SIGINT"));
+}
+
+void bootstrap();

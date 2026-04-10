@@ -9,7 +9,24 @@
       "dependsOn": ["^build"],
       "inputs": ["$TURBO_DEFAULT$", ".env*"],
       "outputs": ["dist/**"],
-      "env": ["NODE_ENV", "PORT", "FRONTEND_URL", "BACKEND_URL", "VITE_BACKEND_URL"]
+      "env": [
+        "NODE_ENV",
+
+        "PORT",
+        "HOST",
+        "FRONTEND_URL",
+        "BACKEND_URL",
+        "MONGODB_URI",
+        "AUTH_GOOGLE_ID",
+        "AUTH_GOOGLE_SECRET",
+        "BETTER_AUTH_SECRET",
+        "SMTP_HOST",
+        "SMTP_PORT",
+        "SMTP_EMAIL",
+        "SMTP_EMAIL_PASSWORD",
+
+        "VITE_BACKEND_URL"
+      ]
     },
     "start": {
       "dependsOn": ["^start"],

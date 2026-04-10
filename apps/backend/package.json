@@ -4,18 +4,26 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "dev": "tsx watch src/index.ts",
+    "dev": "tsx watch --env-file=.env src/index.ts",
     "build": "tsup",
-    "start": "node dist/index.js",
+    "start": "node --env-file=.env dist/index.js",
     "lint": "eslint",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "express": "^5.2.1"
+    "@repo/auth": "workspace:*",
+    "cors": "^2.8.6",
+    "express": "^5.2.1",
+    "express-rate-limit": "^8.3.2",
+    "mongodb": "^7.1.1",
+    "mongoose": "^9.4.1",
+    "nodemailer": "^8.0.4"
   },
   "devDependencies": {
-    "@types/express": "^5.0.6",
     "@repo/eslint-config": "workspace:*",
+    "@types/cors": "^2.8.19",
+    "@types/express": "^5.0.6",
+    "@types/nodemailer": "^8.0.0",
     "tsup": "^8.5.1",
     "tsx": "^4.21.0"
   }

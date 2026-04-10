@@ -1,0 +1,190 @@
+@import url("https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap");
+@import "tailwindcss";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+  --font-serif: "Lora", Georgia, serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  --color-primary: var(--color-primary);
+  --color-primary-foreground: var(--color-primary-foreground);
+  --color-secondary: var(--color-secondary);
+  --color-secondary-foreground: var(--color-secondary-foreground);
+
+  --color-background: var(--color-background);
+  --color-surface: var(--color-surface);
+  --color-overlay: var(--color-overlay);
+
+  --color-text: var(--color-text);
+  --color-muted: var(--color-muted);
+  --color-subtle: var(--color-subtle);
+
+  --color-border: var(--color-border);
+  --color-border-strong: var(--color-border-strong);
+
+  --color-success: var(--color-success);
+  --color-warning: var(--color-warning);
+  --color-danger: var(--color-danger);
+  --color-info: var(--color-info);
+
+  --color-ring: var(--color-ring);
+}
+
+:root {
+  --color-primary: oklch(21.6% 0.006 56.043);
+  --color-primary-foreground: oklch(98.5% 0.001 106.423);
+
+  --color-secondary: oklch(59.6% 0.145 163.225);
+  --color-secondary-foreground: oklch(98.5% 0.001 106.423);
+
+  --color-background: oklch(98.5% 0.001 106.423);
+  --color-surface: oklch(96% 0.002 106.423); /* cards, panels */
+  --color-overlay: oklch(93% 0.003 106.423); /* inputs, hover, dropdowns */
+
+  --color-text: oklch(21.6% 0.006 56.043);
+  --color-muted: oklch(55% 0.008 56.043); /* labels, timestamps */
+  --color-subtle: oklch(72% 0.006 56.043); /* placeholders, disabled */
+
+  --color-border: oklch(88% 0.004 106.423);
+  --color-border-strong: oklch(75% 0.006 106.423);
+
+  --color-success: oklch(59.6% 0.145 163.225);
+  --color-warning: oklch(75% 0.15 70);
+  --color-danger: oklch(58% 0.22 25);
+  --color-info: oklch(60% 0.15 240);
+
+  --color-ring: oklch(59.6% 0.145 163.225);
+}
+
+.dark {
+  --color-primary: oklch(97% 0.001 106.424);
+  --color-primary-foreground: oklch(14.7% 0.004 49.25);
+
+  --color-secondary: oklch(76.5% 0.177 163.223);
+  --color-secondary-foreground: oklch(14.7% 0.004 49.25);
+
+  --color-background: oklch(14.7% 0.004 49.25);
+  --color-surface: oklch(18% 0.005 49.25);
+  --color-overlay: oklch(22% 0.006 49.25);
+
+  --color-text: oklch(98.5% 0.001 106.423);
+  --color-muted: oklch(73.441% 0.0101 93.635);
+  --color-subtle: oklch(45% 0.006 106.423);
+
+  --color-border: oklch(25% 0.006 49.25);
+  --color-border-strong: oklch(35% 0.008 49.25);
+
+  --color-success: oklch(76.5% 0.177 163.223);
+  --color-warning: oklch(80% 0.15 70);
+  --color-danger: oklch(68% 0.22 25);
+  --color-info: oklch(70% 0.15 240);
+
+  --color-ring: oklch(76.5% 0.177 163.223);
+}
+
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-border, currentColor);
+  }
+
+  body {
+    @apply bg-background text-text font-serif transition-colors;
+  }
+
+  svg {
+    @apply size-4 shrink-0;
+  }
+
+  @keyframes progress {
+    0% {
+      transform: scaleX(0);
+    }
+    50% {
+      transform: scaleX(0.7);
+    }
+    100% {
+      transform: scaleX(1);
+    }
+  }
+
+  .animate-progress {
+    animation: progress 1s ease-out forwards;
+  }
+
+  /* scrollbar */
+  :root {
+    --scrollbar-thumb: oklch(0.923 0.003 48.717);
+    --scrollbar-thumb-hover: oklch(0.709 0.01 56.259);
+    --scrollbar-track: transparent;
+  }
+
+  .dark {
+    --scrollbar-thumb: oklch(0.268 0.007 34.298);
+    --scrollbar-thumb-hover: oklch(0.553 0.013 58.071);
+    --scrollbar-track: transparent;
+  }
+
+  /* Global, accessible custom scrollbars */
+  * {
+    scrollbar-width: thin; /* Firefox */
+    scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+  }
+
+  /* WebKit-based browsers */
+  ::-webkit-scrollbar {
+    width: 12px;
+    height: 12px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--scrollbar-track);
+  }
+  ::-webkit-scrollbar-thumb {
+    background-color: var(--scrollbar-thumb);
+    border-radius: 9999px;
+    border: 3px solid transparent; /* creates a gap between thumb and track */
+    background-clip: content-box;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: var(--scrollbar-thumb-hover);
+  }
+  ::-webkit-scrollbar-corner {
+    background: transparent;
+  }
+}
+
+@utility no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+    width: 0;
+    height: 0;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: transparent;
+    border: none;
+  }
+}
+
+/* Hide number input spinners */
+@utility no-spinner {
+  appearance: textfield;
+  -moz-appearance: textfield;
+
+  &::-webkit-inner-spin-button,
+  &::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+}

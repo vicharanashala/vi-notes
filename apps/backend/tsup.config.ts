@@ -9,5 +9,5 @@ export default defineConfig({
   dts: false,
   minify: false,
   target: "node18",
-  external: ["zod"],
+  external: ["zod", "better-auth"],
 });

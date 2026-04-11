@@ -43,14 +43,14 @@ const EditorPage = () => {
     const downTime = activeKeys.current[e.code];
     if (downTime) {
       const upTime = Date.now();
-      
+
       setKeystrokeData(prev => [...prev, {
         id: keySequenceId.current++,
         downTime,
         upTime,
         duration: upTime - downTime,
       }]);
-      
+
       delete activeKeys.current[e.code];
     }
   };
@@ -68,15 +68,14 @@ const EditorPage = () => {
   return (
     <div className="min-h-screen bg-background flex flex-col pt-24 px-6 md:px-12 pb-12">
       <div className="max-w-5xl mx-auto w-full flex-grow flex flex-col gap-6">
-        
-        {/* Simple Header */}
+
         <div className="flex items-center justify-between px-2">
           <Link to="/dashboard" className="text-slate-500 hover:text-white transition-colors flex items-center gap-2 text-sm font-bold">
             <ArrowLeft className="w-4 h-4 text-primary" />
             <span>Return to Dashboard</span>
           </Link>
           <div className="flex items-center gap-3">
-            <button 
+            <button
               onClick={() => {
                 setText('');
                 setKeystrokeData([]);
@@ -86,9 +85,9 @@ const EditorPage = () => {
             >
               <Trash2 className="w-4 h-4" />
             </button>
-            <button 
+            <button
               onClick={toggleFullscreen}
-              className="p-2.5 rounded-xl bg-white/5 border border-white/5 text-slate-500 hover:text-white transition-all" 
+              className="p-2.5 rounded-xl bg-white/5 border border-white/5 text-slate-500 hover:text-white transition-all"
               title={isFullscreen ? "Exit Fullscreen" : "Fullscreen"}
             >
               {isFullscreen ? <Minimize2 className="w-4 h-4" /> : <Maximize2 className="w-4 h-4" />}
@@ -102,7 +101,7 @@ const EditorPage = () => {
           <div className="relative flex-grow flex flex-col bg-white/[0.02] border border-white/[0.08] rounded-[2.5rem] shadow-3xl overflow-hidden group">
             {/* Subtle Grid Background for focused feel */}
             <div className="absolute inset-0 grid-overlay opacity-[0.05] pointer-events-none" />
-            
+
             <textarea
               ref={textareaRef}
               value={text}
@@ -112,7 +111,7 @@ const EditorPage = () => {
               placeholder="Enter your text here.."
               className="w-full h-full bg-transparent resize-none outline-none p-10 md:p-16 text-xl md:text-2xl leading-relaxed text-slate-200 placeholder:text-slate-800 font-serif relative z-10"
             />
-            
+
             {/* Status Bar */}
             <div className="absolute bottom-10 left-10 right-10 flex items-center justify-between pointer-events-none z-20">
               <div className="flex items-center gap-4">
@@ -120,32 +119,32 @@ const EditorPage = () => {
                   {wordCount} Words
                 </span>
               </div>
-              
+
               <div className="text-[9px] font-black font-mono text-slate-800 uppercase tracking-[0.3em]">
-                 Vi-Notes Editor
+                Vi-Notes Editor
               </div>
             </div>
           </div>
 
           {/* Keystroke Log Panel */}
           <div className="w-full lg:w-80 flex-shrink-0 bg-white/[0.02] border border-white/[0.08] rounded-[2.5rem] p-6 flex flex-col overflow-hidden max-h-[300px] lg:max-h-none">
-             <div className="flex items-center justify-between mb-4">
-               <h3 className="text-xs font-black uppercase tracking-widest text-primary">Biometric Log</h3>
-               <span className="text-[10px] text-slate-500 font-mono">{keystrokeData.length} events</span>
-             </div>
-             <div className="flex-grow overflow-y-auto space-y-2 pr-2 custom-scrollbar">
-               {keystrokeData.slice().reverse().map(data => (
-                 <div key={data.id} className="flex justify-between items-center bg-white/5 p-3 rounded-xl border border-white/5">
-                   <div className="text-[10px] font-mono text-slate-400">ID: {data.id}</div>
-                   <div className="text-xs font-bold text-amber-400">{data.duration}ms</div>
-                 </div>
-               ))}
-               {keystrokeData.length === 0 && (
-                 <div className="text-xs text-slate-500 text-center mt-10 italic">
-                   Start typing to see signature...
-                 </div>
-               )}
-             </div>
+            <div className="flex items-center justify-between mb-4">
+              <h3 className="text-xs font-black uppercase tracking-widest text-primary">Biometric Log</h3>
+              <span className="text-[10px] text-slate-500 font-mono">{keystrokeData.length} events</span>
+            </div>
+            <div className="flex-grow overflow-y-auto space-y-2 pr-2 custom-scrollbar">
+              {keystrokeData.slice().reverse().map(data => (
+                <div key={data.id} className="flex justify-between items-center bg-white/5 p-3 rounded-xl border border-white/5">
+                  <div className="text-[10px] font-mono text-slate-400">ID: {data.id}</div>
+                  <div className="text-xs font-bold text-amber-400">{data.duration}ms</div>
+                </div>
+              ))}
+              {keystrokeData.length === 0 && (
+                <div className="text-xs text-slate-500 text-center mt-10 italic">
+                  Start typing to see signature...
+                </div>
+              )}
+            </div>
           </div>
         </div>
       </div>

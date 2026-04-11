@@ -2,7 +2,9 @@ import type { ElementType } from 'react';
 import { Layout, PenTool, History, Settings, ArrowRight, User } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
-const DashboardCard = ({ icon: Icon, title, description, to, colorClass }: { icon: ElementType, title: string, description: string, to: string, colorClass: string }) => (
+const DashboardCard = (
+  { icon: Icon, title, description, to, colorClass }: { icon: any, title: string, description: string, to: string, colorClass: string }) =>
+(
   <Link to={to} className="group">
     <div className="glass-card !p-8 h-full flex flex-col gap-6 relative overflow-hidden transition-all duration-500 hover:-translate-y-2 border-white/5 hover:border-primary/30">
       <div className={`w-14 h-14 rounded-2xl flex items-center justify-center bg-white/5 transition-all duration-500 group-hover:scale-110 ${colorClass}`}>
@@ -51,7 +53,6 @@ const DashboardPage = () => {
           </div>
         </div>
 
-        {/* Action Grid */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 pt-8">
           <DashboardCard
             icon={PenTool}
@@ -76,7 +77,6 @@ const DashboardPage = () => {
           />
         </div>
 
-        {/* Recent Message / Status */}
         <div className="glass-card !p-6 border-white/5 bg-white/[0.02] flex items-center justify-between">
           <p className="text-sm text-slate-500 font-medium italic">
             "Your behavioral signature has been consistent for the last 4 sessions. Authentication is stable."

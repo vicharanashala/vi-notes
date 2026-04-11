@@ -9,7 +9,7 @@ import ProtectedRoute from './components/ProtectedRoute';
 function App() {
   return (
     <Router>
-      <div className="min-h-screen bg-[#0a0b0d] text-slate-200 selection:bg-amber-500/30">
+      <div className="min-h-screen selection:bg-amber-500/30">
         <div className="grid-overlay" />
         <Navbar />
         <main>

@@ -43,9 +43,10 @@ const EditorPage = () => {
     const downTime = activeKeys.current[e.code];
     if (downTime) {
       const upTime = Date.now();
+      const currentId = keySequenceId.current++;
 
       setKeystrokeData(prev => [...prev, {
-        id: keySequenceId.current++,
+        id: currentId,
         downTime,
         upTime,
         duration: upTime - downTime,

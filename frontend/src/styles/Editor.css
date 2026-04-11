@@ -1,0 +1,90 @@
+.editor-container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: #1a1a1a;
+  color: #e0e0e0;
+}
+
+.editor-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem;
+  border-bottom: 1px solid #333;
+  background: #0a0a0a;
+}
+
+.editor-header h2 {
+  margin: 0;
+  color: #fff;
+}
+
+.editor-stats {
+  display: flex;
+  gap: 2rem;
+  font-size: 0.9rem;
+  color: #999;
+}
+
+.editor-stats span {
+  display: flex;
+  align-items: center;
+}
+
+.save-status {
+  color: #ff6b6b;
+}
+
+.save-status.saved {
+  color: #51cf66;
+}
+
+.editor-textarea {
+  flex: 1;
+  padding: 1.5rem;
+  border: none;
+  background: #1a1a1a;
+  color: #e0e0e0;
+  font-family: 'Courier New', monospace;
+  font-size: 1rem;
+  line-height: 1.6;
+  resize: none;
+  outline: none;
+}
+
+.editor-textarea::placeholder {
+  color: #555;
+}
+
+.paste-notification {
+  background: #2d5a2d;
+  color: #51cf66;
+  padding: 0.75rem 1rem;
+  border-top: 1px solid #3d753d;
+  font-size: 0.9rem;
+  animation: slideUp 0.3s ease-in-out;
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.editor-info {
+  padding: 1rem;
+  background: #0a0a0a;
+  border-top: 1px solid #333;
+  font-size: 0.85rem;
+}
+
+.privacy-notice {
+  color: #999;
+  margin: 0;
+}

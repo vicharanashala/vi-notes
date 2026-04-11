@@ -25,7 +25,13 @@
     "noUncheckedIndexedAccess": true,
 
     "allowSyntheticDefaultImports": true,
-    "incremental": true
+    "incremental": true,
+
+    /* Path aliases */
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["src/*"]
+    }
   },
   "include": ["src/**/*"],
   "exclude": ["node_modules", "dist"]

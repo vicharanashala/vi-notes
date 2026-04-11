@@ -1,7 +1,7 @@
 import { Outlet, useNavigation } from "react-router-dom";
 import { Suspense, useState } from "react";
 import { useSession } from "@/auth";
-import { LoadingScreen, NavigationProgress } from "@/components/Loading";
+import { LoadingScreen, NavigationProgress } from "@/ui/Loading";
 import Navbar from "@/components/Navbar";
 import Sidebar from "@/components/Sidebar";
 

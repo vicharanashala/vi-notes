@@ -87,3 +87,5 @@ export const auth = betterAuth({
     adminPlugin({ ac, roles }),
   ],
 });
+
+export type Session = typeof auth.$Infer.Session;

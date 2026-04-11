@@ -9,6 +9,7 @@ const SignUp = lazy(() => import("./pages/SignUp"));
 const SignIn = lazy(() => import("./pages/SignIn"));
 const Dashboard = lazy(() => import("./pages/Dashboard"));
 const Profile = lazy(() => import("./pages/Profile"));
+const EditNote = lazy(() => import("./pages/EditNote"));
 
 const router = createBrowserRouter([
   {
@@ -38,6 +39,14 @@ const router = createBrowserRouter([
         element: (
           <ProtectedRoute>
             <Profile />
+          </ProtectedRoute>
+        ),
+      },
+      {
+        path: "/notes/edit/:noteId",
+        element: (
+          <ProtectedRoute>
+            <EditNote />
           </ProtectedRoute>
         ),
       },

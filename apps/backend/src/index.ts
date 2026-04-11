@@ -10,9 +10,18 @@ import { toNodeHandler } from "better-auth/node";
 import { auth } from "./auth";
 import { ENV } from "./env";
 import { getLocalIP } from "./lib/getLocalIP";
+import { authMiddleware } from "./middleware/auth.middleware";
+import connectToDatabase from "./lib/mongoose";
 
-function bootstrap() {
+async function bootstrap() {
   const app = express();
+
+  try {
+    await connectToDatabase();
+  } catch (err) {
+    console.error("❌ Failed to connect DB:", err);
+    process.exit(1);
+  }
 
   // CORS
   app.use(corsMiddleware);
@@ -29,6 +38,9 @@ function bootstrap() {
     if (req.path.startsWith("/api/auth")) return next();
     return rateLimitMiddleware(req, res, next);
   });
+
+  // Attach user and session to req
+  app.use(authMiddleware);
 
   // Routes
   registerRoutes(app);

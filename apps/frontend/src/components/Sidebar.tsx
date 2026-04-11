@@ -1,11 +1,12 @@
 import { signOut, useSession } from "@/auth";
-import { Button, LinkButton } from "@/ui/Button";
+import { Button } from "@/ui/Button";
 import { cn } from "@/utils/cn";
 import { BiHash, BiHeart, BiTrash, BiX } from "react-icons/bi";
 import { IoSettingsOutline } from "react-icons/io5";
 import { LuNotebook } from "react-icons/lu";
 import { PiSignOutBold } from "react-icons/pi";
 import { Link, NavLink, useNavigate } from "react-router-dom";
+import CreateNewNoteButton from "./CreateNewNoteButton";
 
 const quickLinks = [
   { label: "All notes", icon: <LuNotebook />, href: "/dashboard" },
@@ -69,13 +70,7 @@ export default function Sidebar({ isOpen, onClose }: SidebarProps) {
         </div>
 
         <div className="flex-1 max-md:overflow-y-auto md:hover:overflow-y-auto px-4 py-18">
-          <LinkButton
-            to="/notes/new"
-            className="mb-4 w-11/12 flex items-center gap-2.5 mx-auto"
-            onClick={onClose}
-          >
-            <span className="text-base leading-none">+</span> New note
-          </LinkButton>
+          <CreateNewNoteButton onClick={onClose} className="w-11/12 mx-auto" />
 
           <div className="mt-4 space-y-1">
             {quickLinks.map(({ href, icon, label }) => (

@@ -1,6 +1,10 @@
-export function LoadingScreen() {
+interface LoadingScreenProps {
+  loadingText?: string;
+}
+
+export function LoadingScreen({ loadingText = "Loading…" }: LoadingScreenProps) {
   return (
-    <div className="min-h-screen bg-background flex flex-col items-center justify-center gap-4">
+    <div className="fixed inset-0 z-9999 flex flex-col items-center justify-center gap-4 backdrop-blur-xs">
       <div className="flex items-center gap-1.5">
         {[0, 1, 2].map((i) => (
           <span
@@ -10,7 +14,7 @@ export function LoadingScreen() {
           />
         ))}
       </div>
-      <p className="font-mono text-xs text-text-subtle uppercase tracking-widest">Loading…</p>
+      <p className="font-mono text-xs text-text-subtle uppercase tracking-widest">{loadingText}</p>
     </div>
   );
 }

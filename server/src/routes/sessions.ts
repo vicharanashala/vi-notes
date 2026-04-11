@@ -8,6 +8,7 @@ const router = express.Router();
 router.post('/', authenticateToken, async (req: AuthRequest, res) => {
   const { textContent, keystrokeData, wordCount, eventCount } = req.body;
   const userId = req.user?.id;
+  if (!userId) return res.status(401).json({ message: 'Unauthorized' });
 
   try {
     const session = new Session({
@@ -32,6 +33,7 @@ router.post('/', authenticateToken, async (req: AuthRequest, res) => {
 // Get Sessions for User
 router.get('/', authenticateToken, async (req: AuthRequest, res) => {
   const userId = req.user?.id;
+  if (!userId) return res.status(401).json({ message: 'Unauthorized' });
 
   try {
     const sessions = await Session.find({ userId }).sort({ created_at: -1 });
@@ -43,6 +45,7 @@ router.get('/', authenticateToken, async (req: AuthRequest, res) => {
 // Delete Session
 router.delete('/:id', authenticateToken, async (req: AuthRequest, res) => {
   const userId = req.user?.id;
+  if (!userId) return res.status(401).json({ message: 'Unauthorized' });
   const sessionId = req.params.id;
 
   try {

@@ -81,14 +81,6 @@ const DashboardPage = () => {
               <span className="gradient-text inline-block pt-8 pb-2 -mt-8 -mb-2">{userName}</span>
             </h1>
           </div>
-          
-          <div className="flex flex-col gap-1 glass-card !p-3 !px-5 border-white/5">
-            <div className="text-[9px] font-black uppercase tracking-[0.2em] text-slate-500">Security Pulse</div>
-            <div className="flex items-center gap-2">
-              <div className="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse" />
-              <span className="text-xs font-bold text-white uppercase tracking-widest">Active Monitoring</span>
-            </div>
-          </div>
         </div>
 
         {/* Sessions / Reports Section - Clean CTA */}

@@ -80,6 +80,7 @@ const EditorPage = () => {
               onClick={() => {
                 setText('');
                 setKeystrokeData([]);
+                keySequenceId.current = 0;
               }}
               className="p-2.5 rounded-xl bg-white/5 border border-white/5 text-slate-500 hover:text-red-400 transition-all"
               title="Clear text"

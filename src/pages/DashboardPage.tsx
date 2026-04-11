@@ -40,17 +40,7 @@ const DashboardPage = () => {
             </h1>
           </div>
 
-          <div className="flex gap-4">
-            <div className="glass-card !p-4 flex items-center gap-4 border-white/5">
-              <div className="text-right">
-                <div className="text-[10px] uppercase tracking-widest text-slate-500">Integrity Score</div>
-                <div className="text-xl font-black text-white">94.2%</div>
-              </div>
-              <div className="w-10 h-10 rounded-xl bg-green-500/10 flex items-center justify-center">
-                <Layout className="w-5 h-5 text-green-500" />
-              </div>
-            </div>
-          </div>
+          
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 pt-8">
@@ -77,14 +67,7 @@ const DashboardPage = () => {
           />
         </div>
 
-        <div className="glass-card !p-6 border-white/5 bg-white/[0.02] flex items-center justify-between">
-          <p className="text-sm text-slate-500 font-medium italic">
-            "Your behavioral signature has been consistent for the last 4 sessions. Authentication is stable."
-          </p>
-          <div className="text-[10px] font-black uppercase tracking-[0.3em] text-slate-800">
-            System Status: Nominal
-          </div>
-        </div>
+        
 
       </div>
     </div>

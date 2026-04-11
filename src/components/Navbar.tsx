@@ -96,10 +96,10 @@ const Navbar = () => {
             </div>
           ) : (
             <div className="flex items-center gap-2 md:gap-4">
-              <Link to="/auth" className="btn-primary !py-2 !px-4 md:!px-6 !text-xs md:!text-sm flex items-center gap-1.5 md:gap-2 primary-glow">
+              <Link to="/auth" state={{ isLogin: true }} className="btn-primary !py-2 !px-4 md:!px-6 !text-xs md:!text-sm flex items-center gap-1.5 md:gap-2 primary-glow">
                 <span>Login</span>
               </Link>
-              <Link to="/auth" className="btn-primary !py-2 !px-4 md:!px-6 !text-xs md:!text-sm flex items-center gap-1.5 md:gap-2 primary-glow">
+              <Link to="/auth" state={{ isLogin: false }} className="btn-primary !py-2 !px-4 md:!px-6 !text-xs md:!text-sm flex items-center gap-1.5 md:gap-2 primary-glow">
                 <span>Register</span>
               </Link>
             </div>

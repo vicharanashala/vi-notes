@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { Sun, Moon, PenTool, LogOut, User, Layout } from 'lucide-react';
 
 const Logo = () => (
@@ -15,9 +15,23 @@ const Navbar = () => {
   const [isAuthenticated, setIsAuthenticated] = useState(() => localStorage.getItem('isAuthenticated') === 'true');
   const [isLightMode, setIsLightMode] = useState(() => localStorage.getItem('theme') === 'light');
   const navigate = useNavigate();
+  const location = useLocation();
+  const [userName, setUserName] = useState('User');
+
+  const isEditorPage = location.pathname === '/editor';
+  const isDashboardPage = location.pathname === '/dashboard';
 
   const checkAuth = () => {
     setIsAuthenticated(localStorage.getItem('isAuthenticated') === 'true');
+    const userStr = localStorage.getItem('user');
+    if (userStr) {
+      try {
+        const user = JSON.parse(userStr);
+        setUserName(user.name.split(' ')[0]); 
+      } catch (e) {
+        setUserName('User');
+      }
+    }
   };
 
   const toggleTheme = () => {
@@ -27,6 +41,7 @@ const Navbar = () => {
   };
 
   useEffect(() => {
+    checkAuth();
     // Only subscribe to changes here to avoid synchronous render loop
     window.addEventListener('storage', checkAuth);
     const interval = setInterval(checkAuth, 1000);
@@ -46,6 +61,8 @@ const Navbar = () => {
 
   const handleSignOut = () => {
     localStorage.removeItem('isAuthenticated');
+    localStorage.removeItem('user');
+    localStorage.removeItem('token');
     setIsAuthenticated(false);
     navigate('/');
   };
@@ -58,16 +75,20 @@ const Navbar = () => {
         </Link>
         
         <div className="flex items-center gap-3 md:gap-6 grow justify-end">
-          <Link to="/editor" className="text-xs md:text-sm font-medium text-slate-400 hover:text-white transition-colors flex items-center gap-1.5 md:gap-2">
-            <PenTool className="w-3.5 h-3.5 md:w-4 md:h-4 text-primary" />
-            <span>Editor</span>
-          </Link>
+          {!isEditorPage && (
+            <>
+              <Link to="/editor" className="text-xs md:text-sm font-medium text-slate-400 hover:text-white transition-colors flex items-center gap-1.5 md:gap-2">
+                <PenTool className="w-3.5 h-3.5 md:w-4 md:h-4 text-primary" />
+                <span>Editor</span>
+              </Link>
 
-          {isAuthenticated && (
-            <Link to="/dashboard" className="text-xs md:text-sm font-medium text-slate-400 hover:text-white transition-colors flex items-center gap-1.5 md:gap-2 border-l border-white/10 pl-4 ml-2">
-              <Layout className="w-3.5 h-3.5 md:w-4 md:h-4 text-primary" />
-              <span>Dashboard</span>
-            </Link>
+              {isAuthenticated && !isDashboardPage && (
+                <Link to="/dashboard" className="text-xs md:text-sm font-medium text-slate-400 hover:text-white transition-colors flex items-center gap-1.5 md:gap-2 border-l border-white/10 pl-4 ml-2">
+                  <Layout className="w-3.5 h-3.5 md:w-4 md:h-4 text-primary" />
+                  <span>Dashboard</span>
+                </Link>
+              )}
+            </>
           )}
 
           <div className="h-4 w-[1px] bg-white/10 hidden sm:block mx-1" />
@@ -84,7 +105,7 @@ const Navbar = () => {
             <div className="flex items-center gap-3 md:gap-6">
               <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-primary/10 border border-primary/20">
                 <User className="w-3.5 h-3.5 text-primary" />
-                <span className="text-xs font-bold text-slate-200">Hi there!</span>
+                <span className="text-xs font-bold text-slate-200">Hi {userName}!</span>
               </div>
               <button 
                 onClick={handleSignOut}

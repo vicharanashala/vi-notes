@@ -1,11 +1,14 @@
 import { useState, useRef, useEffect } from 'react';
-import { Minimize2, Maximize2, Trash2, ArrowLeft } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { Minimize2, Maximize2, Trash2, ArrowLeft, Save, Check } from 'lucide-react';
+import { Link, useNavigate } from 'react-router-dom';
 
 const EditorPage = () => {
   const [text, setText] = useState('');
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const [isFullscreen, setIsFullscreen] = useState(false);
+  const [isSaving, setIsSaving] = useState(false);
+  const [isSaved, setIsSaved] = useState(false);
+  const navigate = useNavigate();
 
   const toggleFullscreen = () => {
     if (!document.fullscreenElement) {
@@ -32,8 +35,6 @@ const EditorPage = () => {
   const keySequenceId = useRef(0);
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
-    // We use e.code transiently to pair keydown and keyup events, preventing character storage.
-    // We check if it exists so we only capture the INITIAL keydown if they hold it and it auto-repeats.
     if (!activeKeys.current[e.code]) {
       activeKeys.current[e.code] = Date.now();
     }
@@ -62,12 +63,44 @@ const EditorPage = () => {
 
   const handleChange = (e: React.ChangeEvent<HTMLTextAreaElement>) => {
     setText(e.target.value);
+    setIsSaved(false);
   };
 
   const wordCount = text.trim() === '' ? 0 : text.trim().split(/\s+/).length;
 
+  const handleSave = async () => {
+    if (text.trim() === '' && keystrokeData.length === 0) return;
+    
+    setIsSaving(true);
+    try {
+      const token = localStorage.getItem('token');
+      const response = await fetch('http://localhost:5000/api/sessions', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${token}`
+        },
+        body: JSON.stringify({
+          textContent: text,
+          keystrokeData: keystrokeData,
+          wordCount: wordCount,
+          eventCount: keystrokeData.length
+        })
+      });
+
+      if (response.ok) {
+        setIsSaved(true);
+        setTimeout(() => setIsSaved(false), 3000);
+      }
+    } catch (error) {
+      console.error('Save failed:', error);
+    } finally {
+      setIsSaving(false);
+    }
+  };
+
   return (
-    <div className="min-h-screen bg-background flex flex-col pt-24 px-6 md:px-12 pb-12">
+    <div className="min-h-screen flex flex-col pt-24 px-6 md:px-12 pb-12">
       <div className="max-w-5xl mx-auto w-full flex-grow flex flex-col gap-6">
 
         <div className="flex items-center justify-between px-2">
@@ -77,10 +110,30 @@ const EditorPage = () => {
           </Link>
           <div className="flex items-center gap-3">
             <button
+              onClick={handleSave}
+              disabled={isSaving || (text.trim() === '' && keystrokeData.length === 0)}
+              className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-black uppercase tracking-widest transition-all ${
+                isSaved 
+                  ? 'bg-green-500/10 border border-green-500/20 text-green-400' 
+                  : 'bg-primary/10 border border-primary/20 text-primary hover:bg-primary/20'
+              } disabled:opacity-50 disabled:cursor-not-allowed`}
+            >
+              {isSaving ? (
+                <div className="w-3 h-3 border-2 border-primary/30 border-t-primary rounded-full animate-spin" />
+              ) : isSaved ? (
+                <Check className="w-3 h-3" />
+              ) : (
+                <Save className="w-3 h-3" />
+              )}
+              <span>{isSaved ? 'Saved' : 'Save Session'}</span>
+            </button>
+            <button
               onClick={() => {
-                setText('');
-                setKeystrokeData([]);
-                keySequenceId.current = 0;
+                if (window.confirm('Clear all text and data?')) {
+                  setText('');
+                  setKeystrokeData([]);
+                  keySequenceId.current = 0;
+                }
               }}
               className="p-2.5 rounded-xl bg-white/5 border border-white/5 text-slate-500 hover:text-red-400 transition-all"
               title="Clear text"
@@ -101,7 +154,6 @@ const EditorPage = () => {
         <div className="flex flex-col lg:flex-row gap-6 flex-grow min-h-0">
           {/* Minimalist Editor Canvas - Amber Edition */}
           <div className="relative flex-grow flex flex-col bg-white/[0.02] border border-white/[0.08] rounded-[2.5rem] shadow-3xl overflow-hidden group">
-            {/* Subtle Grid Background for focused feel */}
             <div className="absolute inset-0 grid-overlay opacity-[0.05] pointer-events-none" />
 
             <textarea
@@ -120,6 +172,11 @@ const EditorPage = () => {
                 <span className="text-[10px] font-black font-mono text-slate-700 uppercase tracking-widest border border-white/5 px-3 py-1.5 rounded-full bg-black/20">
                   {wordCount} Words
                 </span>
+                {isSaved && (
+                  <span className="text-[9px] font-bold text-green-500 uppercase tracking-widest animate-pulse">
+                    Cloud Synced
+                  </span>
+                )}
               </div>
 
               <div className="text-[9px] font-black font-mono text-slate-800 uppercase tracking-[0.3em]">

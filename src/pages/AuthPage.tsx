@@ -4,25 +4,25 @@ import { useNavigate, useLocation } from 'react-router-dom';
 
 const CAROUSEL_SLIDES = [
   {
-    badge: 'Secure Access',
-    title: 'Welcome to your authenticity workspace.',
-    description: 'Continue into Vi-Notes to manage verified writing sessions, reports, and behavioral insights in one place.',
-    card1: { title: 'Realtime Signal', desc: 'Track writing behavior instantly as content is produced.' },
-    card2: { title: 'Explainable Risk', desc: 'Understand exactly why suspicious content is flagged.' },
+    badge: 'Behavioral Signal',
+    title: 'Verify human authorship through rhythm.',
+    description: 'Vi-Notes examines typing speeds, thinking pauses, and writing flow to distinguish human behavior from artificial input.',
+    card1: { title: 'Pause Patterns', desc: 'Detection of natural pauses across sentences and paragraphs.' },
+    card2: { title: 'Typing Flux', desc: 'Monitors micro-behaviors around punctuation and edits.' },
   },
   {
-    badge: 'Behavior First',
-    title: 'Start building trusted writing verification.',
-    description: 'Join Vi-Notes and access a modern authenticity platform designed for behavioral writing analysis and clear report generation.',
-    card1: { title: 'Keystroke Dynamics', desc: 'Analyze unique typing rhythms to verify human authorship.' },
-    card2: { title: 'Premium Dashboard', desc: 'Review identity, sessions, reports, and authenticity indicators.' },
+    badge: 'Linguistic Logic',
+    title: 'Linguistic patterns that prove identity.',
+    description: 'Identify inconsistencies in vocabulary diversity and sentence structure styles that often flag AI-generated text.',
+    card1: { title: 'Style Match', desc: 'Verification of writing style consistency throughout the session.' },
+    card2: { title: 'Natural Flux', desc: 'Detects irregularities common in genuine human exploration.' },
   },
   {
-    badge: 'Deep Analytics',
-    title: 'Insights that go beyond the text.',
-    description: 'Generate comprehensive reports that prove the authenticity of your digital work with irrefutable biometric evidence.',
-    card1: { title: 'Session Replay', desc: 'Watch back typing sessions to see exactly how text was originally crafted.' },
-    card2: { title: 'Exportable Proof', desc: 'Share verified certificates of authenticity with clients or educators.' },
+    badge: 'Privacy First',
+    title: 'Your content stays private. Always.',
+    description: 'Our authenticity engine processes timing and behavioral metadata only. No raw keystroke content is ever stored.',
+    card1: { title: 'No Keylogs', desc: 'Only timing, frequency, and structure is captured for analysis.' },
+    card2: { title: 'Control', desc: 'Data is encrypted and monitoring is limited to active sessions.' },
   }
 ];
 
@@ -33,6 +33,8 @@ const AuthPage = () => {
   const [formData, setFormData] = useState({ name: '', email: '', password: '' });
   const [isLoading, setIsLoading] = useState(false);
   const [currentSlide, setCurrentSlide] = useState(0);
+  const [error, setError] = useState<string | null>(null);
+  const [suggestion, setSuggestion] = useState<string | null>(null);
 
   useEffect(() => {
     if (location.state?.isLogin !== undefined) {
@@ -47,24 +49,44 @@ const AuthPage = () => {
     return () => clearInterval(timer);
   }, []);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsLoading(true);
+    setError(null);
+    setSuggestion(null);
     
-    setTimeout(() => {
-      setIsLoading(false);
+    try {
+      const endpoint = isLogin ? '/api/auth/login' : '/api/auth/register';
+      const response = await fetch(`http://localhost:5000${endpoint}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(formData),
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        setError(data.message);
+        if (data.suggestion) setSuggestion(data.suggestion);
+        setIsLoading(false);
+        return;
+      }
+
       localStorage.setItem('isAuthenticated', 'true');
+      localStorage.setItem('token', data.token);
+      localStorage.setItem('user', JSON.stringify(data.user));
       
-      // If we came from a ProtectedRoute (e.g. clicking /editor), return there.
-      // Otherwise, go to /dashboard.
       const from = location.state?.from?.pathname || '/dashboard';
       navigate(from);
-    }, 1500);
+    } catch (err) {
+      setError('Connection failed. Is the server running?');
+      setIsLoading(false);
+    }
   };
 
   return (
-    <div className="min-h-screen pt-24 pb-12 px-6 flex items-center justify-center">
-      <div className="max-w-6xl w-full grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+    <div className="min-h-screen pt-20 pb-8 px-6 flex items-center justify-center">
+      <div className="max-w-5xl w-full grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
         {/* Left Side Info Carousel */}
         <div className="order-2 lg:order-1 relative">
           <div className="grid">
@@ -78,33 +100,33 @@ const AuthPage = () => {
                     : 'opacity-0 translate-y-4 pointer-events-none'
                 }`}
               >
-                <div className="space-y-10">
-                  <div className="space-y-6">
-                    <div className="inline-flex items-center px-4 py-1.5 rounded-full border border-primary/20 bg-primary/10 text-primary text-[10px] font-black uppercase tracking-widest">
+                <div className="space-y-8">
+                  <div className="space-y-4">
+                    <div className="inline-flex items-center px-3 py-1 rounded-full border border-primary/20 bg-primary/10 text-primary text-[9px] font-black uppercase tracking-widest">
                       {slide.badge}
                     </div>
-                    <h1 className="text-4xl md:text-5xl font-black text-white leading-[1.15] tracking-tight">
+                    <h1 className="text-3xl md:text-4xl font-black text-white leading-[1.2] tracking-tight">
                       {slide.title}
                     </h1>
-                    <p className="text-lg text-slate-400 font-secondary leading-relaxed max-w-md">
+                    <p className="text-base text-slate-400 font-secondary leading-relaxed max-w-sm">
                       {slide.description}
                     </p>
                   </div>
 
-                  <div className="space-y-4 pr-10">
-                    <div className="p-6 rounded-2xl bg-white/[0.02] border border-white/5">
-                      <div className="text-xs font-black uppercase tracking-widest text-slate-500 mb-2">
+                  <div className="space-y-3 pr-8">
+                    <div className="p-4 rounded-xl bg-white/[0.02] border border-white/5">
+                      <div className="text-[10px] font-black uppercase tracking-widest text-slate-500 mb-1">
                         {slide.card1.title}
                       </div>
-                      <div className="text-sm font-medium text-slate-400">
+                      <div className="text-xs font-medium text-slate-400">
                         {slide.card1.desc}
                       </div>
                     </div>
-                    <div className="p-6 rounded-2xl bg-white/[0.02] border border-white/5">
-                      <div className="text-xs font-black uppercase tracking-widest text-slate-500 mb-2">
+                    <div className="p-4 rounded-xl bg-white/[0.02] border border-white/5">
+                      <div className="text-[10px] font-black uppercase tracking-widest text-slate-500 mb-1">
                         {slide.card2.title}
                       </div>
-                      <div className="text-sm font-medium text-slate-400">
+                      <div className="text-xs font-medium text-slate-400">
                         {slide.card2.desc}
                       </div>
                     </div>
@@ -145,6 +167,22 @@ const AuthPage = () => {
                   : 'Join Vi-Notes to verify authentic writing.'}
               </p>
             </div>
+
+            {error && (
+              <div className="p-4 rounded-xl bg-red-500/10 border border-red-500/20 text-red-400 text-sm font-medium animate-in fade-in slide-in-from-top-2 duration-300">
+                <div className="flex items-center justify-between">
+                  <span>{error}</span>
+                  {suggestion && (
+                    <button 
+                      onClick={() => setIsLogin(false)}
+                      className="text-xs font-bold uppercase tracking-wider text-primary hover:underline"
+                    >
+                      {suggestion}
+                    </button>
+                  )}
+                </div>
+              </div>
+            )}
 
             <form onSubmit={handleSubmit} className="space-y-5">
               {!isLogin && (
@@ -215,6 +253,8 @@ const AuthPage = () => {
                 onClick={() => {
                   setIsLogin(!isLogin);
                   setFormData({ name: '', email: '', password: '' });
+                  setError(null);
+                  setSuggestion(null);
                 }}
                 className="text-primary hover:text-amber-400 transition-colors font-bold"
               >

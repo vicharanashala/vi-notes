@@ -20,7 +20,6 @@ const LandingPage = () => {
       <div className="mesh-glow" />
       
       <main className="relative z-10">
-        {/* Compact Hero Section */}
         <section className="min-h-screen flex flex-col items-center justify-center px-6 pt-16">
           <motion.div 
             initial={{ opacity: 0, y: 20 }}
@@ -61,7 +60,6 @@ const LandingPage = () => {
           </motion.div>
         </section>
 
-        {/* Concise Value Section */}
         <section className="py-24 px-6 max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
           <div className="space-y-10">
             <h2 className="text-4xl md:text-5xl font-black text-white leading-tight">
@@ -109,7 +107,6 @@ const LandingPage = () => {
                       <Globe className="w-8 h-8 text-primary" />
                    </div>
                 </div>
-                {/* Subtle Grid Overlay internal to the card */}
                 <div className="absolute inset-0 grid-overlay opacity-25 pointer-events-none" />
              </div>
           </div>

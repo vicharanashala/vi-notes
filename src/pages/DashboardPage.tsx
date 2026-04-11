@@ -1,8 +1,8 @@
-import { motion } from 'framer-motion';
+import type { ElementType } from 'react';
 import { Layout, PenTool, History, Settings, ArrowRight, User } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
-const DashboardCard = ({ icon: Icon, title, description, to, colorClass }: { icon: any, title: string, description: string, to: string, colorClass: string }) => (
+const DashboardCard = ({ icon: Icon, title, description, to, colorClass }: { icon: ElementType, title: string, description: string, to: string, colorClass: string }) => (
   <Link to={to} className="group">
     <div className="glass-card !p-8 h-full flex flex-col gap-6 relative overflow-hidden transition-all duration-500 hover:-translate-y-2 border-white/5 hover:border-primary/30">
       <div className={`w-14 h-14 rounded-2xl flex items-center justify-center bg-white/5 transition-all duration-500 group-hover:scale-110 ${colorClass}`}>

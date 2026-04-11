@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { PenTool, LogOut, User, Layout } from 'lucide-react';
+import { Sun, Moon, PenTool, LogOut, User, Layout } from 'lucide-react';
 
 const Logo = () => (
   <div className="flex items-center gap-2 group">
@@ -12,15 +12,22 @@ const Logo = () => (
 );
 
 const Navbar = () => {
-  const [isAuthenticated, setIsAuthenticated] = useState(false);
+  const [isAuthenticated, setIsAuthenticated] = useState(() => localStorage.getItem('isAuthenticated') === 'true');
+  const [isLightMode, setIsLightMode] = useState(() => localStorage.getItem('theme') === 'light');
   const navigate = useNavigate();
 
   const checkAuth = () => {
     setIsAuthenticated(localStorage.getItem('isAuthenticated') === 'true');
   };
 
+  const toggleTheme = () => {
+    const newTheme = !isLightMode;
+    setIsLightMode(newTheme);
+    localStorage.setItem('theme', newTheme ? 'light' : 'dark');
+  };
+
   useEffect(() => {
-    checkAuth();
+    // Only subscribe to changes here to avoid synchronous render loop
     window.addEventListener('storage', checkAuth);
     const interval = setInterval(checkAuth, 1000);
     return () => {
@@ -28,6 +35,14 @@ const Navbar = () => {
       clearInterval(interval);
     };
   }, []);
+
+  useEffect(() => {
+    if (isLightMode) {
+      document.body.classList.add('light-theme');
+    } else {
+      document.body.classList.remove('light-theme');
+    }
+  }, [isLightMode]);
 
   const handleSignOut = () => {
     localStorage.removeItem('isAuthenticated');
@@ -56,6 +71,14 @@ const Navbar = () => {
           )}
 
           <div className="h-4 w-[1px] bg-white/10 hidden sm:block mx-1" />
+
+          <button 
+            onClick={toggleTheme}
+            className="p-1.5 md:p-2 rounded-xl bg-white/5 border border-white/5 text-slate-400 hover:text-white transition-all ml-1 md:ml-2 pointer-events-auto"
+            title="Toggle theme"
+          >
+            {isLightMode ? <Moon className="w-3.5 h-3.5 md:w-4 md:h-4 text-primary" /> : <Sun className="w-3.5 h-3.5 md:w-4 md:h-4 text-primary" />}
+          </button>
 
           {isAuthenticated ? (
             <div className="flex items-center gap-3 md:gap-6">

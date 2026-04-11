@@ -16,9 +16,46 @@
 
 @layer base {
   body {
-    @apply bg-background text-slate-200 font-sans antialiased selection:bg-primary/30;
+    @apply bg-background text-slate-200 font-sans antialiased selection:bg-primary/30 duration-300;
     margin: 0;
     min-height: 100vh;
+  }
+
+  body.light-theme {
+    --color-background: #f1f5f9;
+    color: #1e293b !important;
+  }
+  body.light-theme .glass {
+    background-color: rgba(255, 255, 255, 0.6);
+    border-color: rgba(0, 0, 0, 0.1);
+  }
+  body.light-theme .glass-card {
+    background-color: rgba(255, 255, 255, 0.7);
+    border-color: rgba(0, 0, 0, 0.1);
+    box-shadow: 0 0 40px -10px rgba(0, 0, 0, 0.05);
+  }
+  body.light-theme .bg-white\/5,
+  body.light-theme .bg-white\/\[0\.02\],
+  body.light-theme .bg-white\/\[0\.03\] {
+    background-color: rgba(0, 0, 0, 0.03) !important;
+  }
+  body.light-theme .border-white\/5,
+  body.light-theme .border-white\/\[0\.05\],
+  body.light-theme .border-white\/\[0\.08\],
+  body.light-theme .border-white\/10 {
+    border-color: rgba(0, 0, 0, 0.08) !important;
+  }
+  body.light-theme .text-white {
+    color: #0f172a !important;
+  }
+  body.light-theme .text-slate-200 {
+    color: #1e293b !important;
+  }
+  body.light-theme .text-slate-400 {
+    color: #475569 !important;
+  }
+  body.light-theme .text-slate-500 {
+    color: #64748b !important;
   }
 }
 

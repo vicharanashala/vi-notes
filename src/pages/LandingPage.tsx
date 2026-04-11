@@ -1,8 +1,9 @@
+import type { ElementType } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowRight, ShieldCheck, Globe, Zap, Fingerprint, Lock } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
-const FeatureDetail = ({ icon: Icon, title, description }: { icon: any, title: string, description: string }) => (
+const FeatureDetail = ({ icon: Icon, title, description }: { icon: ElementType, title: string, description: string }) => (
   <div className="flex gap-4 group">
     <div className="flex-shrink-0 w-10 h-10 rounded-xl bg-white/[0.03] border border-white/[0.05] flex items-center justify-center group-hover:bg-primary/10 transition-all duration-300">
       <Icon className="w-4 h-4 text-slate-400 group-hover:text-primary transition-colors" />
@@ -90,11 +91,11 @@ const LandingPage = () => {
              <div className="absolute inset-0 bg-primary/10 blur-[80px] rounded-full" />
              <div className="relative glass rounded-[4rem] p-12 border-white/5 shadow-3xl overflow-hidden min-h-[350px] flex flex-col justify-end gap-10">
                 <div className="space-y-6 w-full">
-                  {[...Array(4)].map((_, i) => (
+                  {[40, 75, 50, 85].map((width, i) => (
                     <div key={i} className="h-2.5 bg-white/5 rounded-full overflow-hidden">
                        <motion.div 
                          initial={{ width: 0 }}
-                         whileInView={{ width: `${Math.random() * 50 + 40}%` }}
+                         whileInView={{ width: `${width}%` }}
                          className="h-full bg-gradient-to-r from-primary to-orange-400"
                        />
                     </div>

@@ -1,0 +1,44 @@
+﻿
+C:\Users\aksha\OneDrive\Desktop\vi-notes\src\components\Navbar.tsx
+  23:5  error  Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+C:\Users\aksha\OneDrive\Desktop\vi-notes\src\components\Navbar.tsx:23:5
+  21 |
+  22 |   useEffect(() => {
+> 23 |     checkAuth();
+     |     ^^^^^^^^^ Avoid calling setState() directly within an effect
+  24 |     window.addEventListener('storage', checkAuth);
+  25 |     const interval = setInterval(checkAuth, 1000);
+  26 |     return () => {  react-hooks/set-state-in-effect
+
+C:\Users\aksha\OneDrive\Desktop\vi-notes\src\pages\DashboardPage.tsx
+  1:10  error  'motion' is defined but never used        @typescript-eslint/no-unused-vars
+  5:84  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+C:\Users\aksha\OneDrive\Desktop\vi-notes\src\pages\EditorPage.tsx
+  12:3  warning  Unused eslint-disable directive (no problems were reported from '@typescript-eslint/no-unused-vars')
+
+C:\Users\aksha\OneDrive\Desktop\vi-notes\src\pages\LandingPage.tsx
+   5:68  error  Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         @typescript-eslint/no-explicit-any
+  97:51  error  Error: Cannot call impure function during render
+
+`Math.random` is an impure function. Calling an impure function can produce unstable results that update unpredictably when the component happens to re-render. (https://react.dev/reference/rules/components-and-hooks-must-be-pure#components-and-hooks-must-be-idempotent).
+
+C:\Users\aksha\OneDrive\Desktop\vi-notes\src\pages\LandingPage.tsx:97:51
+   95 |                        <motion.div 
+   96 |                          initial={{ width: 0 }}
+>  97 |                          whileInView={{ width: `${Math.random() * 50 + 40}%` }}
+      |                                                   ^^^^^^^^^^^^^ Cannot call impure function
+   98 |                          className="h-full bg-gradient-to-r from-primary to-orange-400"
+   99 |                        />
+  100 |                     </div>  react-hooks/purity
+
+Γ£û 6 problems (5 errors, 1 warning)
+  0 errors and 1 warning potentially fixable with the `--fix` option.
+

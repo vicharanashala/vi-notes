@@ -1,18 +1,23 @@
 .editor-container {
   display: flex;
   flex-direction: column;
-  height: 100%;
-  background: #1a1a1a;
+  min-height: 100vh;
+  max-width: 980px;
+  margin: 0 auto;
+  background: #111827;
   color: #e0e0e0;
+  border-left: 1px solid #1f2937;
+  border-right: 1px solid #1f2937;
 }
 
 .editor-header {
   display: flex;
   justify-content: space-between;
+  gap: 1rem;
   align-items: center;
   padding: 1rem;
-  border-bottom: 1px solid #333;
-  background: #0a0a0a;
+  border-bottom: 1px solid #1f2937;
+  background: #0b1220;
 }
 
 .editor-header h2 {
@@ -22,9 +27,10 @@
 
 .editor-stats {
   display: flex;
-  gap: 2rem;
+  gap: 1rem;
+  flex-wrap: wrap;
   font-size: 0.9rem;
-  color: #999;
+  color: #9ca3af;
 }
 
 .editor-stats span {
@@ -32,36 +38,37 @@
   align-items: center;
 }
 
-.save-status {
-  color: #ff6b6b;
-}
-
-.save-status.saved {
-  color: #51cf66;
-}
-
-.editor-textarea {
+.editor-surface {
   flex: 1;
+  min-height: 320px;
   padding: 1.5rem;
   border: none;
-  background: #1a1a1a;
-  color: #e0e0e0;
-  font-family: 'Courier New', monospace;
+  background: #111827;
+  color: #ffffff;
+  font-family: "Courier New", monospace;
   font-size: 1rem;
   line-height: 1.6;
-  resize: none;
+  white-space: pre-wrap;
+  word-break: break-word;
+  overflow-y: auto;
   outline: none;
 }
 
-.editor-textarea::placeholder {
-  color: #555;
+.editor-surface:empty::before {
+  content: attr(data-placeholder);
+  color: #6b7280;
+  pointer-events: none;
+}
+
+.pasted-text {
+  color: #ef4444;
 }
 
 .paste-notification {
-  background: #2d5a2d;
-  color: #51cf66;
+  background: #14532d;
+  color: #86efac;
   padding: 0.75rem 1rem;
-  border-top: 1px solid #3d753d;
+  border-top: 1px solid #166534;
   font-size: 0.9rem;
   animation: slideUp 0.3s ease-in-out;
 }
@@ -77,14 +84,13 @@
   }
 }
 
-.editor-info {
-  padding: 1rem;
-  background: #0a0a0a;
-  border-top: 1px solid #333;
-  font-size: 0.85rem;
-}
+@media (max-width: 640px) {
+  .editor-header h2 {
+    font-size: 1.1rem;
+  }
 
-.privacy-notice {
-  color: #999;
-  margin: 0;
+  .editor-surface {
+    padding: 1rem;
+    font-size: 0.95rem;
+  }
 }

@@ -3,8 +3,11 @@ import { UpdateNotesSchema, type UpdateNotesSchemaType } from "@/schemas/UpdateN
 import { validateRequest } from "@/utils/validateRequest";
 import { Router, type Request, type Response } from "express";
 import { Types } from "mongoose";
+import writingSessionsRouter from "./writingSessions.routes";
 
 const notesRouter: Router = Router();
+
+notesRouter.use("/:noteId/writing-sessions", writingSessionsRouter);
 
 const ALLOWED_SORTS = ["updatedAt", "createdAt", "title", "wordCount"] as const;
 type SortField = (typeof ALLOWED_SORTS)[number];

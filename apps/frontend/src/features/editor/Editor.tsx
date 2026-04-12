@@ -14,6 +14,7 @@ import { Titlebar } from "./Titlebar";
 import { useEffect, useRef, useState } from "react";
 import { AutoSavePlugin } from "./plugins/AutoSavePlugin";
 import { cn } from "@/utils/cn";
+import { WritingSessionPlugin } from "./plugins/WritingSessionPlugin";
 
 const themeClassName = {
   heading: {
@@ -111,7 +112,7 @@ export default function Editor({ note }: ViEditorProps) {
                 />
               }
               placeholder={
-                <div className="absolute top-8 left-10 text-subtle pointer-events-none select-none">
+                <div className="absolute top-4 left-6 text-subtle pointer-events-none select-none">
                   Start writing…
                 </div>
               }
@@ -123,6 +124,7 @@ export default function Editor({ note }: ViEditorProps) {
 
       {/* Plugins */}
       <ContentLoaderPlugin content={note.content} />
+      <WritingSessionPlugin noteId={note.id} />
       <HistoryPlugin />
       <ListPlugin />
       <AutoSavePlugin

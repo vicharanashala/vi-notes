@@ -13,6 +13,7 @@ const EnvSchema = z.object({
 
   // Database
   MONGODB_URI: z.url(),
+  DATABASE_NAME: z.string().default("ViNotes"),
 
   // Auth
   AUTH_GOOGLE_ID: z.string(),

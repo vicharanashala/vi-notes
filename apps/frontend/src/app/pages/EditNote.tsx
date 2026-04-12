@@ -17,5 +17,5 @@ export default function EditNote() {
     );
   }
 
-  return <ViEditor note={note} />;
+  return <ViEditor key={note.id} note={note} />;
 }

@@ -7,7 +7,7 @@ import { sendNoReplyMail } from "./lib/sendMail";
 import { ac, roles } from "@repo/auth";
 
 // MongoDB
-const db = getMongoClient(ENV.MONGODB_URI).db("ViNotesAuth");
+const db = getMongoClient(ENV.MONGODB_URI).db(ENV.DATABASE_NAME);
 
 // Auth config
 export const auth = betterAuth({

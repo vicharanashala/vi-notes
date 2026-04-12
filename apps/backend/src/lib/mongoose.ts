@@ -2,6 +2,7 @@ import { ENV } from "@/env";
 import mongoose from "mongoose";
 
 const uri = ENV.MONGODB_URI;
+const dbName = ENV.DATABASE_NAME;
 
 interface CachedConnection {
   conn: typeof mongoose | null;
@@ -20,10 +21,7 @@ export default async function connectToDatabase() {
   if (!cached.promise) {
     console.info("🔄 Connecting to DB...");
 
-    cached.promise = mongoose.connect(uri, {
-      dbName: "VINotes",
-      bufferCommands: false,
-    });
+    cached.promise = mongoose.connect(uri, { dbName, bufferCommands: false });
   }
 
   try {

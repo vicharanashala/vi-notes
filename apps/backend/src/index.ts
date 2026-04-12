@@ -12,12 +12,17 @@ import { ENV } from "./env";
 import { getLocalIP } from "./lib/getLocalIP";
 import { authMiddleware } from "./middleware/auth.middleware";
 import connectToDatabase from "./lib/mongoose";
+import {
+  startStaleWritingSessionSweep,
+  stopStaleWritingSessionSweep,
+} from "./services/writingSession.staleSweep";
 
 async function bootstrap() {
   const app = express();
 
   try {
     await connectToDatabase();
+    startStaleWritingSessionSweep();
   } catch (err) {
     console.error("❌ Failed to connect DB:", err);
     process.exit(1);
@@ -30,7 +35,7 @@ async function bootstrap() {
   app.all("/api/auth/*splat", toNodeHandler(auth));
 
   // Body parsing
-  app.use(express.json());
+  app.use(express.json({ limit: "50mb" }));
   app.use(express.urlencoded({ extended: true }));
 
   // Middleware
@@ -64,6 +69,9 @@ async function bootstrap() {
   // Graceful shutdown
   const shutdown = (signal: string) => {
     console.info(`Received ${signal}, shutting down...`);
+
+    stopStaleWritingSessionSweep();
+
     server.close(() => {
       console.info("Server closed");
       process.exit(0);

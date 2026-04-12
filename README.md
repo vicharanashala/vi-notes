@@ -1,130 +1,122 @@
-# Vi-Notes
+# Vi-Notes — Behavioral Authorship Verification
 
-**Vi-Notes** is an authenticity verification platform designed to distinguish genuine human-written content from AI-generated or AI-assisted text. The system focuses on analyzing **writing behavior** alongside **statistical and linguistic characteristics** of the text to establish reliable authorship verification.
+> *Prove you wrote it. The way you typed never lies.*
 
-This repository represents the **design and conceptual foundation** for the Vi-Notes system.
-
----
-
-## Motivation
-
-With the widespread availability of AI writing tools, verifying true human authorship has become increasingly challenging. Most existing detection methods rely primarily on textual analysis, which can be inconsistent and easy to bypass.
-
-Vi-Notes approaches this problem by combining:
-- Behavioral signals from the writing process
-- Statistical analysis of the written content
-- Correlation between how content is written and what is written
+Vi-Notes monitors writing in real-time, capturing keystroke rhythms, pause patterns, correction behaviors, and paste events — then runs an ML pipeline to generate an authenticity report distinguishing human from AI-generated text.
 
 ---
 
-## Core Idea
+## Architecture
 
-Human writing naturally includes:
-- Variable typing speeds
-- Pauses during thinking
-- Revisions during idea formation
-- Irregular sentence structures
-- A relationship between content complexity and editing frequency
+```
+vi-notes/
+├── backend/     Express + TypeScript + MongoDB Atlas  (port 5000)
+├── frontend/    React + TypeScript + Vite             (port 5173)
+└── ml-service/  FastAPI + Python                      (port 8000)
+```
 
-AI-generated or pasted text often lacks these behavioral signatures.
-
-Vi-Notes is designed to capture and analyze these characteristics to assess authorship authenticity.
-
----
-
-## Key Features
-
-### Writing Session Monitoring
-- Capture keystroke timing metadata (not raw key content)
-- Track pauses, deletions, edits, and writing flow
-- Detect pasted or externally inserted text blocks
-
-### Behavioral Pattern Analysis
-- Pause distribution before sentences and paragraphs
-- Typing speed variance
-- Revision frequency relative to text complexity
-- Micro-pauses around punctuation and structural boundaries
-
-### Textual Statistical Analysis
-- Sentence length variation
-- Vocabulary diversity metrics
-- Stylistic consistency analysis
-- Linguistic irregularities typical of human writing
-
-### Cross-Verification Engine
-- Correlate keyboard behavior with text evolution
-- Identify mismatches between behavioral data and content
-- Flag suspicious uniformity patterns
-
-### Authenticity Reports
-- Confidence score for human authorship
-- Highlighted suspicious segments
-- Supporting behavioral and textual indicators
-- Shareable verification summaries
+### Request flow
+```
+Browser → React (5173)
+  ↓ /api/* proxy
+Express Backend (5000)
+  ↓ POST /analyse
+FastAPI ML Service (8000)
+  ↓ returns AnalysisResult
+Backend saves to MongoDB Atlas
+  ↓
+React displays Report
+```
 
 ---
 
-## Tech Stack (MERN Architecture)
+## Quick Start
 
-### Frontend
-- React
-- TypeScript
-- Electron for desktop-level keyboard event access
+### 1 — Backend
 
-### Backend
-- Node.js
-- Express.js
-- RESTful APIs for session handling and analysis
+```bash
+cd backend
+npm install
+cp .env.example .env   # fill in MONGODB_URI and JWT_SECRET
+npm run dev            # http://localhost:5000
+```
 
-### Database
-- MongoDB
-- Encrypted storage for writing sessions, keystroke metadata, and reports
+### 2 — ML Service
 
-### Machine Learning
-- TensorFlow / PyTorch
-- Supervised learning for human vs AI-assisted writing
-- Unsupervised anomaly detection
-- NLP-based statistical signature analysis
+```bash
+cd ml-service
+python -m venv venv
+source venv/bin/activate
+pip install -r requirements.txt
+uvicorn main:app --reload --port 8000
+```
 
----
+### 3 — Frontend
 
-## Privacy & Ethics
-
-Vi-Notes is designed with privacy-first principles:
-
-- No storage of raw keystroke content
-- Only timing, frequency, and structural metadata is collected
-- Encrypted data storage
-- User-controlled session tracking
-- Monitoring limited strictly to active writing sessions
+```bash
+cd frontend
+npm install
+npm run dev   # http://localhost:5173
+```
 
 ---
 
-## Project Goals
+## ML Pipeline (v2 — Fixed)
 
-- Restore trust in written content authenticity
-- Differentiate between human-written, AI-assisted, and AI-generated text
-- Adapt detection methods as AI writing tools evolve
-- Maintain ethical, transparent, and privacy-conscious verification
+```
+POST /analyse
+│
+├── feature_engineering.py     20+ behavioral features
+├── text_analysis.py           Linguistic NLP features (fixed transition detection)
+├── anomaly_detection.py       8 rule-based detectors (recalibrated thresholds)
+└── fusion_engine.py           Confidence-aware weighted ensemble
+    ├── behavioral_score × 0.45–0.65 (data-volume adaptive)
+    ├── textual_score    × 0.35–0.55
+    └── flag_penalty     × confidence_factor (no more over-penalization)
+```
+
+### Key fixes in v2
+
+| Component | Fix |
+|-----------|-----|
+| `fusion_engine.py` | Non-linear confidence, confidence-scaled penalties, adaptive weights |
+| `anomaly_detection.py` | Recalibrated thresholds (CV < 0.08 not 0.1), longer session requirements |
+| `text_analysis.py` | Word-boundary transition detection, improved filler word counting |
+| `mlClientService.ts` | Explicit payload mapping, extended timeout, better error messages |
+| `analysisController.ts` | Auto-computes metadata if missing, word-count validation |
+
+### Verdicts
+
+| Score | Verdict |
+|-------|---------|
+| ≥ 72 (high confidence) | `HUMAN` |
+| 42–72 | `MIXED` |
+| < 42 | `AI_SUSPECTED` |
+| < 30 words | `INSUFFICIENT_DATA` |
+
+Thresholds widen at lower confidence to avoid false positives on short sessions.
 
 ---
 
-## Repository Scope
+## Design System (v2)
 
-This repository currently serves as:
-- A design reference
-- A research and experimentation space
-- A foundation for future MERN-based implementation
+- **Palette**: Deep navy (`#050810`) + electric teal (`#00e5c3`) + violet (`#8b5cf6`)
+- **Typography**: Space Grotesk (UI) + JetBrains Mono (data) + Playfair Display (serif accents)
+- **Components**: Glassmorphism navbar, animated score rings, confidence-aware verdict banners
 
 ---
 
-## Contributing
+## Tech Stack
 
-Contributions are welcome, especially for **feature requests and their implementation**.  
-If you are interested in working on an existing feature request or proposing a new one, please open or comment on an issue to start the discussion.
+| Layer | Technologies |
+|-------|-------------|
+| Frontend | React 18, TypeScript, Vite, React Router |
+| Backend | Node.js, Express, TypeScript, Mongoose, JWT, Zod, bcryptjs |
+| ML | FastAPI, Pydantic v2, NumPy, SciPy, textstat |
+| Database | MongoDB Atlas |
 
 ---
 
 ## License
 
-This project is licensed under the MIT License.
+MIT

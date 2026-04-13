@@ -1,0 +1,141 @@
+@import "tailwindcss";
+
+@theme {
+  --color-background: var(--bg-main);
+  --color-surface: var(--bg-surface);
+  --color-primary: #d97706;
+  --color-secondary: #7c3aed;
+  
+  --radius-4xl: 2.5rem;
+  --radius-5xl: 3.5rem;
+}
+
+:root {
+  --bg-main: #0a0b0d;
+  --bg-surface: rgba(255, 255, 255, 0.03);
+  --border-color: rgba(255, 255, 255, 0.06);
+  --text-main: #e2e8f0;
+  --text-muted: #94a3b8;
+}
+
+body.light-theme {
+  --bg-main: #f8fafc;
+  --bg-surface: #ffffff;
+  --border-color: rgba(0, 0, 0, 0.1);
+  --text-main: #0f172a;
+  --text-muted: #475569;
+}
+
+@layer base {
+  html, body {
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    @apply font-sans antialiased transition-colors duration-300;
+    margin: 0;
+    min-height: 100vh;
+  }
+
+  /* Robust Light Theme Overrides */
+  body.light-theme, 
+  body.light-theme #root {
+    background-color: #f1f5f9 !important;
+  }
+
+  body.light-theme .glass,
+  body.light-theme .glass-card {
+    background-color: #ffffff !important;
+    border-color: rgba(0, 0, 0, 0.1) !important;
+    backdrop-filter: none !important;
+    color: #0f172a !important;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05) !important;
+  }
+
+  body.light-theme .text-white,
+  body.light-theme .text-slate-200,
+  body.light-theme .text-slate-300,
+  body.light-theme .text-slate-400 {
+    color: #1e293b !important;
+  }
+
+  body.light-theme .text-slate-500 {
+    color: #64748b !important;
+  }
+
+  body.light-theme .bg-white\/5,
+  body.light-theme .bg-white\/\[0\.02\],
+  body.light-theme .bg-white\/\[0\.03\],
+  body.light-theme .bg-white\/\[0\.05\] {
+    background-color: #f1f5f9 !important;
+  }
+
+  body.light-theme .border-white\/5,
+  body.light-theme .border-white\/10 {
+    border-color: rgba(0, 0, 0, 0.1) !important;
+  }
+
+  body.light-theme .bg-black\/80 {
+    background-color: rgba(15, 23, 42, 0.5) !important;
+    backdrop-filter: blur(8px) !important;
+  }
+}
+
+@layer utilities {
+  .grid-overlay {
+    background-image: 
+      linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    background-position: center center;
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+  }
+
+  body.light-theme .grid-overlay {
+    background-image: 
+      linear-gradient(rgba(0, 0, 0, 0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0, 0, 0, 0.03) 1px, transparent 1px);
+  }
+}
+
+@utility glass {
+  background-color: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+@utility glass-card {
+  @apply glass rounded-4xl p-8 transition-all duration-500;
+  &:hover {
+    border-color: rgba(217, 119, 6, 0.2);
+    box-shadow: 0 0 80px -20px rgba(217, 119, 6, 0.15);
+  }
+}
+
+body.light-theme .glass-card:hover {
+  background-color: #f8fafc !important;
+  border-color: rgba(217, 119, 6, 0.3) !important;
+}
+
+@utility btn-primary {
+  @apply bg-gradient-to-r from-primary to-[#b45309] hover:from-[#f59e0b] hover:to-primary text-white px-8 py-3.5 rounded-full font-bold transition-all duration-300 shadow-2xl shadow-primary/40 hover:shadow-primary/60 active:scale-95 disabled:opacity-50;
+}
+
+@utility gradient-text {
+  @apply bg-clip-text text-transparent bg-gradient-to-r from-primary via-[#fbbf24] to-secondary;
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+}
+body.light-theme .custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.1);
+}

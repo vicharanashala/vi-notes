@@ -1,127 +1,130 @@
 # Vi-Notes
 
-**Vi-Notes** is an authenticity verification platform designed to distinguish genuine human-written content from AI-generated or AI-assisted text. The system focuses on analyzing **writing behavior** alongside **statistical and linguistic characteristics** of the text to establish reliable authorship verification.
+**Vi-Notes** is an authenticity verification platform that helps distinguish genuine human-written content from AI-generated or AI-assisted text.
 
-This repository represents the **design and conceptual foundation** for the Vi-Notes system.
+Instead of relying only on what is written, Vi-Notes focuses on how it is written by combining writing behavior with statistical and linguistic patterns to build a more reliable way of verifying authorship.
 
 ---
 
-## Motivation
+## Why Vi-Notes?
 
-With the widespread availability of AI writing tools, verifying true human authorship has become increasingly challenging. Most existing detection methods rely primarily on textual analysis, which can be inconsistent and easy to bypass.
+With AI writing tools becoming widely accessible, it is increasingly difficult to determine whether content is truly human-written.
 
-Vi-Notes approaches this problem by combining:
-- Behavioral signals from the writing process
-- Statistical analysis of the written content
-- Correlation between how content is written and what is written
+Most existing solutions focus only on analyzing the final text, which can often be misleading or easy to bypass.
+
+Vi-Notes takes a different approach by examining:
+- Writing behavior (how the content is created)
+- Text patterns (what the content looks like)
+- The relationship between the two
 
 ---
 
 ## Core Idea
 
-Human writing naturally includes:
-- Variable typing speeds
-- Pauses during thinking
-- Revisions during idea formation
-- Irregular sentence structures
-- A relationship between content complexity and editing frequency
+Human writing is naturally dynamic and imperfect. It includes:
+- Fluctuating typing speeds  
+- Pauses during thinking  
+- Edits and rewrites  
+- Slight inconsistencies in structure  
 
-AI-generated or pasted text often lacks these behavioral signatures.
+AI-generated or pasted content, in contrast, often appears:
+- Uniform  
+- Highly consistent  
+- Lacking natural behavioral signals  
 
-Vi-Notes is designed to capture and analyze these characteristics to assess authorship authenticity.
+Vi-Notes captures these subtle differences to assess authenticity.
 
 ---
 
 ## Key Features
 
 ### Writing Session Monitoring
-- Capture keystroke timing metadata (not raw key content)
-- Track pauses, deletions, edits, and writing flow
-- Detect pasted or externally inserted text blocks
+- Tracks typing patterns without storing actual keystrokes  
+- Detects pauses, edits, and writing flow  
+- Identifies pasted or externally inserted content  
 
-### Behavioral Pattern Analysis
-- Pause distribution before sentences and paragraphs
-- Typing speed variance
-- Revision frequency relative to text complexity
-- Micro-pauses around punctuation and structural boundaries
+### Behavioral Analysis
+- Pause patterns across sentences and paragraphs  
+- Typing speed variations  
+- Editing frequency relative to content complexity  
+- Micro-behaviors around punctuation  
 
-### Textual Statistical Analysis
-- Sentence length variation
-- Vocabulary diversity metrics
-- Stylistic consistency analysis
-- Linguistic irregularities typical of human writing
+### Textual Analysis
+- Sentence length variation  
+- Vocabulary diversity  
+- Writing style consistency  
+- Natural irregularities in human writing  
 
 ### Cross-Verification Engine
-- Correlate keyboard behavior with text evolution
-- Identify mismatches between behavioral data and content
-- Flag suspicious uniformity patterns
+- Matches writing behavior with final content  
+- Detects mismatches and suspicious patterns  
+- Flags unusually uniform or artificial text  
 
 ### Authenticity Reports
-- Confidence score for human authorship
-- Highlighted suspicious segments
-- Supporting behavioral and textual indicators
-- Shareable verification summaries
+- Human-authorship confidence score  
+- Highlighted suspicious sections  
+- Clear explanation of detected patterns  
+- Shareable summaries  
 
 ---
 
-## Tech Stack (MERN Architecture)
+## Tech Stack
 
 ### Frontend
-- React
-- TypeScript
-- Electron for desktop-level keyboard event access
+- React  
+- TypeScript  
+- Electron for capturing keyboard interaction  
 
 ### Backend
-- Node.js
-- Express.js
-- RESTful APIs for session handling and analysis
+- Node.js  
+- Express.js  
+- REST APIs for session tracking and analysis  
 
 ### Database
-- MongoDB
-- Encrypted storage for writing sessions, keystroke metadata, and reports
+- MongoDB  
+- Secure and encrypted storage  
 
 ### Machine Learning
-- TensorFlow / PyTorch
-- Supervised learning for human vs AI-assisted writing
-- Unsupervised anomaly detection
-- NLP-based statistical signature analysis
+- TensorFlow / PyTorch  
+- Behavioral and NLP-based analysis  
+- Anomaly detection models  
 
 ---
 
-## Privacy & Ethics
+## Privacy and Ethics
 
-Vi-Notes is designed with privacy-first principles:
+Vi-Notes is built with privacy-first principles:
 
-- No storage of raw keystroke content
-- Only timing, frequency, and structural metadata is collected
-- Encrypted data storage
-- User-controlled session tracking
-- Monitoring limited strictly to active writing sessions
+- No storage of raw keystroke content  
+- Only metadata such as timing, frequency, and structure is captured  
+- Data is encrypted  
+- Monitoring is limited to active writing sessions  
+- Users retain control over their data  
 
 ---
 
-## Project Goals
+## Goals
 
-- Restore trust in written content authenticity
-- Differentiate between human-written, AI-assisted, and AI-generated text
-- Adapt detection methods as AI writing tools evolve
-- Maintain ethical, transparent, and privacy-conscious verification
+- Restore trust in digital writing  
+- Differentiate human-written, AI-assisted, and AI-generated content  
+- Adapt to evolving AI tools  
+- Maintain ethical and transparent verification  
 
 ---
 
 ## Repository Scope
 
-This repository currently serves as:
-- A design reference
-- A research and experimentation space
-- A foundation for future MERN-based implementation
+This repository currently represents:
+- A design and conceptual foundation  
+- A research and experimentation space  
+- The starting point for a MERN-based implementation  
 
 ---
 
 ## Contributing
 
-Contributions are welcome, especially for **feature requests and their implementation**.  
-If you are interested in working on an existing feature request or proposing a new one, please open or comment on an issue to start the discussion.
+Contributions are welcome, especially for feature requests and implementations.  
+If you are interested, please open or comment on an issue to begin discussion.
 
 ---
 

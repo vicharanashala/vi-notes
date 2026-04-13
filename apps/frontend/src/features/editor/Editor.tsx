@@ -50,6 +50,7 @@ export default function Editor({ note }: ViEditorProps) {
   const [saving, setSaving] = useState(false);
   const [newTitle, setNewTitle] = useState(note.title);
   const [isFullscreen, setIsFullscreen] = useState(false);
+  const [antiDistraction, setAntiDistraction] = useState(false);
 
   const containerRef = useRef<HTMLDivElement>(null);
 
@@ -67,7 +68,9 @@ export default function Editor({ note }: ViEditorProps) {
 
   useEffect(() => {
     const handleChange = () => {
-      setIsFullscreen(!!document.fullscreenElement);
+      const isNowFullscreen = !!document.fullscreenElement;
+      setIsFullscreen(isNowFullscreen);
+      if (!isNowFullscreen) setAntiDistraction(false);
     };
 
     document.addEventListener("fullscreenchange", handleChange);
@@ -101,7 +104,12 @@ export default function Editor({ note }: ViEditorProps) {
         )}
       >
         <div className="flex flex-col border rounded-xl">
-          <Toolbar isFullscreen={isFullscreen} onToggleFullscreen={toggleFullscreen} />
+          <Toolbar
+            isFullscreen={isFullscreen}
+            onToggleFullscreen={toggleFullscreen}
+            antiDistraction={antiDistraction}
+            setAntiDistraction={setAntiDistraction}
+          />
 
           <div className="flex-1 relative">
             <RichTextPlugin

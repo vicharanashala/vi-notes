@@ -52,11 +52,12 @@ function Divider() {
 interface ToolbarProps {
   isFullscreen: boolean;
   onToggleFullscreen: (value?: boolean) => Promise<void>;
+  antiDistraction: boolean;
+  setAntiDistraction: (value: boolean) => void;
 }
 
-export function Toolbar({ isFullscreen, onToggleFullscreen }: ToolbarProps) {
+export function Toolbar({ isFullscreen, onToggleFullscreen, antiDistraction, setAntiDistraction }: ToolbarProps) {
   const [editor] = useLexicalComposerContext();
-  const [antiDistraction, setAntiDistraction] = useState(false);
 
   const [state, setState] = useState<ToolbarState>({
     bold: false,
@@ -268,7 +269,7 @@ export function Toolbar({ isFullscreen, onToggleFullscreen }: ToolbarProps) {
         <ToolbarButton
           active={antiDistraction}
           onClick={() => {
-            setAntiDistraction((v) => !v);
+            setAntiDistraction(!antiDistraction);
             void onToggleFullscreen(true);
           }}
           title={antiDistraction ? "Exit anti-distraction mode" : "Anti-distraction mode"}

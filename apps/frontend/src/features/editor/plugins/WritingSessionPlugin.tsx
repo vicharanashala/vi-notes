@@ -190,12 +190,12 @@ export function WritingSessionPlugin({ noteId }: Props) {
     void createSession();
 
     const unregister = editor.registerRootListener((root, prevRoot) => {
-      prevRoot.removeEventListener("keydown", handleKeyDown);
-      prevRoot.removeEventListener("keyup", handleKeyUp);
-      prevRoot.removeEventListener("paste", handlePaste);
-      root.addEventListener("keydown", handleKeyDown);
-      root.addEventListener("keyup", handleKeyUp);
-      root.addEventListener("paste", handlePaste);
+      prevRoot?.removeEventListener("keydown", handleKeyDown);
+      prevRoot?.removeEventListener("keyup", handleKeyUp);
+      prevRoot?.removeEventListener("paste", handlePaste);
+      root?.addEventListener("keydown", handleKeyDown);
+      root?.addEventListener("keyup", handleKeyUp);
+      root?.addEventListener("paste", handlePaste);
     });
 
     const onPageExit = () => void endSession(true);

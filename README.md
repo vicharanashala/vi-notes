@@ -1,7 +1,7 @@
 ## 🌐 Live Application
 
 - Frontend deployed on Vercel:
-  - https://vi-notes-mernstack-login-vercel-render-145q5osuj.vercel.app/login
+  - https://vi-notes-mernstack-login-vercel-ren-five.vercel.app
   ---
 
 ## 🎥 Demo Video

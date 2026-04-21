@@ -1,0 +1,13 @@
+{
+  "version": 2,
+  "buildCommand": "npm run build:all",
+  "env": {
+    "MONGO_URI": "@mongo_uri",
+    "JWT_SECRET": "@jwt_secret",
+    "CLIENT_ORIGIN": "@client_origin",
+    "PORT": "5000"
+  },
+  "rewrites": [
+    { "source": "/api/(.*)", "destination": "/api" }
+  ]
+}

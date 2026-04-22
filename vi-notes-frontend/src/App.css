@@ -1,0 +1,180 @@
+
+body {
+  font-family: sans-serif;
+  margin: 0;
+  padding: 0;
+  color: #222;
+  background-color: #ffffff;
+  line-height: 1.5;
+}
+
+h1, h2, h3 {
+  margin-top: 0;
+}
+
+
+nav {
+  background-color: #f4f4f4;
+  padding: 15px 20px;
+  border-bottom: 1px solid #cccccc;
+}
+
+.main-title {
+  margin: 0;
+  font-size: 24px;
+}
+
+
+.my-cool-app-wrapper,
+.results-container,
+.verify-container {
+  max-width: 800px;
+  margin: 30px auto;
+  padding: 0 20px;
+}
+
+.layout-flex {
+  display: flex;
+  flex-direction: column;
+}
+
+.username-lable,
+.box-area label {
+  font-weight: bold;
+  margin-bottom: 5px;
+  display: inline-block;
+}
+
+.username-input {
+  padding: 10px;
+  font-size: 16px;
+  border: 1px solid #999999;
+  margin-bottom: 25px;
+}
+
+.box-area {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 20px;
+}
+
+.the-textarea {
+  width: 100%;
+  height: 250px;
+  padding: 10px;
+  font-size: 16px;
+  border: 1px solid #999999;
+  margin-bottom: 15px;
+  resize: vertical;
+  box-sizing: border-box;
+}
+
+button {
+  padding: 12px 20px;
+  font-size: 16px;
+  font-weight: bold;
+  border: 1px solid #666666;
+  background-color: #e0e0e0;
+  color: #000000;
+  cursor: pointer;
+  margin-right: 10px;
+  margin-bottom: 10px;
+}
+
+button:hover:not(:disabled) {
+  background-color: #cccccc;
+}
+
+button:disabled {
+  background-color: #f4f4f4;
+  color: #aaaaaa;
+  border: 1px solid #cccccc;
+  cursor: not-allowed;
+}
+
+.clear-btn {
+  background-color: #ffe6e6;
+  border-color: #cc0000;
+}
+
+.submit-btn {
+  background-color: #e6ffe6;
+  border-color: #009900;
+}
+
+.error, 
+.verify-error-msg {
+  background-color: #ffe6e6;
+  border: 2px solid #cc0000;
+  padding: 15px;
+  margin-top: 20px;
+  color: #990000;
+}
+
+.error-title {
+  margin-bottom: 10px;
+}
+
+.error-details {
+  margin: 0;
+  font-weight: normal;
+}
+
+.result-card,
+.verify-score-box,
+.verify-content-section {
+  border: 1px solid #cccccc;
+  padding: 20px;
+  margin-bottom: 20px;
+}
+
+.result-card-title,
+.verify-content-title {
+  font-size: 18px;
+  font-weight: bold;
+  margin-bottom: 15px;
+  padding-bottom: 5px;
+}
+
+.result-card-label {
+  margin-bottom: 8px;
+  font-size: 16px;
+}
+
+.result-card-label span {
+  font-weight: bold;
+}
+
+.overall-score {
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.verify-title {
+  padding-bottom: 10px;
+  margin-bottom: 20px;
+}
+
+.verify-author-section {
+  margin-bottom: 20px;
+}
+
+.verify-author-name {
+  font-size: 18px;
+  margin: 5px 0 0 0;
+}
+
+.verify-score-box ul {
+  margin: 0;
+  padding-left: 20px;
+}
+
+.verify-score-box li {
+  margin-bottom: 8px;
+}
+
+.verify-content-box {
+  padding: 15px;
+  min-height: 100px;
+  white-space: pre-wrap;
+}

@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vi-Notes Certificate</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #fff; 
+            padding: 0;
+            margin: 0;
+        }
+
+        #report {
+            background-color: white;
+            width: 800px;
+            margin: 0 auto;
+            padding: 30px;
+            box-sizing: border-box;
+        }
+
+        .header {
+            border-bottom: 2px solid #333;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            color: #0056b3;
+            margin: 0;
+        }
+
+        .subtitle {
+            color: #666;
+            font-style: italic;
+        }
+
+        .big-score {
+            text-align: center;
+            font-size: 24px;
+            margin: 20px 0;
+            padding: 15px;
+            background-color: #f9f9f9;
+            border: 1px solid #ccc;
+        }
+
+        .score-value {
+            color: green;
+            font-size: 36px;
+            font-weight: bold;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 30px;
+        }
+
+        th, td {
+            border: 1px solid #999;
+            padding: 10px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #eee;
+        }
+
+        .qr-section {
+            padding: 15px;
+            text-align: center;
+        }
+
+        .qr-image {
+            width: 200px;
+            height: 200px;
+            margin: 10px auto;
+            display: block;
+            border: 1px solid #ddd; 
+        }
+
+        .footer {
+            margin-top: 40px;
+            border-top: 1px solid #333;
+            padding-top: 10px;
+            font-size: 12px;
+            color: #555;
+            text-align: justify;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="report">
+        
+        <div class="header">
+            <h1>Vi-Notes</h1>
+            <div class="subtitle">Human Authorship Report</div>
+        </div>
+
+        <p>
+            This report serves to formally certify whether the work submitted by <b>{{report.name}}</b> was produced through original human effort or involved the use of artificial intelligence.
+        </p>
+
+        <div class="big-score">
+            Overall Human Probability Score<br>
+            <span class="score-value">{{report.overallScore}}%</span>
+        </div>
+
+        <h3>Telemetry Metrics</h3>
+        
+        <table>
+            <tr>
+                <th>Metric Name</th>
+                <th>Recorded Value</th>
+            </tr>
+            <tr>
+                <td>Document Length</td>
+                <td>{{report.documentLength}} words</td>
+            </tr>
+            <tr>
+                <td>Total Active Time</td>
+                <td>{{report.totalActiveTime}} ms</td>
+            </tr>
+            <tr>
+                <td>Paste-to-Type Ratio</td>
+                <td>{{report.pasteToTypeRatio}}%</td>
+            </tr>
+            <tr>
+                <td>Revision Backspace Index</td>
+                <td>{{report.revisionBackspaceIndex}}%</td>
+            </tr>
+            <tr>
+                <td>Inter-Keystroke Time</td>
+                <td>{{report.interKeystrokeTiming}}%</td>
+            </tr>
+            <tr>
+                <td>Cognitive Pauses</td>
+                <td>{{report.pauseAnalysis}}%</td>
+            </tr>
+            <tr>
+                <td>Linguistic Perplexity</td>
+                <td>{{report.perplexityScore}}%</td>
+            </tr>
+            <tr>
+                <td>Burstiness Score</td>
+                <td>{{report.burstinessScore}}%</td>
+            </tr>
+        </table>
+
+        <div class="qr-section">
+            <p>Scan to verify online:</p>
+            <img src="{{qrCodeImgSrc}}" alt="Verification QR Code" class="qr-image" />
+            <p>Link: http://localhost:5173/verify/<span>{{report.sessionID}}</span></p>
+        </div>
+
+        <div class="footer">
+            Session ID: <b>{{report.sessionID}}</b>  Date Generated: <b>{{report.date}}</b><br>
+        </div>
+    </div>
+</body>
+</html>

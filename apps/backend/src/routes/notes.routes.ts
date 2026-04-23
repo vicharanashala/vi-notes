@@ -118,6 +118,7 @@ notesRouter.get("/:noteId", async (req: Request<{ noteId: string }>, res: Respon
         wordCount: note.wordCount,
         tags: note.tags,
         favorite: note.favorite,
+        createdAt: note.createdAt,
         updatedAt: note.updatedAt,
       },
     });

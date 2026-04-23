@@ -9,10 +9,10 @@ export default function EditNote() {
     return <LoadingScreen loadingText="Loading note..." />;
   }
 
-  if (error) {
+  if (error || !note) {
     return (
       <div className="h-[50vh] flex items-center justify-center">
-        <div className="text-danger">{error}</div>
+        <div className="text-danger">{error ?? "Note not found."}</div>
       </div>
     );
   }

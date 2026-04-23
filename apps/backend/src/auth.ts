@@ -11,7 +11,7 @@ const db = getMongoClient(ENV.MONGODB_URI).db(ENV.DATABASE_NAME);
 
 // Auth config
 export const auth = betterAuth({
-  appName: "Anix Lab",
+  appName: "Vi Notes",
   baseURL: ENV.BACKEND_URL,
   trustedOrigins: [ENV.FRONTEND_URL],
 

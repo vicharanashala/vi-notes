@@ -1,4 +1,4 @@
-import { Link, useLocation } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useSession } from "@/auth";
 import { LinkButton } from "@/ui/Button";
 import { useTheme } from "@/hooks/useTheme";
@@ -86,11 +86,11 @@ function ThemeToggleIcon() {
 }
 
 function ProfileIcon() {
+  const navigate = useNavigate();
+
   return (
-    <NavIcon text="Profile" srText="View profile">
-      <Link to="/profile" className="size-full">
-        <ProfilePicture className="size-full rounded-full" />
-      </Link>
+    <NavIcon text="Profile" srText="View profile" onClick={() => void navigate("/profile")}>
+      <ProfilePicture className="size-full rounded-full" />
     </NavIcon>
   );
 }

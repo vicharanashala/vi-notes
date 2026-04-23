@@ -6,7 +6,7 @@ interface ProtectedRouteProps {
   redirectTo?: string;
 }
 
-export function ProtectedRoute({ children, redirectTo = "/login" }: ProtectedRouteProps) {
+export function ProtectedRoute({ children, redirectTo = "/signin" }: ProtectedRouteProps) {
   const { data, isPending, error } = useSession();
   const location = useLocation();
 

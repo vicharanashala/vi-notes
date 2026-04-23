@@ -43,7 +43,7 @@ export function useNoteEditor(): UseNoteEditorReturn {
             setError("Note not found");
           } else if (response.status === 401) {
             setError("Unauthorized. Please log in again.");
-            void navigate("/login");
+            void navigate("/signin");
           } else if (response.status === 400) {
             setError("Invalid note ID");
           } else {

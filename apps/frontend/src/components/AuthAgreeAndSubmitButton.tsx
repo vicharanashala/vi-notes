@@ -11,7 +11,7 @@ export function AuthAgreeAndSubmitButton({
   return (
     <div className="flex gap-5 mt-5 justify-between items-center">
       <p className="text-xs text-muted mt-2">
-        By continuing, you agree to Our&apos;s{" "}
+        By continuing, you agree to our{" "}
         <Link to="/terms-of-use" target="_blank" className="text-secondary font-semibold hover:underline">
           Terms of Use
         </Link>{" "}

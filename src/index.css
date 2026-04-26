@@ -1,0 +1,60 @@
+@import "tailwindcss";
+
+@theme {
+  --font-main: "Outfit", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  --color-cyber-bg: #050505;
+  --color-cyber-panel: rgba(20, 20, 25, 0.4);
+  --color-cyber-panel-hover: rgba(255, 255, 255, 0.12);
+  --color-cyber-border: rgba(255, 255, 255, 0.08);
+
+  --color-accent-cyan: #00f0ff;
+  --color-accent-magenta: #ff003c;
+  --color-accent-warning: #ffb800;
+  
+  --radius-xl: 24px;
+}
+
+@layer base {
+  body {
+    @apply bg-cyber-bg text-white font-main min-h-screen overflow-hidden antialiased;
+    background-image: radial-gradient(circle at 15% 50%, rgba(0, 240, 255, 0.05), transparent 40%),
+                      radial-gradient(circle at 85% 30%, rgba(255, 0, 60, 0.05), transparent 40%);
+    background-attachment: fixed;
+  }
+  
+  ::selection {
+    @apply bg-accent-cyan/30 text-white;
+  }
+}
+
+@layer utilities {
+  .glass-panel {
+    @apply bg-cyber-panel backdrop-blur-xl border border-cyber-border rounded-[24px] shadow-[0_16px_40px_rgba(0,0,0,0.4),inset_0_1px_0_rgba(255,255,255,0.05)] transition-all duration-300;
+  }
+  
+  .glass-panel:hover {
+    @apply border-white/15 shadow-[0_16px_40px_rgba(0,0,0,0.5),inset_0_1px_0_rgba(255,255,255,0.08)];
+  }
+
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-br from-white to-gray-500;
+  }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.2);
+}

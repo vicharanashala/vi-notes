@@ -1,130 +1,123 @@
-# Vi-Notes
+# 📝 Vi-Notes Editor
 
-**Vi-Notes** is an authenticity verification platform designed to distinguish genuine human-written content from AI-generated or AI-assisted text. The system focuses on analyzing **writing behavior** alongside **statistical and linguistic characteristics** of the text to establish reliable authorship verification.
-
-This repository represents the **design and conceptual foundation** for the Vi-Notes system.
+**Vi-Notes Editor** is a minimal, distraction-free writing environment designed as the foundation for the Vi-Notes authenticity verification system. It provides a clean interface for users to write while capturing behavioral signals such as typing patterns, pauses, and paste actions
 
 ---
 
-## Motivation
+## 🚀 Features
 
-With the widespread availability of AI writing tools, verifying true human authorship has become increasingly challenging. Most existing detection methods rely primarily on textual analysis, which can be inconsistent and easy to bypass.
+* ✍️ **Distraction-Free Writing**
 
-Vi-Notes approaches this problem by combining:
-- Behavioral signals from the writing process
-- Statistical analysis of the written content
-- Correlation between how content is written and what is written
+  * Fullscreen editor with clean UI
+  * No formatting clutter.
 
----
+* ⌨️ **Behavior Tracking**
 
-## Core Idea
+  * Keystroke count tracking
+  * Pause detection (based on typing intervals)
+  * Paste event detection
 
-Human writing naturally includes:
-- Variable typing speeds
-- Pauses during thinking
-- Revisions during idea formation
-- Irregular sentence structures
-- A relationship between content complexity and editing frequency
+* 🌙 **Dark / Light Mode**
 
-AI-generated or pasted text often lacks these behavioral signatures.
+  * Toggle between themes
+  * Consistent UI across modes
 
-Vi-Notes is designed to capture and analyze these characteristics to assess authorship authenticity.
+* 📊 **Live Statistics**
 
----
+  * Words and character count
+  * Real-time behavioral metrics
 
-## Key Features
+* 🖥️ **Fullscreen Mode**
 
-### Writing Session Monitoring
-- Capture keystroke timing metadata (not raw key content)
-- Track pauses, deletions, edits, and writing flow
-- Detect pasted or externally inserted text blocks
-
-### Behavioral Pattern Analysis
-- Pause distribution before sentences and paragraphs
-- Typing speed variance
-- Revision frequency relative to text complexity
-- Micro-pauses around punctuation and structural boundaries
-
-### Textual Statistical Analysis
-- Sentence length variation
-- Vocabulary diversity metrics
-- Stylistic consistency analysis
-- Linguistic irregularities typical of human writing
-
-### Cross-Verification Engine
-- Correlate keyboard behavior with text evolution
-- Identify mismatches between behavioral data and content
-- Flag suspicious uniformity patterns
-
-### Authenticity Reports
-- Confidence score for human authorship
-- Highlighted suspicious segments
-- Supporting behavioral and textual indicators
-- Shareable verification summaries
+  * Expand editor to full screen for focused writing
 
 ---
 
-## Tech Stack (MERN Architecture)
+## 🛠️ Tech Stack
 
-### Frontend
-- React
-- TypeScript
-- Electron for desktop-level keyboard event access
-
-### Backend
-- Node.js
-- Express.js
-- RESTful APIs for session handling and analysis
-
-### Database
-- MongoDB
-- Encrypted storage for writing sessions, keystroke metadata, and reports
-
-### Machine Learning
-- TensorFlow / PyTorch
-- Supervised learning for human vs AI-assisted writing
-- Unsupervised anomaly detection
-- NLP-based statistical signature analysis
+* **Frontend:** React + TypeScript
+* **Styling:** Inline CSS (minimal & custom)
+* **Icons:** Font Awesome
 
 ---
 
-## Privacy & Ethics
+## 📂 Project Structure (Simplified)
 
-Vi-Notes is designed with privacy-first principles:
-
-- No storage of raw keystroke content
-- Only timing, frequency, and structural metadata is collected
-- Encrypted data storage
-- User-controlled session tracking
-- Monitoring limited strictly to active writing sessions
-
----
-
-## Project Goals
-
-- Restore trust in written content authenticity
-- Differentiate between human-written, AI-assisted, and AI-generated text
-- Adapt detection methods as AI writing tools evolve
-- Maintain ethical, transparent, and privacy-conscious verification
+```
+src/
+├── TextEditor.tsx   # Main editor component
+├── App.tsx          # Root component
+├── main.tsx         # Entry point
+├── index.css        # Global styles (important for layout fix)
+```
 
 ---
 
-## Repository Scope
+## ⚙️ Installation & Setup
 
-This repository currently serves as:
-- A design reference
-- A research and experimentation space
-- A foundation for future MERN-based implementation
+### 1. Install dependencies
+
+```bash
+npm install
+```
+
+### 2. Run the project
+
+```bash
+npm run dev
+```
 
 ---
 
-## Contributing
+## ⚠️ Important Notes
 
-Contributions are welcome, especially for **feature requests and their implementation**.  
-If you are interested in working on an existing feature request or proposing a new one, please open or comment on an issue to start the discussion.
+* Ensure **Font Awesome** is installed:
+
+```bash
+npm install @fortawesome/fontawesome-free
+```
+
+* Import it in `main.tsx`:
+
+```ts
+import "@fortawesome/fontawesome-free/css/all.min.css";
+```
+
+* The **global CSS (`index.css`) is required** to remove browser white borders and ensure full-screen rendering.
 
 ---
 
-## License
+## 🎯 Purpose in Vi-Notes System
 
-This project is licensed under the MIT License.
+This editor is not just for writing — it acts as the **data capture layer** for:
+
+* Typing behavior
+* Writing patterns
+* Interaction signals
+
+These will later be used for:
+
+* AI vs Human authorship detection
+* Behavioral analysis
+* Authenticity scoring
+
+---
+
+## 🔮 Future Enhancements
+
+* Behavioral ML model integration
+* Real-time authenticity scoring
+* Writing session replay
+* Cursor movement tracking
+* Backend (MERN) integration
+
+---
+
+
+
+## 🤝 Contributing
+
+Contributions are welcome!
+Feel free to open issues or submit pull requests.
+
+---

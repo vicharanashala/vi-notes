@@ -1,0 +1,119 @@
+/* ── Reset & Base ──*/
+
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ── App Shell ───*/
+
+.app {
+  width: 100%;
+  min-height: 100vh;
+  background-color: #f5f5f0;
+  color: #1a1a1a;
+  font-family: "Georgia", "Times New Roman", serif;
+}
+
+/* ── Editor Layout ────*/
+
+.editor {
+  display: flex;
+  flex-direction: column;
+  max-width: 720px;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 24px 24px 40px;
+}
+
+/* ── Logo ───*/
+
+.logo {
+  position: fixed;
+  top: 20px;
+  left: 24px;
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #1a1a1a;
+  letter-spacing: 0.02em;
+  user-select: none;
+}
+
+/* ── Title Input ───*/
+
+.editor-title {
+  width: 100%;
+  font-family: inherit;
+  font-size: 2.4rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #1a1a1a;
+  background: transparent;
+  border: none;
+  outline: none;
+  padding: 0;
+  margin-top: 48px;
+  margin-bottom: 24px;
+}
+
+.editor-title::placeholder {
+  color: #b0b0a8;
+}
+
+/* ── Body Textarea ──*/
+
+.editor-body {
+  flex: 1;
+  width: 100%;
+  font-family: inherit;
+  font-size: 1.125rem;
+  font-weight: 400;
+  line-height: 1.8;
+  color: #1a1a1a;
+  background: transparent;
+  border: none;
+  outline: none;
+  resize: none;
+  padding: 0;
+}
+
+.editor-body::placeholder {
+  color: #b0b0a8;
+}
+
+/* ── Submit Button ── */
+
+.submit-btn {
+  margin-top: 24px;
+  padding: 10px 20px;
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #f5f5f0;
+  background-color: #1a1a1a;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  align-self: flex-start;
+  transition: background-color 0.2s;
+}
+
+.submit-btn:hover {
+  background-color: #333;
+}
+
+.submit-btn:disabled {
+  background-color: #999;
+  cursor: not-allowed;
+}
+
+.save-status {
+  margin-top: 12px;
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  font-size: 0.85rem;
+  color: #666;
+}

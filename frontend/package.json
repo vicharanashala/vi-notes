@@ -40,5 +40,9 @@
     "electron-builder": "^26.15.3",
     "typescript": "^5.4.5",
     "vite": "^5.2.0"
+  },
+  "optionalDependencies": {
+    "@rollup/rollup-linux-x64-gnu": "^4.60.1",
+    "@rollup/rollup-linux-x64-musl": "^4.60.1"
   }
 }

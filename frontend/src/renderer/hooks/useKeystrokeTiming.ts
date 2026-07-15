@@ -61,6 +61,28 @@ export const useKeystrokeTiming = (sessionKey: string | null) => {
       lastGapMs: null
     });
   };
+ 
+  const initializeTiming = (total: number, avgHoldMs: number | null, avgGapMs: number | null) => {
+    timingEventsRef.current = [];
+    downStateRef.current.clear();
+    lastKeydownAtRef.current = null;
+    timingStatsRef.current = {
+      total,
+      holdSum: (avgHoldMs ?? 0) * total,
+      gapSum: (avgGapMs ?? 0) * (total - 1 > 0 ? total - 1 : 0),
+      gapCount: avgGapMs ? (total - 1 > 0 ? total - 1 : 0) : 0,
+      lastHold: avgHoldMs,
+      lastGap: avgGapMs
+    };
+    lastUiUpdateRef.current = Date.now();
+    setTimingSnapshot({
+      total,
+      avgHoldMs,
+      avgGapMs,
+      lastHoldMs: avgHoldMs,
+      lastGapMs: avgGapMs
+    });
+  };
 
   useEffect(() => {
     resetTiming();
@@ -135,6 +157,7 @@ export const useKeystrokeTiming = (sessionKey: string | null) => {
     timingSnapshot,
     handleKeyDown,
     handleKeyUp,
+    initializeTiming,
     formatMs
   };
 };

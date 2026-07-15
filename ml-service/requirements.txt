@@ -1,0 +1,2 @@
+# No third-party dependencies required for the scaffold.
+# Optional future model/runtime packages can be added here later.

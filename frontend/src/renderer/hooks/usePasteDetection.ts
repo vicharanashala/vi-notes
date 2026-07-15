@@ -34,6 +34,16 @@ export const usePasteDetection = (sessionKey: string | null) => {
       lastPasteAt: null
     });
   };
+ 
+  const initializePaste = (totalEvents: number, totalChars: number) => {
+    eventsRef.current = [];
+    setSnapshot({
+      totalEvents,
+      totalChars,
+      lastPasteChars: null,
+      lastPasteAt: null
+    });
+  };
 
   useEffect(() => {
     reset();
@@ -61,5 +71,5 @@ export const usePasteDetection = (sessionKey: string | null) => {
     }));
   };
 
-  return { pasteSnapshot: snapshot, handlePaste };
+  return { pasteSnapshot: snapshot, handlePaste, initializePaste };
 };

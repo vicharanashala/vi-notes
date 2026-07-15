@@ -58,7 +58,7 @@ body::after {
   display: flex;
   flex-direction: column;
   gap: 24px;
-  padding: 48px clamp(20px, 6vw, 80px) 32px;
+  padding: 20px clamp(12px, 3vw, 40px) 20px;
   animation: fadeIn 600ms ease-out;
 }
 
@@ -512,4 +512,113 @@ h1 {
     flex-direction: column;
     align-items: flex-start;
   }
+}
+
+/* Alert styles */
+.app__alerts {
+  position: fixed;
+  top: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.alert {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 260px;
+  max-width: 420px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: rgba(15, 18, 24, 0.9);
+  color: var(--text);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 8px 30px rgba(2, 6, 12, 0.6);
+  backdrop-filter: blur(8px);
+}
+
+.alert--warning {
+  border-color: rgba(240, 180, 106, 0.5);
+  background: linear-gradient(90deg, rgba(240, 180, 106, 0.06), rgba(240, 180, 106, 0.02));
+}
+
+.alert__message {
+  flex: 1;
+  font-size: 0.95rem;
+  color: var(--text);
+}
+
+.alert__close {
+  background: transparent;
+  border: none;
+  color: var(--muted);
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+
+/* ── Sessions search ────────────────────────────────── */
+.sessions__search-wrap {
+  padding: 8px 16px 4px;
+}
+
+.sessions__search {
+  width: 100%;
+  background: rgba(8, 10, 14, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.88rem;
+  padding: 10px 14px;
+  outline: none;
+  transition: all 0.2s ease;
+  box-sizing: border-box;
+}
+
+.sessions__search:focus {
+  border-color: var(--accent);
+  background: rgba(8, 10, 14, 0.95);
+  box-shadow: 0 0 0 2px rgba(240, 180, 106, 0.15);
+}
+
+.sessions__search::placeholder {
+  color: var(--muted);
+}
+
+/* ── Editor Wrapper & Title ─────────────────────────── */
+.editor-wrapper {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  height: 100%;
+  gap: 0;
+}
+
+.editor-title {
+  background: rgba(8, 10, 14, 0.4);
+  border: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  color: var(--text);
+  font-size: 1.35rem;
+  font-weight: 700;
+  padding: 16px 20px 14px;
+  outline: none;
+  font-family: inherit;
+  letter-spacing: -0.01em;
+  transition: all 0.2s ease;
+}
+
+.editor-title:focus {
+  border-bottom-color: var(--accent);
+  background: rgba(8, 10, 14, 0.6);
+}
+
+.editor-title::placeholder {
+  color: rgba(255, 255, 255, 0.25);
+  font-weight: 400;
 }

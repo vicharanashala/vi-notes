@@ -1,0 +1,55 @@
+{
+  "kind": "logreg",
+  "version": "logreg-42-600",
+  "note": "Trained logistic regression model for AI-vs-human writing detection.",
+  "featureNames": [
+    "pasteFraction",
+    "keystrokesPerChar",
+    "timingCoverage",
+    "sentenceLenVariance",
+    "vocabDiversity"
+  ],
+  "featureMeans": {
+    "pasteFraction": 0.45914777777777777,
+    "keystrokesPerChar": 0.5981711111111112,
+    "timingCoverage": 0.5788244444444445,
+    "sentenceLenVariance": 147.6914888888889,
+    "vocabDiversity": 0.7669666666666667
+  },
+  "featureStds": {
+    "pasteFraction": 0.45553063793235876,
+    "keystrokesPerChar": 0.5190260148145958,
+    "timingCoverage": 0.436177071920494,
+    "sentenceLenVariance": 165.54930669677603,
+    "vocabDiversity": 0.14938036833682145
+  },
+  "bias": -0.30673744470408276,
+  "coefficients": {
+    "pasteFraction": -1.7258828002241102,
+    "keystrokesPerChar": 1.7274364156760051,
+    "timingCoverage": 1.4465347812868872,
+    "sentenceLenVariance": 1.4657686800922434,
+    "vocabDiversity": -0.025767279922610957
+  },
+  "thresholds": {
+    "high": 0.71,
+    "mixed": 0.36
+  },
+  "weights": {
+    "paste": 0.22,
+    "keystroke": 0.24,
+    "timing": 0.18,
+    "sentenceVar": 0.18,
+    "vocab": 0.18
+  },
+  "trainingMetrics": {
+    "samples": 600,
+    "trainSamples": 450,
+    "testSamples": 150,
+    "trainAccuracy": 1.0,
+    "testAccuracy": 1.0,
+    "trainLoss": 0.0067,
+    "testLoss": 0.0069,
+    "positiveRate": 0.4889
+  }
+}

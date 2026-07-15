@@ -3,8 +3,8 @@ import * as path from "node:path";
 
 const createWindow = () => {
   const mainWindow = new BrowserWindow({
-    width: 1100,
-    height: 720,
+    width: 1300,
+    height: 820,
     minWidth: 900,
     minHeight: 600,
     backgroundColor: "#0f1115",
@@ -19,6 +19,7 @@ const createWindow = () => {
 
   if (devServerUrl) {
     mainWindow.loadURL(devServerUrl);
+    mainWindow.webContents.openDevTools();
   } else {
     mainWindow.loadFile(path.join(__dirname, "../renderer/index.html"));
   }

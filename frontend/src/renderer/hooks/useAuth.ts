@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import type { AuthMode, AuthState } from "../types/auth";
 import { loginUser, logoutUser, registerUser } from "../services/authApi";
 
@@ -100,7 +100,7 @@ export const useAuth = () => {
     setAuthError(null);
   };
 
-  const signOut = async () => {
+  const signOut = useCallback(async () => {
     const token = auth.token;
     setAuth({ token: null, user: null });
     if (!token) {
@@ -111,7 +111,7 @@ export const useAuth = () => {
     } catch {
       // Ignore logout errors for now.
     }
-  };
+  }, [auth.token]);
 
   return {
     auth,

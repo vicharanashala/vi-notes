@@ -14,6 +14,7 @@ export type SessionDocument = {
 
 export type WritingSessionDocument = {
   userId: ObjectId;
+  title?: string;
   content: string;
   wordCount: number;
   timingSummary: {
@@ -29,6 +30,7 @@ export type WritingSessionDocument = {
   updatedAt: string;
   revisionCount?: number;
   saveHistory?: string[];
+  label?: "human" | "ai" | "unknown";
 };
 
 let usersCollection: Collection<UserDocument> | null = null;

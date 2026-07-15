@@ -9,10 +9,12 @@ const SAVE_DEBOUNCE_MS = 1200;
 
 type SessionArgs = {
   auth: AuthState;
+  title: string;
   text: string;
   wordCount: number;
   timingSnapshot: TimingSnapshot;
   pasteSnapshot: PasteSnapshot;
+  onUnauthorized?: () => void;
 };
 
 type SavedSnapshot = {
@@ -37,12 +39,15 @@ const buildSavedSnapshot = (payload: WritingSessionPayload): SavedSnapshot => ({
 
 export const useWritingSession = ({
   auth,
+  title,
   text,
   wordCount,
   timingSnapshot,
-  pasteSnapshot
+  pasteSnapshot,
+  onUnauthorized
 }: SessionArgs) => {
   const [sessionId, setSessionId] = useState<string | null>(null);
+  const sessionIdRef = useRef<string | null>(null);
   const [saveStatus, setSaveStatus] = useState<SaveStatus>("idle");
   const pendingTimeoutRef = useRef<number | null>(null);
   const lastSavedRef = useRef<SavedSnapshot>({
@@ -57,6 +62,7 @@ export const useWritingSession = ({
 
   const payload = useMemo<WritingSessionPayload>(
     () => ({
+      title,
       content: text,
       wordCount,
       timingSummary: {
@@ -70,6 +76,7 @@ export const useWritingSession = ({
       }
     }),
     [
+      title,
       text,
       wordCount,
       timingSnapshot.total,
@@ -90,6 +97,7 @@ export const useWritingSession = ({
   const resetSession = (status: SaveStatus = "idle") => {
     clearPendingSave();
     setSessionId(null);
+    sessionIdRef.current = null;
     setSaveStatus(status);
     lastSavedRef.current = {
       text: "",
@@ -109,6 +117,7 @@ export const useWritingSession = ({
   const primeSession = (id: string, payload: WritingSessionPayload) => {
     clearPendingSave();
     setSessionId(id);
+    sessionIdRef.current = id;
     lastSavedRef.current = buildSavedSnapshot(payload);
     setSaveStatus("saved");
   };
@@ -128,11 +137,12 @@ export const useWritingSession = ({
       return;
     }
 
+    const currentSessionId = sessionIdRef.current;
     const hasContent = text.trim().length > 0;
-    if (!sessionId && !hasContent) {
+    if (!currentSessionId && !hasContent) {
       return;
     }
-
+ 
     const lastSaved = lastSavedRef.current;
     const hasChanges =
       text !== lastSaved.text ||
@@ -142,27 +152,31 @@ export const useWritingSession = ({
       timingSnapshot.avgGapMs !== lastSaved.avgGapMs ||
       pasteSnapshot.totalEvents !== lastSaved.pasteTotalEvents ||
       pasteSnapshot.totalChars !== lastSaved.pasteTotalChars;
-
+ 
     if (!hasChanges) {
       return;
     }
-
+ 
     clearPendingSave();
     pendingTimeoutRef.current = window.setTimeout(async () => {
       setSaveStatus("saving");
       try {
-        let currentSessionId = sessionId;
-        if (!currentSessionId) {
-          currentSessionId = await createWritingSession(auth.token, payload);
-          setSessionId(currentSessionId);
+        let activeId = sessionIdRef.current;
+        if (!activeId) {
+          activeId = await createWritingSession(auth.token, payload);
+          setSessionId(activeId);
+          sessionIdRef.current = activeId;
         } else {
-          await updateWritingSession(auth.token, currentSessionId, payload);
+          await updateWritingSession(auth.token, activeId, payload);
         }
 
         lastSavedRef.current = buildSavedSnapshot(payload);
         setSaveStatus("saved");
-      } catch {
+      } catch (err: unknown) {
         setSaveStatus("error");
+        if (err instanceof Error && err.message === "Unauthorized.") {
+          onUnauthorized?.();
+        }
       }
     }, SAVE_DEBOUNCE_MS);
 
@@ -180,7 +194,8 @@ export const useWritingSession = ({
     pasteSnapshot.totalEvents,
     pasteSnapshot.totalChars,
     sessionId,
-    payload
+    payload,
+    onUnauthorized
   ]);
 
   return { saveStatus, primeSession, startNewSession };

@@ -1,0 +1,19 @@
+{
+  "name": "vi-notes",
+  "private": true,
+  "workspaces": [
+    "frontend",
+    "backend",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev:web": "npm --workspace frontend run dev",
+    "dev:frontend": "npm --workspace frontend run dev",
+    "dev:backend": "npm --workspace backend run dev",
+    "dev:electron": "npm --workspace frontend run dev:electron",
+    "build:web": "npm --workspace frontend run build",
+    "build:frontend": "npm --workspace frontend run build",
+    "build:backend": "npm --workspace backend run build",
+    "package": "npm --workspace frontend run package"
+  }
+}

@@ -1,130 +1,82 @@
 # Vi-Notes
 
-**Vi-Notes** is an authenticity verification platform designed to distinguish genuine human-written content from AI-generated or AI-assisted text. The system focuses on analyzing **writing behavior** alongside **statistical and linguistic characteristics** of the text to establish reliable authorship verification.
+Vi-Notes is an authenticity verification platform for human writing.
 
-This repository represents the **design and conceptual foundation** for the Vi-Notes system.
+It analyzes both:
+- What a user writes (content)
+- How a user writes (behavioral signals like typing rhythm and paste activity)
 
----
+The goal is to improve confidence in distinguishing genuine human writing from AI-generated or heavily assisted text.
 
-## Motivation
+## Features
+- User authentication (register/login/logout)
+- Writing editor with live session tracking
+- Keystroke timing capture (hold and gap metrics)
+- Paste event detection and character counts
+- Session library to view saved writing sessions
+- CSV export for model training and analysis workflows
 
-With the widespread availability of AI writing tools, verifying true human authorship has become increasingly challenging. Most existing detection methods rely primarily on textual analysis, which can be inconsistent and easy to bypass.
+## Tech Stack
+- Frontend: React + TypeScript + Vite
+- Backend: Node.js + Express + TypeScript
+- Database: MongoDB
 
-Vi-Notes approaches this problem by combining:
-- Behavioral signals from the writing process
-- Statistical analysis of the written content
-- Correlation between how content is written and what is written
+## Project Structure
+```text
+backend/   API, auth, persistence, export scripts
+frontend/  Web UI and writing-behavior capture
+packages/  Shared workspace package(s)
+```
 
----
+## Prerequisites
+- Node.js 18+
+- MongoDB running locally or remotely
 
-## Core Idea
+## Setup
+1. npm install
+2. Create backend/.env with MONGO_URI=mongodb://localhost:27017/vi-notes
 
-Human writing naturally includes:
-- Variable typing speeds
-- Pauses during thinking
-- Revisions during idea formation
-- Irregular sentence structures
-- A relationship between content complexity and editing frequency
+## Run (Development)
+Start in two terminals from the repository root:
 
-AI-generated or pasted text often lacks these behavioral signatures.
+1. npm run dev:backend
+2. npm run dev:web
 
-Vi-Notes is designed to capture and analyze these characteristics to assess authorship authenticity.
+Open the web app at http://localhost:5173/
 
----
+## Build
+1. npm run build:backend
+2. npm run build:web
 
-## Key Features
+## Scripts
+- npm run dev:web: Start frontend dev server
+- npm run dev:frontend: Alias for frontend dev server
+- npm run dev:backend: Start backend in watch mode
+- npm run build:web: Build frontend for production
+- npm run build:frontend: Alias for frontend build
+- npm run build:backend: Build backend TypeScript
 
-### Writing Session Monitoring
-- Capture keystroke timing metadata (not raw key content)
-- Track pauses, deletions, edits, and writing flow
-- Detect pasted or externally inserted text blocks
+## Export training data
+Export writing sessions for ML training (CSV by default):
 
-### Behavioral Pattern Analysis
-- Pause distribution before sentences and paragraphs
-- Typing speed variance
-- Revision frequency relative to text complexity
-- Micro-pauses around punctuation and structural boundaries
+1. npm --workspace backend run export:sessions -- --format csv --out exports/sessions.csv
 
-### Textual Statistical Analysis
-- Sentence length variation
-- Vocabulary diversity metrics
-- Stylistic consistency analysis
-- Linguistic irregularities typical of human writing
+Optional flags:
+- --format csv
+- --limit 100
+- --label human
+- --labelField label
 
-### Cross-Verification Engine
-- Correlate keyboard behavior with text evolution
-- Identify mismatches between behavioral data and content
-- Flag suspicious uniformity patterns
+## Core Data Collections
+- users: account records and credentials metadata
+- sessions: auth session tokens (login state)
+- writingSessions: writing content + behavior summaries
 
-### Authenticity Reports
-- Confidence score for human authorship
-- Highlighted suspicious segments
-- Supporting behavioral and textual indicators
-- Shareable verification summaries
-
----
-
-## Tech Stack (MERN Architecture)
-
-### Frontend
-- React
-- TypeScript
-- Electron for desktop-level keyboard event access
-
-### Backend
-- Node.js
-- Express.js
-- RESTful APIs for session handling and analysis
-
-### Database
-- MongoDB
-- Encrypted storage for writing sessions, keystroke metadata, and reports
-
-### Machine Learning
-- TensorFlow / PyTorch
-- Supervised learning for human vs AI-assisted writing
-- Unsupervised anomaly detection
-- NLP-based statistical signature analysis
-
----
-
-## Privacy & Ethics
-
-Vi-Notes is designed with privacy-first principles:
-
-- No storage of raw keystroke content
-- Only timing, frequency, and structural metadata is collected
-- Encrypted data storage
-- User-controlled session tracking
-- Monitoring limited strictly to active writing sessions
-
----
-
-## Project Goals
-
-- Restore trust in written content authenticity
-- Differentiate between human-written, AI-assisted, and AI-generated text
-- Adapt detection methods as AI writing tools evolve
-- Maintain ethical, transparent, and privacy-conscious verification
-
----
-
-## Repository Scope
-
-This repository currently serves as:
-- A design reference
-- A research and experimentation space
-- A foundation for future MERN-based implementation
-
----
+## Notes on Privacy
+- Vi-Notes focuses on behavioral metadata (timing and paste patterns)
+- It is designed to avoid storing raw key-by-key secret input streams
 
 ## Contributing
+Contributions are welcome. Please open an issue first for major changes or feature discussions.
 
-Contributions are welcome, especially for **feature requests and their implementation**.  
-If you are interested in working on an existing feature request or proposing a new one, please open or comment on an issue to start the discussion.
 
----
-
-## License
-
-This project is licensed under the MIT License.

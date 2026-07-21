@@ -1,0 +1,48 @@
+{
+  "name": "@vi-notes/frontend",
+  "private": true,
+  "version": "0.1.0",
+  "main": "dist/main/main.js",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "build:main": "tsc -p tsconfig.main.json",
+    "electron": "electron .",
+    "dev:electron": "tsc -p tsconfig.main.json && electron .",
+    "package": "npm run build && npm run build:main && electron-builder"
+  },
+  "build": {
+    "appId": "com.sarvan.vinotes",
+    "productName": "Vi-Notes",
+    "electronVersion": "43.1.0",
+    "directories": {
+      "output": "dist/packaged"
+    },
+    "files": [
+      "dist/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": "portable"
+    }
+  },
+  "dependencies": {
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.30",
+    "@types/react": "^18.2.38",
+    "@types/react-dom": "^18.2.15",
+    "@vitejs/plugin-react": "^4.2.1",
+    "electron": "43.1.0",
+    "electron-builder": "^26.15.3",
+    "typescript": "^5.4.5",
+    "vite": "^5.2.0"
+  },
+  "optionalDependencies": {
+    "@rollup/rollup-linux-x64-gnu": "^4.60.1",
+    "@rollup/rollup-linux-x64-musl": "^4.60.1"
+  }
+}

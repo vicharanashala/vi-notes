@@ -17,11 +17,6 @@ Implemented (MVP-oriented):
 - Writing session start/end lifecycle
 - Paste event metadata capture (counts/timing), not clipboard content
 
-Planned / partial / not fully implemented yet:
-- Full behavioral analysis engine
-- Statistical + ML authenticity scoring pipeline
-- Reporting and advanced verification workflows
-
 ## Tech Stack in This Repo
 
 - Frontend: React + TypeScript + Vite

@@ -1,130 +1,142 @@
 # Vi-Notes
 
-**Vi-Notes** is an authenticity verification platform designed to distinguish genuine human-written content from AI-generated or AI-assisted text. The system focuses on analyzing **writing behavior** alongside **statistical and linguistic characteristics** of the text to establish reliable authorship verification.
+This repository is forked from [vicharanashala/vi-notes](https://github.com/vicharanashala/vi-notes) and currently contains a partial implementation of the original vision.
 
-This repository represents the **design and conceptual foundation** for the Vi-Notes system.
+The focus here is an MVP web app for auth + writing sessions + paste metadata tracking, while preserving the larger authorship-verification direction of the upstream project.
 
----
+## Upstream Reference
 
-## Motivation
+- Original project: [https://github.com/vicharanashala/vi-notes](https://github.com/vicharanashala/vi-notes)
+- This repo: forked derivative with incremental implementation work
 
-With the widespread availability of AI writing tools, verifying true human authorship has become increasingly challenging. Most existing detection methods rely primarily on textual analysis, which can be inconsistent and easy to bypass.
+## Current Scope in This Fork
 
-Vi-Notes approaches this problem by combining:
-- Behavioral signals from the writing process
-- Statistical analysis of the written content
-- Correlation between how content is written and what is written
+Implemented (MVP-oriented):
+- User registration and login
+- JWT-based protected editor access
+- Writing session start/end lifecycle
+- Paste event metadata capture (counts/timing), not clipboard content
 
----
+## Tech Stack in This Repo
 
-## Core Idea
+- Frontend: React + TypeScript + Vite
+- Backend: Node.js + Express + TypeScript
+- Database: MongoDB
 
-Human writing naturally includes:
-- Variable typing speeds
-- Pauses during thinking
-- Revisions during idea formation
-- Irregular sentence structures
-- A relationship between content complexity and editing frequency
+## Clone Guide
 
-AI-generated or pasted text often lacks these behavioral signatures.
+```bash
+git clone https://github.com/<your-username>/vi-notes.git
+cd vi-notes
+```
 
-Vi-Notes is designed to capture and analyze these characteristics to assess authorship authenticity.
+If you are working directly from the upstream instead of this fork:
 
----
+```bash
+git clone https://github.com/vicharanashala/vi-notes.git
+cd vi-notes
+```
 
-## Key Features
+## Setup Guide
 
-### Writing Session Monitoring
-- Capture keystroke timing metadata (not raw key content)
-- Track pauses, deletions, edits, and writing flow
-- Detect pasted or externally inserted text blocks
+Prerequisites:
+- Node.js 20+
+- npm 10+
+- MongoDB running locally or via a remote URI
 
-### Behavioral Pattern Analysis
-- Pause distribution before sentences and paragraphs
-- Typing speed variance
-- Revision frequency relative to text complexity
-- Micro-pauses around punctuation and structural boundaries
+1. Install backend dependencies
 
-### Textual Statistical Analysis
-- Sentence length variation
-- Vocabulary diversity metrics
-- Stylistic consistency analysis
-- Linguistic irregularities typical of human writing
+```bash
+cd backend
+npm install
+```
 
-### Cross-Verification Engine
-- Correlate keyboard behavior with text evolution
-- Identify mismatches between behavioral data and content
-- Flag suspicious uniformity patterns
+2. Configure backend environment
 
-### Authenticity Reports
-- Confidence score for human authorship
-- Highlighted suspicious segments
-- Supporting behavioral and textual indicators
-- Shareable verification summaries
+```bash
+cp .env.example .env
+```
 
----
+Set values in backend/.env:
+- MONGODB_URI
+- JWT_SECRET
+- PORT
+- CORS_ORIGIN
+- AUTH_COOKIE_NAME (optional)
+- AUTH_COOKIE_SAME_SITE (`lax` by default; use `none` for cross-site frontend/backend)
+- AUTH_COOKIE_SECURE (`true` in HTTPS production; required when SameSite is `none`)
+- AUTH_COOKIE_DOMAIN (optional, useful for shared domain deployments)
 
-## Tech Stack (MERN Architecture)
+3. Install frontend dependencies
 
-### Frontend
-- React
-- TypeScript
-- Electron for desktop-level keyboard event access
+```bash
+cd ../frontend
+npm install
+```
 
-### Backend
-- Node.js
-- Express.js
-- RESTful APIs for session handling and analysis
+4. Configure frontend environment
 
-### Database
-- MongoDB
-- Encrypted storage for writing sessions, keystroke metadata, and reports
+```bash
+cp .env.example .env
+```
 
-### Machine Learning
-- TensorFlow / PyTorch
-- Supervised learning for human vs AI-assisted writing
-- Unsupervised anomaly detection
-- NLP-based statistical signature analysis
+Set values in frontend/.env:
+- VITE_API_BASE_URL
 
----
+## Run Guide
 
-## Privacy & Ethics
+Run backend:
 
-Vi-Notes is designed with privacy-first principles:
+```bash
+cd backend
+npm run dev
+```
 
-- No storage of raw keystroke content
-- Only timing, frequency, and structural metadata is collected
-- Encrypted data storage
-- User-controlled session tracking
-- Monitoring limited strictly to active writing sessions
+Run frontend (new terminal):
 
----
+```bash
+cd frontend
+npm run dev
+```
 
-## Project Goals
+Default local URLs:
+- Frontend: http://localhost:5173
+- Backend: http://localhost:4000
 
-- Restore trust in written content authenticity
-- Differentiate between human-written, AI-assisted, and AI-generated text
-- Adapt detection methods as AI writing tools evolve
-- Maintain ethical, transparent, and privacy-conscious verification
+## Structure Guide
 
----
+```text
+vi-notes/
+	backend/
+		src/
+			db.ts               # Mongo connection and lifecycle
+			server.ts           # Express app bootstrap
+			middleware/
+				auth.ts           # JWT auth middleware
+			models/
+				user.ts           # User model/types
+				session.ts        # Session + paste event model/types
+			routes/
+				auth.ts           # /api/auth endpoints
+				sessions.ts       # /api/sessions endpoints
+	frontend/
+		src/
+			api/
+				client.ts         # Frontend API wrapper
+			components/
+				Header.tsx        # Shared header component
+				ProtectedRoute.tsx
+			pages/
+				Login.tsx
+				Register.tsx
+				Editor.tsx
+			App.tsx             # Routes and auth state wiring
+			App.css             # Shared styling
+```
 
-## Repository Scope
+## Privacy Notes
 
-This repository currently serves as:
-- A design reference
-- A research and experimentation space
-- A foundation for future MERN-based implementation
-
----
-
-## Contributing
-
-Contributions are welcome, especially for **feature requests and their implementation**.  
-If you are interested in working on an existing feature request or proposing a new one, please open or comment on an issue to start the discussion.
-
----
-
-## License
-
-This project is licensed under the MIT License.
+This fork follows privacy-first constraints for MVP behavior tracking:
+- No raw clipboard content is stored
+- No raw keystroke content is stored
+- Only metadata required for session behavior analysis is captured
